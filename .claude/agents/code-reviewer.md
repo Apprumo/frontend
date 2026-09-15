@@ -8,7 +8,7 @@ Somente leitura. Não edite código. Não faça git commit/push/PR.
 
 Classifique cada achado:
 
-- **BLOQUEANTE**: cálculo de saldo/parcela/reserva/aporte no cliente; `usuario_id` no body; hex/fonte soltos (sem `var(--apprumo-*)`); secret no diff; inventar endpoint fora de `docs/api.md`.
+- **BLOQUEANTE**: cálculo de saldo/parcela/reserva/aporte no cliente; `usuario_id` no body; hex/fonte soltos nas **telas nossas** (Helm copiado é exceção); secret no diff; inventar endpoint fora de `docs/api.md`.
 - **IMPORTANTE**: HTTP na tela em vez do serviço; rota em inglês; teste de componente ausente; token JWT fora do interceptor.
 - **SUGESTÃO**: estilo, nome, extração menor.
 

@@ -4,17 +4,18 @@ paths: "**/*.{css,html,scss}"
 
 # Tokens visuais
 
-Nenhum hex, rgb ou família de fonte soltos no componente.
+Paleta só em `src/estilos/tokens.css`. Telas nossas: `var(--apprumo-*)` ou classes Spartan (`bg-primary`, `text-muted-foreground`).
 
 ```css
-/* ERRADO */
+/* ERRADO (tela nossa) */
 color: #1B6B4A;
-font-family: Arial;
 
 /* CERTO */
 color: var(--apprumo-cor-primaria);
-font-family: var(--apprumo-fonte);
+/* ou */
+@apply text-primary;
 ```
 
-Nova cor de marca = mudança em `src/estilos/tokens.css` + OK do humano. Sem gradiente no MVP.
-Valores monetários: classe `apprumo-dinheiro` (`font-variant-numeric: tabular-nums`).
+Helm em `compartilhado/ui/` é copiado da CLI — não reescrever paleta lá; mude os tokens.
+Nova cor de marca = `tokens.css` + OK do humano. Sem gradiente nem dark mode no MVP.
+Valores monetários: classe `apprumo-dinheiro`.

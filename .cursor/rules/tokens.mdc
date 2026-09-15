@@ -1,11 +1,11 @@
 ---
-description: Tokens visuais Apprumo — sem hex solto no componente
+description: Tokens visuais Apprumo — paleta só em tokens.css
 globs: "**/*.{css,html}"
 alwaysApply: false
 ---
 
 # Tokens
 
-Só `var(--apprumo-*)`. Paleta e fonte em `src/estilos/tokens.css`.
-Material recebe o mapeamento em `src/estilos/tema-material.css`.
-Dinheiro na UI: `apprumo-dinheiro` + pipe `dinheiro`. Sem gradiente.
+Paleta e fonte em `src/estilos/tokens.css`. Spartan mapeia `--primary` etc. em `src/styles.css`.
+Telas: `var(--apprumo-*)` ou classes semânticas (`bg-primary`).
+Helm copiado não se traduz. Dinheiro: `apprumo-dinheiro` + pipe `dinheiro`. Sem gradiente.

@@ -34,13 +34,13 @@ O contrato canônico da API e as fórmulas de saldo estão no **backend** (`docs
 
 - Não calcular saldo, reserva, parcela ou aporte no cliente. Só exibir o que a API devolve.
 - Dinheiro da API chega como string decimal (`"10.50"`). Formatar com `Intl.NumberFormat('pt-BR')` / pipe `dinheiro`. Não somar com `number`.
-- Nenhum componente usa hex/fonte soltos — só `var(--apprumo-*)`.
+- Nenhum componente de tela usa hex/fonte soltos — paleta em `src/estilos/tokens.css`; telas usam `var(--apprumo-*)` ou classes semânticas Spartan (`bg-primary`, `text-muted-foreground`).
 - `Authorization: Bearer <access>` via interceptor. 401 → `/entrar`. Nunca `usuario_id` no JSON.
 - Base URL: `ambiente.apiUrl` (local `http://localhost:8000/api/v1`; produção = host da API, não da Vercel).
 
 ## Stack e layout
 
-- Angular 22, TypeScript, standalone + signals, zoneless. Material tematizado com tokens.
+- Angular 22, TypeScript, standalone + signals, zoneless. Spartan/ui (brain + Helm) + Tailwind v4, tema mapeado nos tokens.
 - Pastas em `src/app/` conforme `docs/arquitetura.md`. Rotas em português (`/entrar`, `/despesas`).
 - HTTP em serviços por funcionalidade (`despesa.service.ts` quando existir), nunca na tela.
 - Deploy: Vercel (`docs/hospedagem.md`). Testes da tela na mesma mudança. Nomes `*.spec.ts` em pt-BR.
@@ -52,7 +52,7 @@ O contrato canônico da API e as fórmulas de saldo estão no **backend** (`docs
 
 ## Não fazer
 
-- Tailwind, Bootstrap, ng-bootstrap, PrimeNG no MVP.
+- Bootstrap, ng-bootstrap, PrimeNG, Angular Material. Não misturar outro kit além do Spartan.
 - Guardar senha ou secret. Commitar `.env`.
 - Reimplementar saldo/reserva no Angular.
 - Reescrever `docs/` sem pedido.

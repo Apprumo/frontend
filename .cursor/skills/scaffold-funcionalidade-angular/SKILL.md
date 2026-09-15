@@ -20,7 +20,7 @@ src/app/funcionalidades/<nome>/
 
 - Nomes de arquivo, classe e rota em pt-BR (`pagina-despesas`, rota `/despesas`).
 - Serviço usa `ambiente.apiUrl` + path de `docs/api.md`. Não envie `usuario_id`.
-- Estado com `signal`. Sem hex no CSS — `var(--apprumo-*)`.
+- Estado com `signal`. Paleta em tokens; UI Spartan (`hlmBtn`, `bg-primary`). Sem hex solto na tela.
 - Não coloque soma de saldo/parcela/aporte no serviço nem na tela.
 - Registre a rota em `app.routes.ts` (lazy `loadComponent`).
 - Sem lógica de domínio na primeira commit além do esqueleto, a menos que a tarefa peça a tela.

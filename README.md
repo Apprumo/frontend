@@ -7,7 +7,7 @@ Não calcula saldo, reserva, parcela nem aporte. Só chama `/api/v1/` e formata 
 ## Stack
 
 - Angular 22 (standalone, signals, zoneless)
-- Angular Material tematizado com `src/estilos/tokens.css`
+- Spartan/ui (brain + Helm) + Tailwind v4, tema em `src/estilos/tokens.css`
 - Rotas e código em pt-BR (`AGENTS.md`)
 
 ## Desenvolvimento

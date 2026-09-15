@@ -9,18 +9,20 @@ Toda regra financeira permanece no Django. Este app chama `/api/v1/` e formata B
 ```text
 src/
 ├── index.html
-├── styles.css
+├── styles.css              # Tailwind + preset Spartan + mapeamento do tema
 ├── estilos/
-│   ├── tokens.css
-│   └── tema-material.css
+│   └── tokens.css          # única paleta Apprumo
 └── app/
     ├── app.ts
     ├── app.routes.ts
     ├── nucleo/             # interceptor JWT, auth guard, ambiente
-    ├── compartilhado/      # pipe dinheiro, layout
+    ├── compartilhado/
+    │   ├── layout/
+    │   ├── pipe-dinheiro
+    │   └── ui/             # Helm (copiado da CLI Spartan; não traduzir)
     └── funcionalidades/
         ├── autenticacao/
-        ├── financeiro/     # despesas, rendas, categorias
+        ├── financeiro/
         ├── cartoes/
         ├── objetivos/
         └── reservas/
@@ -29,6 +31,8 @@ src/
 Uma pasta de funcionalidade = uma fatia. Sem “god module”. Componentes standalone; estado com signals; HTTP em serviços da fatia.
 
 Rotas em português: `/entrar`, `/despesas`, `/rendas`, `/cartoes`.
+
+Helm novo: `ng g @spartan-ng/cli:ui <nome>` (já estão copiados os primitivos). Brain via `@spartan-ng/brain`.
 
 ## O que cada fatia faz
 
@@ -43,4 +47,4 @@ Rotas em português: `/entrar`, `/despesas`, `/rendas`, `/cartoes`.
 
 ## Visual
 
-Única paleta: `src/estilos/tokens.css`. Material mapeado em `tema-material.css`.
+Única paleta: `src/estilos/tokens.css`. Spartan lê `--primary`, `--background` etc. mapeados em `src/styles.css`. Telas: Helm + classes semânticas Tailwind (`bg-primary`). Sem Angular Material.

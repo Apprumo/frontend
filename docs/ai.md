@@ -52,3 +52,4 @@ Git é decisão humana. `.env` não é lido nem editado pela IA (`permissions.de
 - PLANs: `docs/plans/`
 - Relatórios de bug: `docs/bugs/`
 - Tokens: `src/estilos/tokens.css`
+- UI: Spartan (Helm em `src/app/compartilhado/ui/`) + Tailwind v4

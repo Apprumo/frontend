@@ -5,6 +5,6 @@ import { RouterLink } from '@angular/router';
   selector: 'app-layout',
   imports: [RouterLink],
   templateUrl: './layout.html',
-  styleUrl: './layout.css',
+  host: { class: 'flex min-h-full flex-col' },
 })
 export class LayoutApp {}

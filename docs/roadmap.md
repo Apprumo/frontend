@@ -2,7 +2,7 @@
 
 Ordem alinhada ao backend. Não pular fatia sem pedido.
 
-1. Scaffold + tokens + harness (este repo)
+1. Scaffold + tokens + harness + Spartan
 2. `/entrar` de verdade (login JWT contra `POST /auth/login/`)
 3. Despesas e rendas (`/despesas`, `/rendas`) — lista e formulário, sem saldo local
 4. Cartões

@@ -1,34 +1,57 @@
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
 @import './estilos/tokens.css';
-@import './estilos/tema-material.css';
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+/* Spartan (bg-primary, text-muted-foreground, …) lê estas variáveis.
+   Valores vêm só de --apprumo-*. Sem Geist, sem paleta oklch padrão. */
+:root {
+  color-scheme: light;
+  --font-sans: var(--apprumo-fonte);
+  --radius: var(--apprumo-raio);
+  --background: var(--apprumo-cor-fundo);
+  --foreground: var(--apprumo-cor-texto);
+  --card: var(--apprumo-cor-superficie);
+  --card-foreground: var(--apprumo-cor-texto);
+  --popover: var(--apprumo-cor-superficie);
+  --popover-foreground: var(--apprumo-cor-texto);
+  --primary: var(--apprumo-cor-primaria);
+  --primary-foreground: var(--apprumo-cor-sobre-primaria);
+  --secondary: var(--apprumo-cor-primaria-fraca);
+  --secondary-foreground: var(--apprumo-cor-primaria-hover);
+  --muted: var(--apprumo-cor-primaria-fraca);
+  --muted-foreground: var(--apprumo-cor-texto-suave);
+  --accent: var(--apprumo-cor-primaria-fraca);
+  --accent-foreground: var(--apprumo-cor-primaria-hover);
+  --destructive: var(--apprumo-cor-perigo);
+  --border: var(--apprumo-cor-borda);
+  --input: var(--apprumo-cor-borda);
+  --ring: var(--apprumo-cor-primaria);
+  --sidebar: var(--apprumo-cor-superficie);
+  --sidebar-foreground: var(--apprumo-cor-texto);
+  --sidebar-primary: var(--apprumo-cor-primaria);
+  --sidebar-primary-foreground: var(--apprumo-cor-sobre-primaria);
+  --sidebar-accent: var(--apprumo-cor-primaria-fraca);
+  --sidebar-accent-foreground: var(--apprumo-cor-primaria-hover);
+  --sidebar-border: var(--apprumo-cor-borda);
+  --sidebar-ring: var(--apprumo-cor-primaria);
 }
 
-html,
-body {
-  height: 100%;
-}
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
 
-body {
-  margin: 0;
-  background: var(--apprumo-cor-fundo);
-  color: var(--apprumo-cor-texto);
-  font-family: var(--apprumo-fonte);
-  font-size: var(--apprumo-fonte-tamanho-md);
-  font-weight: var(--apprumo-fonte-peso-regular);
-  line-height: 1.5;
-}
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--apprumo-fonte-tamanho-md);
+    font-weight: var(--apprumo-fonte-peso-regular);
+  }
 
-a {
-  color: var(--apprumo-cor-primaria);
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
+  * {
+    @apply border-border outline-ring/50;
+  }
 }

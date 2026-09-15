@@ -6,6 +6,7 @@ import {
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { provideSpartanHlm } from '@spartan-ng/helm/utils';
 
 import { rotas } from './app.routes';
 import { interceptorJwt } from './nucleo/interceptor-jwt';
@@ -15,6 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
     provideAnimationsAsync(),
+    provideSpartanHlm(),
     provideRouter(rotas),
     provideHttpClient(withInterceptors([interceptorJwt])),
   ],

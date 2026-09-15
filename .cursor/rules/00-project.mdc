@@ -9,7 +9,7 @@ Siga `AGENTS.md`. Leia o doc da fatia antes de implementar (`docs/ai.md` tem o �
 
 - Conversa e código em **pt-BR**. Nunca `usuario_id` no body.
 - Não calcular saldo/reserva/parcela/aporte. Só chamar `/api/v1/` e formatar BRL.
-- Cor/fonte só `var(--apprumo-*)` (`src/estilos/tokens.css`).
+- Paleta em `src/estilos/tokens.css`; telas usam `var(--apprumo-*)` ou classes Spartan (`bg-primary`).
 - Parar e pedir OK antes de inventar endpoint ou calcular dinheiro no cliente.
 - Não commit/push sem pedido explícito. Não editar `.env`.
 - SPA na Vercel; API em outro host (`docs/hospedagem.md`).

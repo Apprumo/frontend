@@ -45,4 +45,4 @@ Implementação: teste de componente/pipe que deve falhar → código → suíte
 
 Código, comentários, mensagens, testes e PLAN em pt-BR (`AGENTS.md`).
 Este SPA vai para a Vercel (`vercel.json` de static). A API Django **não**.
-Não calcule saldo no cliente. Tokens só em `src/estilos/tokens.css`.
+Não calcule saldo no cliente. Tokens só em `src/estilos/tokens.css`. UI: Spartan + Tailwind; paleta Apprumo no mapeamento de `--primary` etc.
