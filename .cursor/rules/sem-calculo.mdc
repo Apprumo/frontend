@@ -1,0 +1,12 @@
+---
+description: Proibido calcular saldo, reserva, parcela ou aporte no Angular
+globs: "**/*{financeiro,despesa,renda,saldo,reserva,objetivo,cartao,parcela}*"
+alwaysApply: false
+---
+
+# Sem cálculo
+
+- Não some rendas/despesas no cliente.
+- Mostre o campo que a API já calculou.
+- Formatar ≠ calcular. Pipe `dinheiro` só apresenta.
+- Mudança que pareça fórmula: skill `guarda-sem-calculo-financeiro` + OK.

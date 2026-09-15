@@ -1,0 +1,80 @@
+/* Mapeia tokens Apprumo → Angular Material (M3 / --mat-sys-*).
+   Não misturar outro kit (Bootstrap, PrimeNG) no MVP. Sem gradiente. */
+
+html {
+  color-scheme: light;
+  --mat-sys-background: var(--apprumo-cor-fundo);
+  --mat-sys-on-background: var(--apprumo-cor-texto);
+  --mat-sys-surface: var(--apprumo-cor-superficie);
+  --mat-sys-on-surface: var(--apprumo-cor-texto);
+  --mat-sys-on-surface-variant: var(--apprumo-cor-texto-suave);
+  --mat-sys-surface-container: var(--apprumo-cor-superficie);
+  --mat-sys-surface-container-low: var(--apprumo-cor-fundo);
+  --mat-sys-surface-container-lowest: var(--apprumo-cor-superficie);
+  --mat-sys-surface-container-high: var(--apprumo-cor-primaria-fraca);
+  --mat-sys-surface-container-highest: var(--apprumo-cor-primaria-fraca);
+  --mat-sys-surface-bright: var(--apprumo-cor-superficie);
+  --mat-sys-surface-dim: var(--apprumo-cor-fundo);
+  --mat-sys-surface-tint: var(--apprumo-cor-primaria);
+  --mat-sys-surface-variant: var(--apprumo-cor-primaria-fraca);
+  --mat-sys-primary: var(--apprumo-cor-primaria);
+  --mat-sys-on-primary: #ffffff;
+  --mat-sys-primary-container: var(--apprumo-cor-primaria-fraca);
+  --mat-sys-on-primary-container: var(--apprumo-cor-primaria-hover);
+  --mat-sys-primary-fixed: var(--apprumo-cor-primaria-fraca);
+  --mat-sys-primary-fixed-dim: var(--apprumo-cor-primaria);
+  --mat-sys-on-primary-fixed: var(--apprumo-cor-primaria-hover);
+  --mat-sys-on-primary-fixed-variant: var(--apprumo-cor-primaria);
+  --mat-sys-inverse-primary: var(--apprumo-cor-primaria-fraca);
+  --mat-sys-secondary: var(--apprumo-cor-texto-suave);
+  --mat-sys-on-secondary: #ffffff;
+  --mat-sys-secondary-container: var(--apprumo-cor-primaria-fraca);
+  --mat-sys-on-secondary-container: var(--apprumo-cor-texto);
+  --mat-sys-tertiary: var(--apprumo-cor-acento);
+  --mat-sys-on-tertiary: #ffffff;
+  --mat-sys-tertiary-container: #f8efd8;
+  --mat-sys-on-tertiary-container: #5c4308;
+  --mat-sys-error: var(--apprumo-cor-perigo);
+  --mat-sys-on-error: #ffffff;
+  --mat-sys-error-container: #f9e3e1;
+  --mat-sys-on-error-container: #7a160f;
+  --mat-sys-outline: var(--apprumo-cor-borda);
+  --mat-sys-outline-variant: var(--apprumo-cor-borda);
+  --mat-sys-inverse-surface: var(--apprumo-cor-texto);
+  --mat-sys-inverse-on-surface: var(--apprumo-cor-fundo);
+  --mat-sys-scrim: rgb(26 36 32 / 32%);
+  --mat-sys-shadow: rgb(26 36 32 / 8%);
+  --mat-sys-neutral10: var(--apprumo-cor-texto);
+  --mat-sys-neutral-variant20: var(--apprumo-cor-texto-suave);
+  --mat-sys-level1: var(--apprumo-sombra);
+  --mat-sys-corner-medium: var(--apprumo-raio);
+  --mat-sys-corner-large: var(--apprumo-raio);
+  --mat-sys-corner-extra-large: var(--apprumo-raio);
+
+  --mat-sys-body-large-font: var(--apprumo-fonte);
+  --mat-sys-body-medium-font: var(--apprumo-fonte);
+  --mat-sys-body-small-font: var(--apprumo-fonte);
+  --mat-sys-label-large-font: var(--apprumo-fonte);
+  --mat-sys-label-medium-font: var(--apprumo-fonte);
+  --mat-sys-label-small-font: var(--apprumo-fonte);
+  --mat-sys-title-large-font: var(--apprumo-fonte);
+  --mat-sys-title-medium-font: var(--apprumo-fonte);
+  --mat-sys-title-small-font: var(--apprumo-fonte);
+  --mat-sys-headline-large-font: var(--apprumo-fonte);
+  --mat-sys-headline-medium-font: var(--apprumo-fonte);
+  --mat-sys-headline-small-font: var(--apprumo-fonte);
+  --mat-sys-display-large-font: var(--apprumo-fonte);
+  --mat-sys-display-medium-font: var(--apprumo-fonte);
+  --mat-sys-display-small-font: var(--apprumo-fonte);
+
+  --mat-sys-body-large-size: var(--apprumo-fonte-tamanho-md);
+  --mat-sys-body-medium-size: var(--apprumo-fonte-tamanho-sm);
+  --mat-sys-body-small-size: var(--apprumo-fonte-tamanho-xs);
+  --mat-sys-label-large-size: var(--apprumo-fonte-tamanho-sm);
+  --mat-sys-headline-medium-size: var(--apprumo-fonte-tamanho-xl);
+  --mat-sys-headline-small-size: var(--apprumo-fonte-tamanho-lg);
+  --mat-sys-body-large-weight: var(--apprumo-fonte-peso-regular);
+  --mat-sys-label-large-weight: var(--apprumo-fonte-peso-medio);
+  --mat-sys-title-medium-weight: var(--apprumo-fonte-peso-medio);
+  --mat-sys-headline-medium-weight: var(--apprumo-fonte-peso-forte);
+}

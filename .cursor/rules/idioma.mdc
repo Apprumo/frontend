@@ -1,0 +1,13 @@
+---
+description: Tudo em português brasileiro — código, testes, mensagens e conversa
+alwaysApply: true
+---
+
+# Idioma pt-BR
+
+Responda em português brasileiro. Código, comentários, mensagens, testes, PLAN e commits novos também em pt-BR.
+
+- Telas: `PaginaDespesas`, não `ExpenseList`.
+- Rotas: `/despesas`, `/entrar`, `/cartoes`.
+- Testes: `pagina-despesas.spec.ts`.
+- `inject` / `signal` são da API do Angular; nossos nomes ficam em português.

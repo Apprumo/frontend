@@ -1,0 +1,25 @@
+:host {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  padding: var(--apprumo-espaco-4) var(--apprumo-espaco-6);
+  background: var(--apprumo-cor-superficie);
+  border-bottom: 1px solid var(--apprumo-cor-borda);
+}
+
+.marca {
+  color: var(--apprumo-cor-primaria);
+  font-size: var(--apprumo-fonte-tamanho-lg);
+  font-weight: var(--apprumo-fonte-peso-forte);
+  text-decoration: none;
+}
+
+.conteudo {
+  flex: 1;
+  padding: var(--apprumo-espaco-8) var(--apprumo-espaco-6);
+}

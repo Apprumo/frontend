@@ -1,0 +1,21 @@
+.cartao {
+  max-width: 28rem;
+  margin: 0 auto;
+  border-radius: var(--apprumo-raio);
+  box-shadow: var(--apprumo-sombra);
+}
+
+.dica {
+  color: var(--apprumo-cor-texto-suave);
+  font-size: var(--apprumo-fonte-tamanho-sm);
+}
+
+.dinheiro {
+  color: var(--apprumo-cor-texto);
+  font-size: var(--apprumo-fonte-tamanho-lg);
+  font-weight: var(--apprumo-fonte-peso-forte);
+}
+
+mat-card-actions {
+  padding: var(--apprumo-espaco-4);
+}

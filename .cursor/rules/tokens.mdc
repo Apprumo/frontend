@@ -1,0 +1,11 @@
+---
+description: Tokens visuais Apprumo — sem hex solto no componente
+globs: "**/*.{css,html}"
+alwaysApply: false
+---
+
+# Tokens
+
+Só `var(--apprumo-*)`. Paleta e fonte em `src/estilos/tokens.css`.
+Material recebe o mapeamento em `src/estilos/tema-material.css`.
+Dinheiro na UI: `apprumo-dinheiro` + pipe `dinheiro`. Sem gradiente.

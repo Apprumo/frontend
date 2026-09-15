@@ -1,0 +1,47 @@
+/* Única fonte de cor, fonte e espaço. Valores de docs/frontend.md (backend).
+   Componentes usam só var(--apprumo-*). Sem hex/fonte soltos. */
+
+:root {
+  /* Cor */
+  --apprumo-cor-fundo: #f4f6f3;
+  --apprumo-cor-superficie: #ffffff;
+  --apprumo-cor-texto: #1a2420;
+  --apprumo-cor-texto-suave: #5a6b64;
+  --apprumo-cor-primaria: #1b6b4a;
+  --apprumo-cor-primaria-hover: #15583c;
+  --apprumo-cor-primaria-fraca: #e3f2eb;
+  --apprumo-cor-acento: #b8862a;
+  --apprumo-cor-borda: #d7dfda;
+  --apprumo-cor-sucesso: #1b6b4a;
+  --apprumo-cor-perigo: #b42318;
+  --apprumo-cor-aviso: #b54708;
+
+  /* Tipografia */
+  --apprumo-fonte: 'DM Sans', 'Segoe UI', sans-serif;
+  --apprumo-fonte-tamanho-xs: 0.75rem;
+  --apprumo-fonte-tamanho-sm: 0.875rem;
+  --apprumo-fonte-tamanho-md: 1rem;
+  --apprumo-fonte-tamanho-lg: 1.25rem;
+  --apprumo-fonte-tamanho-xl: 1.75rem;
+  --apprumo-fonte-peso-regular: 400;
+  --apprumo-fonte-peso-medio: 500;
+  --apprumo-fonte-peso-forte: 700;
+
+  /* Espaço (escala 4px) */
+  --apprumo-espaco-1: 0.25rem;
+  --apprumo-espaco-2: 0.5rem;
+  --apprumo-espaco-3: 0.75rem;
+  --apprumo-espaco-4: 1rem;
+  --apprumo-espaco-5: 1.25rem;
+  --apprumo-espaco-6: 1.5rem;
+  --apprumo-espaco-7: 1.75rem;
+  --apprumo-espaco-8: 2rem;
+
+  /* Raio e sombra */
+  --apprumo-raio: 0.75rem;
+  --apprumo-sombra: 0 1px 3px rgb(26 36 32 / 8%);
+}
+
+.apprumo-dinheiro {
+  font-variant-numeric: tabular-nums;
+}

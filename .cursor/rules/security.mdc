@@ -1,0 +1,12 @@
+---
+description: JWT no interceptor e nunca usuario_id no cliente
+globs: "**/*.ts"
+alwaysApply: false
+---
+
+# Segurança
+
+- Bearer no interceptor (`interceptor-jwt.ts`). 401 → `/entrar`.
+- Nunca `usuario_id` / `user_id` no JSON.
+- Token em `sessionStorage` via `ServicoAuth`. Sem senha no storage.
+- Sem log de token. Não commitar `.env`.

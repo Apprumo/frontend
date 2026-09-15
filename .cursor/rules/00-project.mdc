@@ -1,0 +1,16 @@
+---
+description: Tokens, JWT e portões do frontend Apprumo — vale em toda conversa
+alwaysApply: true
+---
+
+# Apprumo frontend — invariantes
+
+Siga `AGENTS.md`. Leia o doc da fatia antes de implementar (`docs/ai.md` tem o índice).
+
+- Conversa e código em **pt-BR**. Nunca `usuario_id` no body.
+- Não calcular saldo/reserva/parcela/aporte. Só chamar `/api/v1/` e formatar BRL.
+- Cor/fonte só `var(--apprumo-*)` (`src/estilos/tokens.css`).
+- Parar e pedir OK antes de inventar endpoint ou calcular dinheiro no cliente.
+- Não commit/push sem pedido explícito. Não editar `.env`.
+- SPA na Vercel; API em outro host (`docs/hospedagem.md`).
+- MVP: `docs/roadmap.md`.
