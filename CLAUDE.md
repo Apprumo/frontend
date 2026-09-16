@@ -21,7 +21,7 @@ bug          → /analisa-bug  → /corrigir-bug ─┘
                  (read-only)
 ```
 
-Texto livre e **todas** as respostas em pt-BR. Roteie para o mesmo fluxo. Detalhes em `docs/ai.md`.
+Todas as respostas em pt-BR. Roteie para o mesmo fluxo. Detalhes em `docs/ai.md`. Constituição: `AGENTS.md`. Pastas: `docs/arquitetura.md`.
 
 ## 2. Portões (não contornar)
 
@@ -41,8 +41,4 @@ Não leia nem edite `.env`. Use `.env.example`.
 Implementação: teste de componente/pipe que deve falhar → código → suíte da fatia.
 `/analisa-bug` não edita código nem grava fora de `docs/bugs/`.
 
-## 5. Idioma e hospedagem
-
-Código, comentários, mensagens, testes e PLAN em pt-BR (`AGENTS.md`).
-Este SPA vai para a Vercel (`vercel.json` de static). A API Django **não**.
-Não calcule saldo no cliente. Tokens só em `src/estilos/tokens.css`. UI: Spartan + Tailwind; paleta Apprumo no mapeamento de `--primary` etc.
+Deploy do SPA: Vercel (`docs/hospedagem.md`). A API Django **não**.

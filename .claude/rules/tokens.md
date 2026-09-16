@@ -1,10 +1,12 @@
 ---
-paths: "**/*.{css,html,scss}"
+paths: "**/*.{css,html}"
 ---
 
 # Tokens visuais
 
-Paleta só em `src/estilos/tokens.css`. Telas nossas: `var(--apprumo-*)` ou classes Spartan (`bg-primary`, `text-muted-foreground`).
+Paleta só em `src/estilos/tokens.css` (`--apprumo-*` e `--primary` Spartan). `src/styles.css` só importa o arquivo.
+
+Telas nossas: `var(--apprumo-*)` ou classes Spartan (`bg-primary`, `text-muted-foreground`).
 
 ```css
 /* ERRADO (tela nossa) */
@@ -18,4 +20,4 @@ color: var(--apprumo-cor-primaria);
 
 Helm em `compartilhado/ui/` é copiado da CLI — não reescrever paleta lá; mude os tokens.
 Nova cor de marca = `tokens.css` + OK do humano. Sem gradiente nem dark mode no MVP.
-Valores monetários: classe `apprumo-dinheiro`.
+Valores monetários: classe `apprumo-dinheiro` + pipe `dinheiro`.

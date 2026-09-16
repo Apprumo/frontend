@@ -48,4 +48,35 @@ describe('interceptorJwt', () => {
     expect(sessao.autenticado()).toBe(true);
     mock.verify();
   });
+
+  it('renova o access em 401 de rota autenticada', () => {
+    const http = TestBed.inject(HttpClient);
+    const mock = TestBed.inject(HttpTestingController);
+    const sessao = TestBed.inject(ServicoAuth);
+    sessao.guardarSessao('acesso-velho', 'refresh-token');
+
+    let nome: string | undefined;
+    http.get<{ nome: string }>(`${ambiente.apiUrl}/auth/usuario/`).subscribe({
+      next: (usuario) => {
+        nome = usuario.nome;
+      },
+    });
+
+    mock.expectOne(`${ambiente.apiUrl}/auth/usuario/`).flush(null, {
+      status: 401,
+      statusText: 'Unauthorized',
+    });
+
+    const renovacao = mock.expectOne(`${ambiente.apiUrl}/auth/refresh/`);
+    expect(renovacao.request.body).toEqual({ refresh: 'refresh-token' });
+    renovacao.flush({ access: 'acesso-novo', refresh: 'refresh-novo' });
+
+    const repetida = mock.expectOne(`${ambiente.apiUrl}/auth/usuario/`);
+    expect(repetida.request.headers.get('Authorization')).toBe('Bearer acesso-novo');
+    repetida.flush({ id: '1', nome: 'Ana', email: 'ana@example.com', criado_em: '2026-01-01' });
+
+    expect(nome).toBe('Ana');
+    expect(sessao.tokenAcesso()).toBe('acesso-novo');
+    mock.verify();
+  });
 });

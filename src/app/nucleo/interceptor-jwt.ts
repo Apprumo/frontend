@@ -15,7 +15,7 @@ const SEM_BEARER = [
   '/auth/sair/',
 ];
 
-export function ehAuthPublica(url: string): boolean {
+function ehAuthPublica(url: string): boolean {
   return SEM_BEARER.some((caminho) => url.includes(caminho));
 }
 

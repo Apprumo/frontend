@@ -30,4 +30,4 @@ API local: `http://localhost:8000/api/v1` (`src/app/nucleo/ambiente.ts`).
 
 ## IA
 
-Mesmo caminho de ouro do backend: `/nova-feature`, `/melhoria`, `/analisa-bug`, `/corrigir-bug`, `/revisar`. Constituição: `AGENTS.md`.
+Mesmo caminho de ouro do backend: `/nova-feature`, `/melhoria`, `/analisa-bug`, `/corrigir-bug`, `/revisar`. Constituição: `AGENTS.md`. Pastas (`nucleo/`, `compartilhado/`, `funcionalidades/`): `docs/arquitetura.md`.

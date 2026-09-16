@@ -1,14 +1,14 @@
 ---
-description: Tokens, JWT e portões do frontend Apprumo — vale em toda conversa
+description: Invariantes do frontend Apprumo — vale em toda conversa
 alwaysApply: true
 ---
 
 # Apprumo frontend — invariantes
 
-Siga `AGENTS.md`. Leia o doc da fatia antes de implementar (`docs/ai.md` tem o índice).
+Siga `AGENTS.md`. Pastas: `docs/arquitetura.md` (`nucleo/`, `compartilhado/`, `funcionalidades/` — não criar `core/` nem `features/`).
 
-- Conversa e código em **pt-BR**. Nunca `usuario_id` no body.
-- Não calcular saldo/reserva/parcela/aporte. Só chamar `/api/v1/` e formatar BRL.
+- Conversa e código em **pt-BR**. Signal forms. Classe `Servico*`. Nunca `usuario_id` no body.
+- Não calcular saldo/reserva/parcela/aporte. Dinheiro é string decimal; formatar BRL.
 - Paleta em `src/estilos/tokens.css`; telas usam `var(--apprumo-*)` ou classes Spartan (`bg-primary`).
 - Parar e pedir OK antes de inventar endpoint ou calcular dinheiro no cliente.
 - Não commit/push sem pedido explícito. Não editar `.env`.

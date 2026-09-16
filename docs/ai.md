@@ -1,8 +1,6 @@
 # Harness de IA (Cursor e Claude Code)
 
-Convenções e fluxos do frontend Apprumo. Constituição: `AGENTS.md`. Claude: `CLAUDE.md`.
-
-Conversa, código, testes e mensagens: **português brasileiro**. Hospedagem: `docs/hospedagem.md`.
+Constituição: `AGENTS.md`. Pastas: `docs/arquitetura.md`. Claude Code: `CLAUDE.md`.
 
 ## Quem dispara o quê
 
@@ -32,24 +30,19 @@ bug          → /analisa-bug  → /corrigir-bug ─┘
 | `/corrigir-bug` | Aplica a análise, com TDD |
 | `/revisar` | Diff antes de mergear — sem commit/push/PR |
 
-No Cursor, os mesmos nomes funcionam se as skills em `.claude/skills/` forem carregadas.
+No Cursor, os mesmos nomes funcionam se as skills em `.cursor/skills/` (espelho de `.claude/skills/`) estiverem carregadas.
 
 ## Portões
 
-Parar e pedir OK antes de:
+Parar e pedir OK antes de inventar endpoint/campo ou calcular saldo no cliente — skills `guarda-contrato-http` e `guarda-sem-calculo-financeiro` (`AGENTS.md`).
 
-- inventar endpoint/campo (`guarda-contrato-http`)
-- calcular saldo/parcela/reserva/aporte no cliente (`guarda-sem-calculo-financeiro`)
+Git é decisão humana. `.env` não é lido nem editado pela IA.
 
-Git é decisão humana. `.env` não é lido nem editado pela IA (`permissions.deny`).
-
-## Layout
+## Layout dos arquivos de IA
 
 - Rules Cursor: `.cursor/rules/`
-- Rules Claude: `.claude/rules/`
-- Skills (comandos + procedimentos): `.claude/skills/` (espelho em `.cursor/skills/`)
-- Subagents: `.claude/agents/`
+- Rules Claude: `.claude/rules/` (mesmo corpo que o Cursor no mesmo tema; `00-project.mdc` só existe no Cursor — Claude usa `AGENTS.md`)
+- Skills: `.claude/skills/` e `.cursor/skills/` (espelho)
+- Subagents: `.claude/agents/` (não há cópia em `.cursor/agents/`)
 - PLANs: `docs/plans/`
 - Relatórios de bug: `docs/bugs/`
-- Tokens: `src/estilos/tokens.css`
-- UI: Spartan (Helm em `src/app/compartilhado/ui/`) + Tailwind v4

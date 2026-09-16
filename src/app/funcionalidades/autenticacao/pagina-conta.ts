@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
-import { ServicoAutenticacao } from '../autenticacao/autenticacao.service';
+import { ServicoAutenticacao } from './autenticacao.service';
 
 @Component({
   selector: 'app-pagina-conta',

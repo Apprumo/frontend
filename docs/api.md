@@ -25,7 +25,7 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 
 Campos em português (`valor`, `data_vencimento`). **`usuario` nunca vai no JSON deste cliente** — o backend usa `request.user`.
 
-Valores monetários: string decimal `"10.50"`. Exibir com o pipe `dinheiro`. Não somar no Angular.
+Tipos TypeScript do cliente **espelham** esse JSON. Não invente propriedade. Valores monetários: string decimal `"10.50"` (não `number`). Exibir com o pipe `dinheiro`. Não somar no Angular.
 
 ## Auth
 

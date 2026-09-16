@@ -4,8 +4,22 @@ globs: "**/*.{css,html}"
 alwaysApply: false
 ---
 
-# Tokens
+# Tokens visuais
 
-Paleta e fonte em `src/estilos/tokens.css`. Spartan mapeia `--primary` etc. em `src/styles.css`.
-Telas: `var(--apprumo-*)` ou classes semânticas (`bg-primary`).
-Helm copiado não se traduz. Dinheiro: `apprumo-dinheiro` + pipe `dinheiro`. Sem gradiente.
+Paleta só em `src/estilos/tokens.css` (`--apprumo-*` e `--primary` Spartan). `src/styles.css` só importa o arquivo.
+
+Telas nossas: `var(--apprumo-*)` ou classes Spartan (`bg-primary`, `text-muted-foreground`).
+
+```css
+/* ERRADO (tela nossa) */
+color: #1B6B4A;
+
+/* CERTO */
+color: var(--apprumo-cor-primaria);
+/* ou */
+@apply text-primary;
+```
+
+Helm em `compartilhado/ui/` é copiado da CLI — não reescrever paleta lá; mude os tokens.
+Nova cor de marca = `tokens.css` + OK do humano. Sem gradiente nem dark mode no MVP.
+Valores monetários: classe `apprumo-dinheiro` + pipe `dinheiro`.

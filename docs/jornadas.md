@@ -2,9 +2,10 @@
 
 Mapa de produto para **backend e Angular**. Cada jornada é um objetivo do usuário (uma fatia). Telas, rotas do app, endpoints e campos ficam juntos.
 
-Ordem de entrega: `docs/roadmap.md`. Regras: `docs/regras_negocio.md`. Contrato HTTP: `docs/api_rest.md`. Visual e pastas: `docs/frontend.md`. Fórmulas: `docs/calculos_financeiro.md`.
+Ordem de entrega neste repo: `docs/roadmap.md`. Pastas: `docs/arquitetura.md`. Contrato HTTP (resumo): `docs/api.md`.
+Canônico de regras, API e fórmulas: **backend** (`docs/regras_negocio.md`, `docs/api_rest.md`, `docs/calculos_financeiro.md`).
 
-O front **não inventa** endpoint, campo ou cálculo. Se a jornada marca contrato como incompleto, a tela só entra depois do PLAN fechar `docs/api_rest.md`.
+O front **não inventa** endpoint, campo ou cálculo. Se a jornada marca contrato como incompleto, a tela só entra depois do PLAN fechar o contrato no backend (`docs/api_rest.md`) e o resumo neste repo (`docs/api.md`).
 
 Prefixo da API: `/api/v1/`. Dinheiro na API: string decimal (`"10.50"`). O Angular só formata BRL para exibir. Nunca enviar `usuario` / `usuario_id` / `user_id` no body.
 
@@ -15,7 +16,7 @@ Prefixo da API: `/api/v1/`. Dinheiro na API: string decimal (`"10.50"`). O Angul
 | Selo | Significado |
 |---|---|
 | **Pronto no backend** | Endpoint e campos já existem; o Angular pode implementar a jornada |
-| **Contrato parcial** | Rota listada em `docs/api_rest.md`, mas campos/verbos ainda não estão fechados |
+| **Contrato parcial** | Rota listada no backend (`docs/api_rest.md`), mas campos/verbos ainda não estão fechados |
 | **Só domínio** | Existe em regras/modelagem; **não** há contrato HTTP completo — não implementar tela “de verdade” |
 
 Rotas com `/` (ex.: `/entrar`) são do **Angular**. Rotas com `/auth/` ou `/despesas/` são da **API**.
@@ -28,7 +29,7 @@ Rotas com `/` (ex.: `/entrar`) são do **Angular**. Rotas com `/auth/` ou `/desp
 |---|---|---|---|---|
 | J1 | Cadastrar-se | MVP | Pronto no backend | `/cadastro` |
 | J2 | Entrar | MVP | Pronto no backend | `/entrar` |
-| J3 | Recuperar senha | MVP | Pronto no backend | `/recuperar`, `/recuperar/nova` |
+| J3 | Recuperar senha | MVP | Pronto no backend | `/recuperar`, `/recuperar/enviado`, `/recuperar/nova` |
 | J4 | Sessão (renovar, sair) | MVP | Pronto no backend | (interceptor + layout) |
 | J5 | Conta (ver / excluir) | MVP | Pronto no backend | `/conta` |
 | J6 | Categorias | MVP | Contrato parcial | `/categorias` |
@@ -48,7 +49,7 @@ Rotas com `/` (ex.: `/entrar`) são do **Angular**. Rotas com `/auth/` ou `/desp
 | J20 | Demonstrativo da carteira | Fase 4 | Contrato parcial | `/investimentos` |
 | J21 | Dashboard | Fase 4 | Só domínio | `/inicio` |
 
-Fora do roadmap atual (não desenhar tela agora): divisão de despesas entre usuários (`docs/regras_negocio.md` §7), importação de fatura PDF (§13).
+Fora do roadmap atual (não desenhar tela agora): divisão de despesas entre usuários (backend `docs/regras_negocio.md` §7), importação de fatura PDF (§13).
 
 ---
 
@@ -56,7 +57,7 @@ Fora do roadmap atual (não desenhar tela agora): divisão de despesas entre usu
 
 Depois de J1 ou J2, o usuário entra no layout logado.
 
-**Pasta Angular:** `funcionalidades/` + `nucleo/` + `compartilhado/` (`docs/frontend.md`).
+**Pasta Angular:** `funcionalidades/` + `nucleo/` + `compartilhado/` (`docs/arquitetura.md`).
 
 **Guard:** rota autenticada exige `access`. Sem token → `/entrar`.
 
@@ -290,7 +291,7 @@ Não há endpoint de editar nome/e-mail nesta fase.
 
 App backend: `apps/financeiro/`. Pasta Angular: `funcionalidades/financeiro/`.
 
-`docs/api_rest.md` hoje só lista `GET`/`POST` de categorias, despesas e rendas **sem campos**. Abaixo: o que o domínio já exige (`docs/regras_negocio.md`, `docs/modelagem_de_dados.md`) e o que **não** pode ir para o front até o PLAN fechar o contrato.
+backend `docs/api_rest.md` hoje só lista `GET`/`POST` de categorias, despesas e rendas **sem campos**. Abaixo: o que o domínio já exige (backend `docs/regras_negocio.md`, backend `docs/modelagem_de_dados.md`) e o que **não** pode ir para o front até o PLAN fechar o contrato.
 
 Isolamento: listagens só do `request.user`. Exceção futura: despesa compartilhada (não é MVP).
 
@@ -300,7 +301,7 @@ Isolamento: listagens só do `request.user`. Exceção futura: despesa compartil
 
 **Selo:** contrato parcial.
 
-**Objetivo:** ter categorias próprias para classificar despesas. Toda despesa **obriga** categoria (`docs/regras_negocio.md` §3). Por isso esta jornada vem **antes** de J7.
+**Objetivo:** ter categorias próprias para classificar despesas. Toda despesa **obriga** categoria (backend `docs/regras_negocio.md` §3). Por isso esta jornada vem **antes** de J7.
 
 **Pré-condição:** autenticado (J1/J2).
 
@@ -363,9 +364,9 @@ Usuário cria despesa → validação no backend → salva → backend recalcula
 | `GET` | `/despesas/` | Bearer |
 | `POST` | `/despesas/` | Bearer |
 
-`GET`/`PATCH`/`DELETE` por id são o padrão CRUD (`docs/padrao_crud.md`), mas **ainda não** estão em `docs/api_rest.md`.
+`GET`/`PATCH`/`DELETE` por id são o padrão CRUD (backend `docs/padrao_crud.md`), mas **ainda não** estão em backend `docs/api_rest.md`.
 
-### Campos de domínio (`docs/modelagem_de_dados.md` + §4)
+### Campos de domínio (backend `docs/modelagem_de_dados.md` + §4)
 
 O PLAN deve expor em pt-BR (nomes JSON a confirmar no contrato):
 
@@ -384,7 +385,7 @@ Lista: não somar valores no cliente. Totais vêm de J10 quando existir.
 
 - Fixa: aluguel, internet, assinatura, condomínio (exemplos).
 - Variável: lazer, compras, manutenção, alimentação eventual.
-- Não paga entra nas obrigações; **não** entra no saldo efetivamente pago (`docs/calculos_financeiro.md`, J8, J10).
+- Não paga entra nas obrigações; **não** entra no saldo efetivamente pago (backend `docs/calculos_financeiro.md`, J8, J10).
 
 ### Fora desta jornada
 
@@ -398,7 +399,7 @@ Cartão, parcelas, divisão entre usuários, exclusão (quando o contrato tiver 
 
 **Objetivo:** alternar paga / não paga. O backend atualiza status e recalcula saldo (`docs/fluxos_financeiros.md`).
 
-**Pré-condição:** J7. Contrato HTTP **ausente** — não há verbo de pagamento em `docs/api_rest.md`.
+**Pré-condição:** J7. Contrato HTTP **ausente** — não há verbo de pagamento em backend `docs/api_rest.md`.
 
 ### Fluxo (quando o contrato existir)
 
@@ -410,11 +411,11 @@ Cartão, parcelas, divisão entre usuários, exclusão (quando o contrato tiver 
 
 Reusa `/despesas` (chip ou interruptor) e, se houver, `/despesas/:id`.
 
-Estados visuais: pago → `--apprumo-cor-sucesso`; pendente → `--apprumo-cor-aviso` (`docs/frontend.md`). Sem terceira cor de marca.
+Estados visuais: pago → `--apprumo-cor-sucesso`; pendente → `--apprumo-cor-aviso` (`src/estilos/tokens.css`). Sem terceira cor de marca.
 
 ### Endpoint
 
-A definir no PLAN (ex.: `PATCH` no recurso ou `@action` de negócio). Só depois de entrar em `docs/api_rest.md`.
+A definir no PLAN (ex.: `PATCH` no recurso ou `@action` de negócio). Só depois de entrar em backend `docs/api_rest.md`.
 
 ### Campos de domínio
 
@@ -448,7 +449,7 @@ Criar renda → validação → salva → cálculos no backend. Alteração/excl
 | `GET` | `/rendas/` | Bearer |
 | `POST` | `/rendas/` | Bearer |
 
-### Campos de domínio (`docs/modelagem_de_dados.md` + §6)
+### Campos de domínio (backend `docs/modelagem_de_dados.md` + §6)
 
 | Conceito | Notas |
 |---|---|
@@ -471,11 +472,11 @@ Editar/excluir até o contrato listar os verbos. Não calcular “total de renda
 
 **Pré-condição:** J7 e J9 no ar (senão a tela só mostra vazio/zero vindos da API, nunca contas locais).
 
-Não existe rota de saldo em `docs/api_rest.md`. **Não** inventar `GET /saldo/` no front.
+Não existe rota de saldo em backend `docs/api_rest.md`. **Não** inventar `GET /saldo/` no front.
 
 ### O que a tela deve **exibir** (quando a API existir)
 
-Cálculos obrigatórios por mês (`docs/regras_negocio.md` §9.1 e `docs/calculos_financeiro.md`):
+Cálculos obrigatórios por mês (backend `docs/regras_negocio.md` §9.1 e backend `docs/calculos_financeiro.md`):
 
 | Informação na tela | Fórmula (só backend) |
 |---|---|
@@ -489,7 +490,7 @@ Cálculos obrigatórios por mês (`docs/regras_negocio.md` §9.1 e `docs/calculo
 
 Elementos que o cálculo deve considerar quando as fases existirem: parcelamentos, despesas compartilhadas, rendas fixas/extras, status de pagamento, valores guardados, planejamentos (§9.2).
 
-**Não misturar na mesma cifra:** saldo de caixa, reserva guardada e patrimônio investido (`docs/regras_negocio.md` §12.5).
+**Não misturar na mesma cifra:** saldo de caixa, reserva guardada e patrimônio investido (backend `docs/regras_negocio.md` §12.5).
 
 ### Telas (proposta)
 
@@ -527,7 +528,7 @@ Apps: `apps/cartoes/`, `apps/parcelamentos/`. Pasta Angular: `funcionalidades/ca
 | `GET` | `/cartoes/` | Bearer |
 | `POST` | `/cartoes/` | Bearer |
 
-### Campos de domínio (`docs/modelagem_de_dados.md`)
+### Campos de domínio (backend `docs/modelagem_de_dados.md`)
 
 | Conceito | Notas |
 |---|---|
@@ -548,7 +549,7 @@ Importação de fatura PDF é §13 (futuro), não esta jornada.
 
 **Objetivo:** lançar despesa vinculada a um cartão (J11 + J7).
 
-Não há campo `cartao` em `docs/api_rest.md`. A tela de `/despesas/nova` só ganha o seletor de cartão quando o contrato existir.
+Não há campo `cartao` em backend `docs/api_rest.md`. A tela de `/despesas/nova` só ganha o seletor de cartão quando o contrato existir.
 
 À vista vs cartão deve ser distinguível na lista.
 
@@ -571,7 +572,7 @@ Cada parcela: valor proporcional ao total; mesmo identificador de parcelamento; 
 
 Cartão parcelado segue as mesmas regras (§8.1).
 
-Arredondamento e divisão de centavos: só em serviço, quando o PLAN fechar a fórmula (`docs/calculos_financeiro.md`).
+Arredondamento e divisão de centavos: só em serviço, quando o PLAN fechar a fórmula (backend `docs/calculos_financeiro.md`).
 
 ---
 
@@ -589,13 +590,13 @@ Endpoint e campos: a fechar. Recalcular saldo no backend, não no cliente.
 
 # Fase 3 — objetivos, planejamento, reserva
 
-Apps: `apps/objetivos/`, `apps/planejamento/`, `apps/reservas/`. Pastas Angular: `objetivos/`, e (quando o front criar) planejamentos/reservas — hoje `docs/frontend.md` lista `objetivos/` e `reservas/`.
+Apps: `apps/objetivos/`, `apps/planejamento/`, `apps/reservas/`. Pastas Angular: `objetivos/` e `reservas/` em `docs/arquitetura.md` (hoje só `.gitkeep` até a fatia existir). Planejamentos: criar pasta só com PLAN.
 
-**Invariante:** guardar dinheiro **não** é despesa. Reduz saldo disponível; continua no patrimônio (`docs/regras_negocio.md` §10.1, §11.7).
+**Invariante:** guardar dinheiro **não** é despesa. Reduz saldo disponível; continua no patrimônio (backend `docs/regras_negocio.md` §10.1, §11.7).
 
 Nenhum aporte pode ultrapassar o saldo disponível do mês. Essa validação é do backend; a tela só mostra o erro.
 
-Não há endpoints desses recursos em `docs/api_rest.md`.
+Não há endpoints desses recursos em backend `docs/api_rest.md`.
 
 ---
 
@@ -645,7 +646,7 @@ Excluir objetivo não apaga histórico de aportes (§10.9). Histórico consultá
 
 **Objetivo:** meta com prazo; ver quanto aportar por mês.
 
-Fórmula do backend (`docs/regras_negocio.md` §11.4):
+Fórmula no backend (`docs/regras_negocio.md` §11.4):
 
 `AporteMensalNecessario = (ValorObjetivo − ValorAtual) / QuantidadeDeMeses`
 
@@ -744,7 +745,7 @@ Dividendos, preço médio automático, importação de nota, gráfico avançado 
 
 **Selo:** só domínio.
 
-**Objetivo:** alterar posição ou marcação. `docs/api_rest.md` cita movimentações “no recurso do ativo, em pt-BR”, **sem** path fechado.
+**Objetivo:** alterar posição ou marcação. backend `docs/api_rest.md` cita movimentações “no recurso do ativo, em pt-BR”, **sem** path fechado.
 
 ### Telas
 
@@ -799,7 +800,7 @@ Arredondamento: 2 casas, `ROUND_HALF_UP`. Soma da distribuição pode ser ajusta
 
 **Objetivo:** visão do mês + carteira, **sem** misturar cifras.
 
-Quando existir, `/inicio` pode passar a ser o dashboard: blocos separados para saldo de caixa (J10), valores guardados (J15–J17) e patrimônio investido (J20). Patrimônio total só se a API enviar esse campo (`docs/calculos_financeiro.md`); o front não soma os três.
+Quando existir, `/inicio` pode passar a ser o dashboard: blocos separados para saldo de caixa (J10), valores guardados (J15–J17) e patrimônio investido (J20). Patrimônio total só se a API enviar esse campo (backend `docs/calculos_financeiro.md`); o front não soma os três.
 
 ---
 
@@ -815,7 +816,7 @@ Quando existir, `/inicio` pode passar a ser o dashboard: blocos separados para s
 ## Como usar no dia a dia
 
 1. Escolher **uma** jornada (ex.: J6, depois J7 — não as duas misturadas no mesmo PLAN).
-2. `/nova-feature` no backend: fechar contrato em `docs/api_rest.md` (portão) + testes + API.
+2. `/nova-feature` no backend: fechar contrato em backend `docs/api_rest.md` (portão) + testes + API.
 3. No repo Angular: as telas desta jornada, serviços HTTP, estados vazio/erro, sem cálculo de saldo.
 4. Só então a próxima linha do mapa.
 
