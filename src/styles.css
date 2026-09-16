@@ -5,40 +5,6 @@
 @import '@spartan-ng/brain/hlm-tailwind-preset.css';
 @import './estilos/tokens.css';
 
-/* Spartan (bg-primary, text-muted-foreground, …) lê estas variáveis.
-   Valores vêm só de --apprumo-*. Sem Geist, sem paleta oklch padrão. */
-:root {
-  color-scheme: light;
-  --font-sans: var(--apprumo-fonte);
-  --radius: var(--apprumo-raio);
-  --background: var(--apprumo-cor-fundo);
-  --foreground: var(--apprumo-cor-texto);
-  --card: var(--apprumo-cor-superficie);
-  --card-foreground: var(--apprumo-cor-texto);
-  --popover: var(--apprumo-cor-superficie);
-  --popover-foreground: var(--apprumo-cor-texto);
-  --primary: var(--apprumo-cor-primaria);
-  --primary-foreground: var(--apprumo-cor-sobre-primaria);
-  --secondary: var(--apprumo-cor-primaria-fraca);
-  --secondary-foreground: var(--apprumo-cor-primaria-hover);
-  --muted: var(--apprumo-cor-primaria-fraca);
-  --muted-foreground: var(--apprumo-cor-texto-suave);
-  --accent: var(--apprumo-cor-primaria-fraca);
-  --accent-foreground: var(--apprumo-cor-primaria-hover);
-  --destructive: var(--apprumo-cor-perigo);
-  --border: var(--apprumo-cor-borda);
-  --input: var(--apprumo-cor-borda);
-  --ring: var(--apprumo-cor-primaria);
-  --sidebar: var(--apprumo-cor-superficie);
-  --sidebar-foreground: var(--apprumo-cor-texto);
-  --sidebar-primary: var(--apprumo-cor-primaria);
-  --sidebar-primary-foreground: var(--apprumo-cor-sobre-primaria);
-  --sidebar-accent: var(--apprumo-cor-primaria-fraca);
-  --sidebar-accent-foreground: var(--apprumo-cor-primaria-hover);
-  --sidebar-border: var(--apprumo-cor-borda);
-  --sidebar-ring: var(--apprumo-cor-primaria);
-}
-
 @layer base {
   html,
   body {

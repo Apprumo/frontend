@@ -22,6 +22,7 @@ src/
     │   └── ui/             # Helm (copiado da CLI Spartan; não traduzir)
     └── funcionalidades/
         ├── autenticacao/
+        ├── inicio/
         ├── financeiro/
         ├── cartoes/
         ├── objetivos/
@@ -30,7 +31,7 @@ src/
 
 Uma pasta de funcionalidade = uma fatia. Sem “god module”. Componentes standalone; estado com signals; HTTP em serviços da fatia.
 
-Rotas em português: `/entrar`, `/despesas`, `/rendas`, `/cartoes`.
+Rotas em português: `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/rendas`, `/cartoes`.
 
 Helm novo: `ng g @spartan-ng/cli:ui <nome>` (já estão copiados os primitivos). Brain via `@spartan-ng/brain`.
 
@@ -39,7 +40,8 @@ Helm novo: `ng g @spartan-ng/cli:ui <nome>` (já estão copiados os primitivos).
 | Pasta | Telas (MVP) | Não faz |
 |---|---|---|
 | `nucleo/` | JWT, guarda, `apiUrl` | Lógica de saldo |
-| `autenticacao/` | `/entrar` | Guardar senha |
+| `autenticacao/` | `/entrar`, `/cadastro`, `/recuperar`, `/conta` | Guardar senha |
+| `inicio/` | `/inicio` (placeholder até J10) | Inventar saldo |
 | `financeiro/` | despesas, rendas | Somar saldo no cliente |
 | `cartoes/` | lista/fatura | Calcular limite localmente além do que a API devolver |
 | `objetivos/` | lista | Calcular aporte |

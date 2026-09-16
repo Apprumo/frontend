@@ -1,0 +1,62 @@
+<app-layout-autenticacao>
+  @if (!token) {
+    <div class="flex flex-col items-center gap-3 text-center">
+      <h1 class="text-2xl font-bold">Redefinir senha</h1>
+      <p class="text-muted-foreground text-sm text-balance">
+        Este link de redefinição é inválido ou expirou. Solicite um novo.
+      </p>
+      <a class="text-sm underline-offset-4 hover:underline" routerLink="/recuperar">Pedir novo link</a>
+    </div>
+  } @else {
+    <form [formRoot]="form">
+      <hlm-field-group>
+        <div class="flex flex-col items-center gap-1 text-center">
+          <h1 class="text-2xl font-bold">Redefinir senha</h1>
+          <p class="text-muted-foreground text-sm text-balance">
+            Digite a senha nova e confirme. Não é possível colar.
+          </p>
+        </div>
+        <hlm-field>
+          <label hlmFieldLabel for="senha">Senha</label>
+          <input
+            hlmInput
+            bloquearCola
+            type="password"
+            id="senha"
+            autocomplete="new-password"
+            [formField]="form.senha"
+          />
+          <app-indicador-forca-senha [senha]="form.senha().value()" />
+          @for (erro of form.senha().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="confirmacao">Confirme a senha</label>
+          <input
+            hlmInput
+            bloquearCola
+            type="password"
+            id="confirmacao"
+            autocomplete="new-password"
+            [formField]="form.confirmacao"
+          />
+          @for (erro of form.confirmacao().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        @if (erroEnvio(); as mensagem) {
+          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        }
+        <hlm-field>
+          <button hlmBtn class="w-full" type="submit" [disabled]="form().submitting()">Confirmar</button>
+        </hlm-field>
+        <hlm-field>
+          <p hlmFieldDescription class="text-center">
+            <a class="underline-offset-4 hover:underline" routerLink="/entrar">Voltar a entrar</a>
+          </p>
+        </hlm-field>
+      </hlm-field-group>
+    </form>
+  }
+</app-layout-autenticacao>

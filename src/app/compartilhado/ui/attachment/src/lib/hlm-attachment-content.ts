@@ -2,14 +2,11 @@ import { Directive } from '@angular/core';
 import { classes } from '@spartan-ng/helm/utils';
 
 @Directive({
-  selector: '[hlmAttachmentContent],hlm-attachment-content',
-  host: { 'data-slot': 'attachment-content' },
+	selector: '[hlmAttachmentContent],hlm-attachment-content',
+	host: { 'data-slot': 'attachment-content' },
 })
 export class HlmAttachmentContent {
-  constructor() {
-    classes(
-      () =>
-        'min-w-0 flex-1 leading-normal max-w-full group-data-[orientation=vertical]/attachment:px-1',
-    );
-  }
+	constructor() {
+		classes(() => 'min-w-0 flex-1 leading-snug max-w-full group-data-[orientation=vertical]/attachment:px-1');
+	}
 }

@@ -1,0 +1,18 @@
+<div class="grid min-h-svh lg:grid-cols-2">
+  <div class="flex flex-col gap-4 p-6 md:p-10">
+    <a class="flex items-center gap-2 font-medium text-foreground no-underline" routerLink="/entrar">
+      <span
+        class="bg-primary text-primary-foreground flex size-6 items-center justify-center rounded-md text-xs font-bold"
+      >
+        A
+      </span>
+      Apprumo
+    </a>
+    <div class="flex flex-1 items-center justify-center">
+      <div class="w-full max-w-xs">
+        <ng-content />
+      </div>
+    </div>
+  </div>
+  <div class="bg-muted relative hidden lg:block" aria-hidden="true"></div>
+</div>

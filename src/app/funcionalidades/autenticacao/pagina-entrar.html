@@ -1,21 +1,50 @@
-<section class="mx-auto w-full max-w-md">
-  <div hlmCard>
-    <div hlmCardHeader>
-      <h1 hlmCardTitle>Entrar</h1>
-      <p hlmCardDescription>
-        Finanças pessoais — o saldo vem da API, não desta tela.
-      </p>
-    </div>
-    <div hlmCardContent class="space-y-3">
-      <p class="text-muted-foreground text-sm">
-        Login JWT entra na próxima fatia. Por enquanto, só o visual dos tokens.
-      </p>
-      <p class="apprumo-dinheiro text-lg font-bold">
-        Exemplo de valor: {{ exemploValor | dinheiro }}
-      </p>
-    </div>
-    <div hlmCardFooter>
-      <button hlmBtn type="button" disabled>Entrar</button>
-    </div>
-  </div>
-</section>
+<app-layout-autenticacao>
+  <form [formRoot]="form">
+    <hlm-field-group>
+      <div class="flex flex-col items-center gap-1 text-center">
+        <h1 class="text-2xl font-bold">Entrar</h1>
+        <p class="text-muted-foreground text-sm text-balance">
+          Informe o e-mail e a senha da sua conta.
+        </p>
+      </div>
+      <hlm-field>
+        <label hlmFieldLabel for="email">E-mail</label>
+        <input
+          hlmInput
+          type="email"
+          id="email"
+          placeholder="voce@exemplo.com"
+          autocomplete="email"
+          [formField]="form.email"
+        />
+        @for (erro of form.email().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field>
+        <div class="flex items-center">
+          <label hlmFieldLabel for="senha">Senha</label>
+          <a class="ms-auto text-sm underline-offset-4 hover:underline" routerLink="/recuperar">
+            Esqueci a senha
+          </a>
+        </div>
+        <input hlmInput type="password" id="senha" autocomplete="current-password" [formField]="form.senha" />
+        @for (erro of form.senha().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+      @if (erroEnvio(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+      <hlm-field>
+        <button hlmBtn class="w-full" type="submit" [disabled]="form().submitting()">Entrar</button>
+      </hlm-field>
+      <hlm-field>
+        <p hlmFieldDescription class="text-center">
+          Não tem conta?
+          <a class="underline-offset-4 hover:underline" routerLink="/cadastro">Criar conta</a>
+        </p>
+      </hlm-field>
+    </hlm-field-group>
+  </form>
+</app-layout-autenticacao>

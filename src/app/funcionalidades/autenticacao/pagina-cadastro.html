@@ -1,0 +1,74 @@
+<app-layout-autenticacao>
+  <form [formRoot]="form">
+    <hlm-field-group>
+      <div class="flex flex-col items-center gap-1 text-center">
+        <h1 class="text-2xl font-bold">Criar conta</h1>
+        <p class="text-muted-foreground text-sm text-balance">
+          Preencha nome, e-mail e senha para começar no Apprumo.
+        </p>
+      </div>
+      <hlm-field>
+        <label hlmFieldLabel for="nome">Nome</label>
+        <input hlmInput type="text" id="nome" autocomplete="name" [formField]="form.nome" />
+        @for (erro of form.nome().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field>
+        <label hlmFieldLabel for="email">E-mail</label>
+        <input
+          hlmInput
+          type="email"
+          id="email"
+          placeholder="voce@exemplo.com"
+          autocomplete="email"
+          [formField]="form.email"
+        />
+        @for (erro of form.email().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field>
+        <label hlmFieldLabel for="senha">Senha</label>
+        <input
+          hlmInput
+          bloquearCola
+          type="password"
+          id="senha"
+          autocomplete="new-password"
+          [formField]="form.senha"
+        />
+        <app-indicador-forca-senha [senha]="form.senha().value()" />
+        @for (erro of form.senha().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+      <hlm-field>
+        <label hlmFieldLabel for="confirmacao">Confirme a senha</label>
+        <input
+          hlmInput
+          bloquearCola
+          type="password"
+          id="confirmacao"
+          autocomplete="new-password"
+          [formField]="form.confirmacao"
+        />
+        @for (erro of form.confirmacao().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+      @if (erroEnvio(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+      <hlm-field>
+        <button hlmBtn class="w-full" type="submit" [disabled]="form().submitting()">Cadastrar</button>
+      </hlm-field>
+      <hlm-field>
+        <p hlmFieldDescription class="text-center">
+          Já tem conta?
+          <a class="underline-offset-4 hover:underline" routerLink="/entrar">Entrar</a>
+        </p>
+      </hlm-field>
+    </hlm-field-group>
+  </form>
+</app-layout-autenticacao>

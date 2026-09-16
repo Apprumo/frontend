@@ -2,7 +2,7 @@
 
 Prefixo: `/api/v1/` (ver `ambiente.apiUrl`).
 Idioma: pt-BR (rotas e campos JSON).
-Canônico: backend `docs/api_rest.md`. Não duplicar fórmulas aqui.
+Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmulas aqui.
 
 ## Base
 
@@ -11,8 +11,13 @@ Canônico: backend `docs/api_rest.md`. Não duplicar fórmulas aqui.
 
 ## Endpoints conhecidos
 
-- `POST /auth/cadastro/`
-- `POST /auth/login/`
+- `POST /auth/cadastro/` — body: `nome`, `email`, `senha` (sem `usuario_id`); 201: `access`, `refresh`
+- `POST /auth/login/` — body: `email`, `senha`; 200: `access`, `refresh`; 401: `detail`
+- `POST /auth/recuperacao/` — body: `email`; 204 sempre
+- `POST /auth/recuperacao/confirmar/` — body: `token`, `nova_senha`; 204
+- `POST /auth/refresh/` — body: `refresh`; 200: `access`, `refresh`
+- `POST /auth/sair/` — body: `refresh`; 204
+- `GET /auth/usuario/` — Bearer; 200: `id`, `nome`, `email`, `criado_em`
 - `GET`/`POST /despesas/`
 - `GET`/`POST /categorias/`
 - `GET`/`POST /rendas/`
@@ -24,6 +29,6 @@ Valores monetários: string decimal `"10.50"`. Exibir com o pipe `dinheiro`. Nã
 
 ## Auth
 
-Header `Authorization: Bearer <access>`. 401 → renovar ou `/entrar`.
+Header `Authorization: Bearer <access>`. 401 em rota autenticada → renovar com `refresh`; se falhar → `/entrar`. 401 de login/cadastro/recuperação permanece na tela pública.
 
 Se um endpoint não estiver nesta lista, não invente: peça a API no backend.

@@ -12,9 +12,9 @@ describe('App', () => {
     }).compileComponents();
   });
 
-  it('renderiza o layout', async () => {
+  it('renderiza o roteador', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    expect(fixture.nativeElement.querySelector('app-layout')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('router-outlet')).toBeTruthy();
   });
 });

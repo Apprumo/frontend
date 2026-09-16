@@ -1,6 +1,63 @@
-<header class="flex items-center border-b border-border bg-card px-6 py-4">
-  <a class="text-lg font-bold text-primary no-underline" routerLink="/entrar">Apprumo</a>
+<header class="bg-background sticky top-0 z-50 flex h-(--header-height) shrink-0 items-center gap-2 border-b px-4">
+  <button hlmSidebarTrigger type="button" [srOnlyText]="'Abrir menu'"></button>
+  <span class="font-semibold">Apprumo</span>
+  <span class="text-muted-foreground ms-auto truncate text-sm">{{ nome() }}</span>
 </header>
-<main class="flex-1 px-6 py-8">
-  <ng-content />
-</main>
+<hlm-sidebar-wrapper class="flex min-h-[calc(100svh-var(--header-height))]">
+  <hlm-sidebar sidebarContainerClass="top-(--header-height)! h-[calc(100svh-var(--header-height))]!">
+    <div hlmSidebarHeader>
+      <span class="px-2 text-sm font-medium">Menu</span>
+    </div>
+    <div hlmSidebarContent>
+      <div hlmSidebarGroup>
+        <div hlmSidebarGroupLabel>MVP</div>
+        <div hlmSidebarGroupContent>
+          <ul hlmSidebarMenu>
+            @for (item of itensMvp; track item.rota) {
+              <li hlmSidebarMenuItem>
+                <a
+                  hlmSidebarMenuButton
+                  [routerLink]="item.rota"
+                  routerLinkActive
+                  #ativo="routerLinkActive"
+                  [isActive]="ativo.isActive"
+                >
+                  <ng-icon [name]="item.icone" />
+                  <span>{{ item.rotulo }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+      <div hlmSidebarGroup>
+        <div hlmSidebarGroupLabel>Em breve</div>
+        <div hlmSidebarGroupContent>
+          <ul hlmSidebarMenu>
+            @for (item of itensFuturos; track item.rotulo) {
+              <li hlmSidebarMenuItem>
+                <button hlmSidebarMenuButton disabled type="button">
+                  <ng-icon [name]="item.icone" />
+                  <span>{{ item.rotulo }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div hlmSidebarFooter>
+      <ul hlmSidebarMenu>
+        <li hlmSidebarMenuItem>
+          <button hlmSidebarMenuButton type="button" (click)="sair()">
+            <ng-icon name="lucideLogOut" />
+            <span>Sair</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </hlm-sidebar>
+  <main hlmSidebarInset>
+    <router-outlet />
+  </main>
+</hlm-sidebar-wrapper>
