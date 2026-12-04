@@ -15,12 +15,11 @@
             @for (forma of formas; track forma.id) {
               <button
                 type="button"
-                class="flex flex-col gap-1 rounded-2xl border p-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50"
+                class="flex flex-col gap-1 rounded-2xl border p-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
                 [class.border-primary]="modelo().forma_pagamento === forma.id"
                 [class.bg-secondary]="modelo().forma_pagamento === forma.id"
                 [attr.aria-pressed]="modelo().forma_pagamento === forma.id"
-                [disabled]="!forma.disponivel"
-                (click)="forma.disponivel && escolherForma($any(forma.id))"
+                (click)="escolherForma(forma.id)"
               >
                 <span class="font-medium">{{ forma.rotulo }}</span>
                 <span class="text-muted-foreground text-xs">{{ forma.ajuda }}</span>
@@ -51,9 +50,42 @@
           }
         </hlm-field>
 
+        @if (noCartao()) {
+          <div class="grid gap-4 sm:grid-cols-2">
+            <hlm-field>
+              <label hlmFieldLabel for="cartao">Cartão</label>
+              @if (cartoes().length === 0) {
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-muted-foreground text-sm">Você ainda não tem cartão.</span>
+                  <a hlmBtn variant="outline" size="sm" routerLink="/cartoes/novo">Cadastrar cartão</a>
+                </div>
+              } @else {
+                <select
+                  id="cartao"
+                  class="bg-input/50 focus-visible:border-ring focus-visible:ring-ring/30 h-9 w-full rounded-3xl border border-transparent px-3 text-sm outline-none focus-visible:ring-3"
+                  [formField]="form.cartao"
+                >
+                  <option value="" disabled [selected]="modelo().cartao === ''">Escolha…</option>
+                  @for (cartao of cartoes(); track cartao.id) {
+                    <option [value]="cartao.id" [selected]="cartao.id === modelo().cartao">
+                      {{ cartao.nome }} (fecha dia {{ cartao.dia_fechamento }})
+                    </option>
+                  }
+                </select>
+              }
+            </hlm-field>
+            @if (parcelado()) {
+              <hlm-field>
+                <label hlmFieldLabel for="parcelas">Número de parcelas</label>
+                <input hlmInput id="parcelas" type="text" inputmode="numeric" maxlength="2" placeholder="2 a 48" [formField]="form.numero_parcelas" />
+              </hlm-field>
+            }
+          </div>
+        }
+
         <div class="grid gap-4 sm:grid-cols-2">
           <hlm-field>
-            <label hlmFieldLabel for="valor">Valor (R$)</label>
+            <label hlmFieldLabel for="valor">{{ parcelado() ? 'Valor total (R$)' : 'Valor (R$)' }}</label>
             <input hlmInput id="valor" inputmode="decimal" autocomplete="off" placeholder="0,00" class="apprumo-dinheiro" [formField]="form.valor" />
             @for (erro of form.valor().errors(); track erro) {
               <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
@@ -87,7 +119,7 @@
           }
         </hlm-field>
 
-        <fieldset class="flex flex-col gap-2">
+        <fieldset class="flex flex-col gap-2" [class.hidden]="parcelado()">
           <legend class="mb-2 text-sm font-medium">Repetição</legend>
           <div class="flex flex-wrap gap-2">
             @for (opcao of repeticoes; track opcao.id) {
@@ -125,7 +157,25 @@
           @for (linha of explicacao(); track linha) {
             <p>{{ linha }}</p>
           }
+          @if (parcelado()) {
+            @if (simulacao(); as s) {
+              <p class="font-medium">
+                1ª a {{ s.numero_parcelas - 1 }}ª parcela: {{ s.valor_parcela | dinheiro }}<br />
+                {{ s.numero_parcelas }}ª parcela: {{ s.valor_ultima | dinheiro }}
+              </p>
+            } @else {
+              <p class="opacity-80">Informe o valor total e o número de parcelas para ver os valores.</p>
+            }
+          }
         </section>
+
+        @if (original(); as despesa) {
+          @if (despesa.forma_pagamento === 'parcelado') {
+            <a hlmBtn variant="outline" [routerLink]="['/despesas', despesa.id, 'parcelas']">Ver parcelas</a>
+          } @else if (despesa.forma_pagamento === 'cartao' && despesa.cartao) {
+            <a hlmBtn variant="outline" [routerLink]="['/cartoes', despesa.cartao]">Ver fatura</a>
+          }
+        }
 
         @if (original(); as despesa) {
           @if (despesa.repeticao === 'fixa') {

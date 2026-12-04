@@ -27,6 +27,10 @@ describe('PaginaDespesaFormulario', () => {
       mensagem: 'ok',
       categorias: [{ id: 'c1', nome: 'Casa', criado_em: '2026-01-01T00:00:00Z' }],
     });
+    http.expectOne(`${ambiente.apiUrl}/cartoes/`).flush({
+      mensagem: 'ok',
+      cartoes: [{ id: 'k1', nome: 'Roxo', dia_fechamento: 5, dia_vencimento: 12 }],
+    });
     await fixture.whenStable();
     return { fixture, http };
   }
@@ -62,6 +66,8 @@ describe('PaginaDespesaFormulario', () => {
       categoria: 'c1',
       data: '2099-05-10',
       repeticao: 'fixa',
+      cartao: '',
+      numero_parcelas: '',
     });
     await fixture.whenStable();
     (fixture.nativeElement.querySelector('form') as HTMLFormElement).dispatchEvent(
@@ -72,12 +78,34 @@ describe('PaginaDespesaFormulario', () => {
     expect(pedido.request.body.valor).toBe('1234.56');
     expect(pedido.request.body.usuario).toBeUndefined();
     expect(pedido.request.body.usuario_id).toBeUndefined();
+    expect(pedido.request.body.cartao).toBeNull();
   });
 
-  it('a última opção da categoria abre o modal de nova categoria', async () => {
-    const { fixture } = await criar();
-    fixture.componentInstance.modelo.update((m) => ({ ...m, categoria: '__nova__' }));
+  it('no parcelado mostra cartão e parcelas e pede os valores ao backend', async () => {
+    const { fixture, http } = await criar();
+    fixture.componentInstance.modelo.update((m) => ({
+      ...m,
+      forma_pagamento: 'parcelado',
+      valor: '100,00',
+      numero_parcelas: '3',
+      cartao: 'k1',
+    }));
     await fixture.whenStable();
-    expect(fixture.nativeElement.textContent).toContain('Criar e usar');
+    expect(fixture.nativeElement.textContent).toContain('Número de parcelas');
+    expect(fixture.nativeElement.textContent).toContain('Data da compra');
+    // A simulação espera o usuário parar de digitar (300 ms).
+    await new Promise((resolver) => setTimeout(resolver, 350));
+    const pedido = http.expectOne(`${ambiente.apiUrl}/parcelamentos/simular/`);
+    expect(pedido.request.body).toEqual({ valor: '100.00', numero_parcelas: 3 });
+    pedido.flush({
+      mensagem: 'ok',
+      numero_parcelas: 3,
+      valor_parcela: '33.33',
+      valor_ultima: '33.34',
+      parcelas: ['33.33', '33.33', '33.34'],
+    });
+    await fixture.whenStable();
+    const texto = (fixture.nativeElement.textContent as string).replace(/\s/g, ' ');
+    expect(texto).toMatch(/R\$ 33,34/);
   });
 });

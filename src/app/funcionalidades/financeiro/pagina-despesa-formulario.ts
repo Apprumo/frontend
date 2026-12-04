@@ -15,7 +15,7 @@ import {
   pattern,
   required,
 } from '@angular/forms/signals';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInputImports } from '@spartan-ng/helm/input';
@@ -23,10 +23,13 @@ import { firstValueFrom } from 'rxjs';
 
 import { CaixaDialogo } from '../../compartilhado/caixa-dialogo';
 import { hojeIso, mesAtual, mesCurto, mesValido } from '../../compartilhado/mes';
+import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
+import { Cartao, ServicoCartao } from '../cartoes/cartoes.service';
 import { Categoria, ServicoCategoria } from './categorias.service';
 import { Despesa, FormaPagamento, PedidoDespesa, Repeticao, ServicoDespesa } from './despesas.service';
-import { PADRAO_VALOR, valorParaApi, valorParaCampo } from './rotulos';
+import { ServicoParcelamento, SimulacaoParcelas } from './parcelas.service';
+import { FORMAS_NO_CARTAO, PADRAO_VALOR, valorParaApi, valorParaCampo } from './rotulos';
 
 const OPCAO_NOVA_CATEGORIA = '__nova__';
 
@@ -36,6 +39,8 @@ const OPCAO_NOVA_CATEGORIA = '__nova__';
   imports: [
     FormRoot,
     FormField,
+    RouterLink,
+    PipeDinheiro,
     HlmButtonImports,
     HlmFieldImports,
     HlmInputImports,
@@ -47,17 +52,20 @@ const OPCAO_NOVA_CATEGORIA = '__nova__';
 export class PaginaDespesaFormulario {
   private readonly despesas = inject(ServicoDespesa);
   private readonly categoriasApi = inject(ServicoCategoria);
+  private readonly cartoesApi = inject(ServicoCartao);
+  private readonly parcelamento = inject(ServicoParcelamento);
+  private temporizadorSimulacao: ReturnType<typeof setTimeout> | undefined;
   private readonly rota = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
   protected readonly id = this.rota.snapshot.paramMap.get('id');
   protected readonly opcaoNova = OPCAO_NOVA_CATEGORIA;
   protected readonly mesCurto = mesCurto;
-  protected readonly formas: { id: FormaPagamento | 'cartao' | 'parcelado'; rotulo: string; ajuda: string; disponivel: boolean }[] = [
-    { id: 'a_vista', rotulo: 'À vista', ajuda: 'Pix, débito ou dinheiro. Já entra paga.', disponivel: true },
-    { id: 'conta_a_pagar', rotulo: 'Conta a pagar', ajuda: 'Boleto ou conta com vencimento.', disponivel: true },
-    { id: 'cartao', rotulo: 'No cartão', ajuda: 'Em breve, com os cartões.', disponivel: false },
-    { id: 'parcelado', rotulo: 'Parcelado', ajuda: 'Em breve, com os cartões.', disponivel: false },
+  protected readonly formas: { id: FormaPagamento; rotulo: string; ajuda: string }[] = [
+    { id: 'a_vista', rotulo: 'À vista', ajuda: 'Pix, débito ou dinheiro. Já entra paga.' },
+    { id: 'conta_a_pagar', rotulo: 'Conta a pagar', ajuda: 'Boleto ou conta com vencimento.' },
+    { id: 'cartao', rotulo: 'No cartão', ajuda: 'Crédito, uma vez. Entra na fatura.' },
+    { id: 'parcelado', rotulo: 'Parcelado', ajuda: 'No cartão, de 2 a 48 parcelas.' },
   ];
   protected readonly repeticoes: { id: Repeticao; rotulo: string }[] = [
     { id: 'variavel', rotulo: 'Só desta vez' },
@@ -65,9 +73,11 @@ export class PaginaDespesaFormulario {
   ];
 
   protected readonly categorias = signal<Categoria[]>([]);
+  protected readonly cartoes = signal<Cartao[]>([]);
   protected readonly original = signal<Despesa | null>(null);
-  /** Categorias e, na edição, a despesa: o formulário só aparece com os dois. */
-  protected readonly pendentes = signal(this.id !== null ? 2 : 1);
+  /** Categorias, cartões e, na edição, a despesa: o formulário só aparece com tudo. */
+  protected readonly pendentes = signal(this.id !== null ? 3 : 2);
+  protected readonly simulacao = signal<SimulacaoParcelas | null>(null);
   protected readonly erroEnvio = signal<string | null>(null);
   protected readonly novaCategoriaAberta = signal(false);
   protected readonly erroCategoria = signal<string | null>(null);
@@ -83,22 +93,41 @@ export class PaginaDespesaFormulario {
     categoria: '',
     data: hojeIso(),
     repeticao: 'variavel' as Repeticao,
+    cartao: '',
+    numero_parcelas: '',
   });
 
-  protected readonly rotuloData = computed(() =>
-    this.modelo().forma_pagamento === 'a_vista' ? 'Data do pagamento' : 'Vencimento',
+  protected readonly noCartao = computed(() =>
+    FORMAS_NO_CARTAO.includes(this.modelo().forma_pagamento),
   );
+  protected readonly parcelado = computed(() => this.modelo().forma_pagamento === 'parcelado');
+  protected readonly rotuloData = computed(() => {
+    const forma = this.modelo().forma_pagamento;
+    if (forma === 'a_vista') {
+      return 'Data do pagamento';
+    }
+    return forma === 'conta_a_pagar' ? 'Vencimento' : 'Data da compra';
+  });
   protected readonly explicacao = computed(() => {
     const { forma_pagamento, repeticao } = this.modelo();
-    const forma =
-      forma_pagamento === 'a_vista'
-        ? 'Entra como paga no mês da data do pagamento.'
-        : 'Fica a pagar até você marcar como paga. Depois do vencimento, aparece como atrasada.';
+    const formas: Record<FormaPagamento, string> = {
+      a_vista: 'Entra como paga no mês da data do pagamento.',
+      conta_a_pagar:
+        'Fica a pagar até você marcar como paga. Depois do vencimento, aparece como atrasada.',
+      cartao:
+        'Entra na fatura do cartão: compra até o dia do fechamento vai na fatura do mês; depois, na seguinte. É paga junto com a fatura.',
+      parcelado:
+        'Cada parcela entra na fatura do mês dela, a partir da fatura da compra. As parcelas são pagas uma a uma.',
+    };
     const vez =
-      repeticao === 'fixa'
-        ? 'Repete todo mês, no mesmo dia, até você encerrar. Cada mês é pago separado.'
-        : 'Vale só para o mês da data.';
-    return [forma, vez];
+      forma_pagamento === 'parcelado'
+        ? null
+        : repeticao === 'fixa'
+          ? forma_pagamento === 'cartao'
+            ? 'Repete em toda fatura até você encerrar (ex.: assinatura).'
+            : 'Repete todo mês, no mesmo dia, até você encerrar. Cada mês é pago separado.'
+          : 'Vale só para o mês ' + (forma_pagamento === 'cartao' ? 'da fatura.' : 'da data.');
+    return vez ? [formas[forma_pagamento], vez] : [formas[forma_pagamento]];
   });
 
   readonly form = form(
@@ -120,6 +149,16 @@ export class PaginaDespesaFormulario {
             return;
           }
           const dados = this.modelo();
+          const noCartao = FORMAS_NO_CARTAO.includes(dados.forma_pagamento);
+          const parcelado = dados.forma_pagamento === 'parcelado';
+          if (noCartao && !dados.cartao) {
+            this.erroEnvio.set('Escolha o cartão.');
+            return;
+          }
+          if (parcelado && !this.numeroValido(dados.numero_parcelas)) {
+            this.erroEnvio.set('Informe de 2 a 48 parcelas.');
+            return;
+          }
           const pedido: PedidoDespesa = {
             forma_pagamento: dados.forma_pagamento,
             descricao: dados.descricao.trim(),
@@ -127,13 +166,21 @@ export class PaginaDespesaFormulario {
             valor: valorParaApi(dados.valor),
             categoria: dados.categoria,
             data: dados.data,
-            repeticao: dados.repeticao,
+            repeticao: parcelado ? 'variavel' : dados.repeticao,
+            cartao: noCartao ? dados.cartao : null,
+            numero_parcelas: parcelado ? Number(dados.numero_parcelas) : null,
           };
           try {
             const salva = await firstValueFrom(
               this.id ? this.despesas.editar(this.id, pedido) : this.despesas.criar(pedido),
             );
-            await this.voltar(salva.data.slice(0, 7));
+            if (salva.forma_pagamento === 'parcelado') {
+              await this.router.navigate(['/despesas', salva.id, 'parcelas']);
+            } else if (salva.forma_pagamento === 'cartao' && salva.cartao) {
+              await this.router.navigate(['/cartoes', salva.cartao]);
+            } else {
+              await this.voltar(salva.data.slice(0, 7));
+            }
           } catch (erro) {
             this.erroEnvio.set(mensagemDaApi(erro, 'Não foi possível salvar a despesa.'));
           }
@@ -182,6 +229,13 @@ export class PaginaDespesaFormulario {
         this.erroEnvio.set(mensagemDaApi(erro, 'Não foi possível carregar as categorias.'));
       },
     });
+    this.cartoesApi.listar().subscribe({
+      next: (lista) => {
+        this.cartoes.set(lista);
+        this.pendentes.update((n) => n - 1);
+      },
+      error: () => this.pendentes.update((n) => n - 1),
+    });
     if (this.id) {
       this.despesas.obter(this.id).subscribe({
         next: (despesa) => {
@@ -194,6 +248,8 @@ export class PaginaDespesaFormulario {
             categoria: despesa.categoria,
             data: despesa.data,
             repeticao: despesa.repeticao,
+            cartao: despesa.cartao ?? '',
+            numero_parcelas: despesa.numero_parcelas ? String(despesa.numero_parcelas) : '',
           });
           this.categoriaAnterior = despesa.categoria;
           this.pendentes.update((n) => n - 1);
@@ -204,6 +260,11 @@ export class PaginaDespesaFormulario {
         },
       });
     }
+    // Parcelado: os valores das parcelas vêm do backend (`/parcelamentos/simular/`).
+    effect(() => {
+      const { forma_pagamento, valor, numero_parcelas } = this.modelo();
+      untracked(() => this.agendarSimulacao(forma_pagamento, valor, numero_parcelas));
+    });
     // "+ Adicionar nova categoria…" é a última opção da lista: abre o modal.
     effect(() => {
       const categoria = this.modelo().categoria;
@@ -217,6 +278,25 @@ export class PaginaDespesaFormulario {
         }
       });
     });
+  }
+
+  private numeroValido(texto: string): boolean {
+    const numero = Number(texto);
+    return /^\d{1,2}$/.test(texto) && numero >= 2 && numero <= 48;
+  }
+
+  private agendarSimulacao(forma: FormaPagamento, valor: string, numero: string): void {
+    clearTimeout(this.temporizadorSimulacao);
+    if (forma !== 'parcelado' || !PADRAO_VALOR.test(valor.trim()) || !this.numeroValido(numero)) {
+      this.simulacao.set(null);
+      return;
+    }
+    this.temporizadorSimulacao = setTimeout(() => {
+      this.parcelamento.simular(valorParaApi(valor), Number(numero)).subscribe({
+        next: (resultado) => this.simulacao.set(resultado),
+        error: () => this.simulacao.set(null),
+      });
+    }, 300);
   }
 
   protected escolherForma(forma: FormaPagamento): void {

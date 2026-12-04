@@ -1,0 +1,73 @@
+<div class="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 md:p-6">
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (dados(); as d) {
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">{{ d.despesa.descricao }}</h1>
+        <p class="text-muted-foreground text-sm">
+          {{ d.despesa.numero_parcelas }} parcelas no {{ d.despesa.cartao.nome }} · compra em
+          {{ diaEMes(d.despesa.data) }}
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a hlmBtn variant="outline" [routerLink]="['/despesas', d.despesa.id]">Editar a compra</a>
+        <a hlmBtn variant="ghost" [routerLink]="['/cartoes', d.despesa.cartao.id]">Ver fatura</a>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resumo das parcelas">
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Valor total</p>
+        <p class="apprumo-dinheiro text-lg font-semibold">{{ d.despesa.valor_total | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Pagas</p>
+        <p class="text-lg font-semibold">{{ d.pagas }} de {{ d.despesa.numero_parcelas }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Já pago</p>
+        <p class="apprumo-dinheiro apprumo-ganho text-lg font-semibold">{{ d.ja_pago | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Falta pagar</p>
+        <p class="apprumo-dinheiro text-lg font-semibold">{{ d.falta_pagar | dinheiro }}</p>
+      </div>
+    </section>
+
+    <ul class="bg-card divide-y rounded-2xl border" aria-label="Parcelas">
+      @for (p of d.parcelas; track p.id) {
+        <li class="flex flex-wrap items-center gap-3 px-4 py-3">
+          <span class="w-12 font-semibold">{{ p.numero }}ª</span>
+          <span class="min-w-0 flex-1 text-sm">
+            <span class="block">Fatura {{ mesCurto(p.mes_fatura) }} · vence {{ diaEMes(p.vencimento) }}</span>
+            <span class="text-xs font-medium" [class]="classe[p.situacao]">{{ rotulo[p.situacao] }}</span>
+          </span>
+          <span class="apprumo-dinheiro font-semibold">{{ p.valor | dinheiro }}</span>
+          @if (p.situacao === 'proxima' || p.situacao === 'atrasada') {
+            <button hlmBtn size="sm" type="button" [disabled]="ocupado()" (click)="pagarProxima()">Pagar parcela</button>
+          } @else if (p.situacao === 'futura') {
+            <button hlmBtn size="sm" variant="outline" type="button" [disabled]="ocupado()" (click)="pagarProxima()">
+              Pagar próxima parcela
+            </button>
+          }
+        </li>
+      }
+    </ul>
+
+    @if (temPaga()) {
+      <div>
+        <button hlmBtn variant="ghost" size="sm" type="button" [disabled]="ocupado()" (click)="desfazerUltima()">
+          Desfazer o último pagamento
+        </button>
+      </div>
+    }
+    @if (!temAberta()) {
+      <p class="apprumo-ganho text-sm" role="status">Todas as parcelas estão pagas.</p>
+    }
+  } @else if (!erro()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  }
+</div>

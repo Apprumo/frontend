@@ -68,7 +68,11 @@
               <p class="text-muted-foreground truncate text-xs">{{ despesa.observacao }}</p>
             }
             <p class="text-muted-foreground text-xs">
-              {{ despesa.categoria.nome }} · {{ diaEMes(despesa.data_no_mes) }} · {{ rotuloForma[despesa.forma_pagamento] }}
+              {{ despesa.categoria.nome }} · {{ diaEMes(despesa.data_no_mes) }} ·
+              {{ despesa.cartao ? despesa.cartao.nome : rotuloForma[despesa.forma_pagamento] }}
+              @if (despesa.parcela; as p) {
+                · parcela {{ p.numero }}/{{ p.total }}
+              }
               @if (despesa.repeticao === 'fixa') {
                 · todo mês
               }
@@ -81,7 +85,7 @@
             </span>
           </div>
           <div class="flex items-center gap-1">
-            @if (despesa.forma_pagamento !== 'a_vista') {
+            @if (despesa.forma_pagamento === 'conta_a_pagar') {
               <button
                 hlmBtn
                 variant="ghost"
@@ -93,6 +97,27 @@
               >
                 <ng-icon [name]="despesa.situacao === 'paga' ? 'lucideRotateCcw' : 'lucideCheck'" />
               </button>
+            }
+            @if (despesa.forma_pagamento === 'parcelado') {
+              <a
+                hlmBtn
+                variant="ghost"
+                size="sm"
+                [routerLink]="['/despesas', despesa.id, 'parcelas']"
+                [attr.aria-label]="'Parcelas de ' + despesa.descricao"
+              >
+                Parcelas
+              </a>
+            } @else if (despesa.cartao) {
+              <a
+                hlmBtn
+                variant="ghost"
+                size="sm"
+                [routerLink]="['/cartoes', despesa.cartao.id]"
+                [attr.aria-label]="'Fatura de ' + despesa.descricao"
+              >
+                Fatura
+              </a>
             }
             <a
               hlmBtn

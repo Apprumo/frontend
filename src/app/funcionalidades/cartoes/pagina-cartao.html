@@ -1,0 +1,119 @@
+<div class="mx-auto flex w-full max-w-6xl flex-col gap-5 p-4 md:p-6">
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (cartao(); as c) {
+    <header class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">{{ c.nome }}</h1>
+        @if (c.final) {
+          <p class="text-muted-foreground text-sm">final {{ c.final }}</p>
+        }
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <app-seletor-mes [(mes)]="mes" />
+        <a hlmBtn variant="outline" [routerLink]="['/cartoes', c.id, 'editar']">
+          <ng-icon name="lucidePencil" /> Editar cartão
+        </a>
+      </div>
+    </header>
+
+    <div class="grid gap-4 md:grid-cols-[18rem_1fr]">
+      <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-sm" aria-label="Limite do cartão">
+        <div>
+          <p class="text-muted-foreground text-xs">Limite</p>
+          <p class="apprumo-dinheiro text-lg font-semibold">{{ c.limite | dinheiro }}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <p class="text-muted-foreground text-xs">Comprometido</p>
+            <p class="apprumo-dinheiro font-semibold">{{ c.comprometido | dinheiro }}</p>
+          </div>
+          <div>
+            <p class="text-muted-foreground text-xs">Disponível</p>
+            <p class="apprumo-dinheiro font-semibold">{{ c.limite_disponivel | dinheiro }}</p>
+          </div>
+        </div>
+        <p class="text-muted-foreground text-xs">
+          Fecha dia {{ c.dia_fechamento }} · vence dia {{ c.dia_vencimento }}. O disponível é só
+          informativo.
+        </p>
+      </section>
+
+      @if (fatura(); as f) {
+        <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4" aria-label="Fatura do mês">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <p class="text-sm font-medium" [class]="classeSituacao[f.situacao]">{{ rotuloSituacao[f.situacao] }}</p>
+              <p class="text-muted-foreground text-xs">
+                Compras de {{ diaEMes(f.periodo_inicio) }} a {{ diaEMes(f.data_fechamento) }} · vence
+                {{ diaEMes(f.data_vencimento) }}
+              </p>
+            </div>
+            <button hlmBtn type="button" [variant]="f.situacao === 'paga' ? 'outline' : 'default'" [disabled]="ocupado()" (click)="alternarPaga()">
+              {{ f.situacao === 'paga' ? 'Tirar marca de paga' : 'Marcar fatura como paga' }}
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <p class="text-muted-foreground text-xs">Total</p>
+              <p class="apprumo-dinheiro text-lg font-semibold">{{ f.total | dinheiro }}</p>
+            </div>
+            <div>
+              <p class="text-muted-foreground text-xs">A sua parte</p>
+              <p class="apprumo-dinheiro text-lg font-semibold">{{ f.sua_parte | dinheiro }}</p>
+            </div>
+            <div>
+              <p class="text-muted-foreground text-xs">Amigos te devem</p>
+              <p class="apprumo-dinheiro text-lg font-semibold">{{ f.de_amigos | dinheiro }}</p>
+            </div>
+          </div>
+        </section>
+      } @else {
+        <p class="text-muted-foreground text-sm" role="status">Carregando a fatura…</p>
+      }
+    </div>
+
+    @if (fatura(); as f) {
+      <section class="flex flex-col gap-2" aria-labelledby="titulo-lancamentos">
+        <h2 id="titulo-lancamentos" class="font-semibold">Lançamentos da fatura</h2>
+        @if (f.lancamentos.length === 0) {
+          <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center">Nenhuma compra nesta fatura.</p>
+        } @else {
+          <ul class="bg-card divide-y rounded-2xl border">
+            @for (l of f.lancamentos; track l.id) {
+              <li>
+                <button
+                  type="button"
+                  class="hover:bg-muted flex w-full items-center gap-3 px-4 py-3 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+                  (click)="abrir(l)"
+                >
+                  <span class="min-w-0 flex-1">
+                    <span class="block truncate font-medium">
+                      {{ l.descricao }}
+                      @if (l.parcela; as p) {
+                        <span class="text-muted-foreground font-normal">· parcela {{ p.numero }}/{{ p.total }}</span>
+                      }
+                    </span>
+                    @if (l.observacao) {
+                      <span class="text-muted-foreground block truncate text-xs">{{ l.observacao }}</span>
+                    }
+                    <span class="text-muted-foreground block text-xs">{{ diaEMes(l.data) }} · {{ l.categoria.nome }}</span>
+                  </span>
+                  <span class="apprumo-dinheiro font-semibold">{{ l.valor | dinheiro }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+          <p class="flex justify-between px-4 text-sm font-semibold">
+            <span>Total</span>
+            <span class="apprumo-dinheiro">{{ f.total | dinheiro }}</span>
+          </p>
+        }
+      </section>
+    }
+  } @else if (!erro()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  }
+</div>

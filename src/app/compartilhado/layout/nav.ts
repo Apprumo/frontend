@@ -51,10 +51,10 @@ export const itensNavMvp: ItemNav[] = [
   { rotulo: 'Despesas', rota: '/despesas', icone: 'lucideWallet' },
   { rotulo: 'Rendas', rota: '/rendas', icone: 'lucideBanknote' },
   { rotulo: 'Categorias', rota: '/categorias', icone: 'lucideTags' },
+  { rotulo: 'Cartões', rota: '/cartoes', icone: 'lucideCreditCard' },
 ];
 
 export const itensNavFuturos: ItemNav[] = [
-  { rotulo: 'Cartões', icone: 'lucideCreditCard' },
   { rotulo: 'Objetivos', icone: 'lucideTarget' },
   { rotulo: 'Amigos', icone: 'lucideUsers' },
   { rotulo: 'Planejamentos', icone: 'lucideCalendar' },

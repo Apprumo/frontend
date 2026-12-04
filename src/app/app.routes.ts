@@ -74,6 +74,11 @@ export const rotas: Routes = [
           ),
       },
       {
+        path: 'despesas/:id/parcelas',
+        loadComponent: () =>
+          import('./funcionalidades/financeiro/pagina-parcelas').then((m) => m.PaginaParcelas),
+      },
+      {
         path: 'rendas',
         loadComponent: () =>
           import('./funcionalidades/financeiro/pagina-rendas').then((m) => m.PaginaRendas),
@@ -100,8 +105,26 @@ export const rotas: Routes = [
       {
         path: 'cartoes',
         loadComponent: () =>
-          import('./funcionalidades/inicio/pagina-placeholder').then((m) => m.PaginaPlaceholder),
-        data: { titulo: 'Cartões' },
+          import('./funcionalidades/cartoes/pagina-cartoes').then((m) => m.PaginaCartoes),
+      },
+      {
+        path: 'cartoes/novo',
+        loadComponent: () =>
+          import('./funcionalidades/cartoes/pagina-cartao-formulario').then(
+            (m) => m.PaginaCartaoFormulario,
+          ),
+      },
+      {
+        path: 'cartoes/:id',
+        loadComponent: () =>
+          import('./funcionalidades/cartoes/pagina-cartao').then((m) => m.PaginaCartao),
+      },
+      {
+        path: 'cartoes/:id/editar',
+        loadComponent: () =>
+          import('./funcionalidades/cartoes/pagina-cartao-formulario').then(
+            (m) => m.PaginaCartaoFormulario,
+          ),
       },
       {
         path: 'objetivos',

@@ -4,7 +4,11 @@ import { TipoRenda } from './rendas.service';
 export const ROTULO_FORMA: Record<FormaPagamento, string> = {
   a_vista: 'À vista',
   conta_a_pagar: 'Conta a pagar',
+  cartao: 'No cartão',
+  parcelado: 'Parcelado',
 };
+
+export const FORMAS_NO_CARTAO: FormaPagamento[] = ['cartao', 'parcelado'];
 
 export const ROTULO_REPETICAO: Record<Repeticao, string> = {
   variavel: 'Só desta vez',

@@ -52,7 +52,7 @@ describe('LayoutApp', () => {
     return { fixture, http };
   }
 
-  it('mostra os módulos do MVP, os itens em breve desabilitados e as abas do celular', async () => {
+  it('mostra os módulos prontos, os itens em breve desabilitados e as abas do celular', async () => {
     const { fixture, http } = await criar();
     const texto = fixture.nativeElement.textContent as string;
     expect(texto).toContain('Início');
@@ -60,10 +60,14 @@ describe('LayoutApp', () => {
     expect(texto).toContain('Rendas');
     expect(texto).toContain('Categorias');
     expect(texto).toContain('Objetivos');
-    const cartoes = [...fixture.nativeElement.querySelectorAll('button')].find((el: HTMLButtonElement) =>
-      el.textContent?.includes('Cartões'),
+    const investimentos = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (el: HTMLButtonElement) => el.textContent?.includes('Investimentos'),
     );
-    expect(cartoes?.disabled).toBe(true);
+    expect(investimentos?.disabled).toBe(true);
+    const cartoes = [...fixture.nativeElement.querySelectorAll('a')].find((el: HTMLAnchorElement) =>
+      el.getAttribute('href') === '/cartoes',
+    );
+    expect(cartoes).toBeTruthy();
     expect(fixture.nativeElement.querySelector('[aria-label="Novo lançamento"]')).not.toBeNull();
     http.verify();
   });

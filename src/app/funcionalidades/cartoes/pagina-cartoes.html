@@ -1,0 +1,61 @@
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">Cartões</h1>
+    <a hlmBtn routerLink="/cartoes/novo"><ng-icon name="lucidePlus" /> Novo cartão</a>
+  </header>
+
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (cartoes(); as lista) {
+    @if (lista.length === 0) {
+      <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center">
+        <p class="text-muted-foreground">Nenhum cartão cadastrado.</p>
+        <a hlmBtn routerLink="/cartoes/novo"><ng-icon name="lucidePlus" /> Novo cartão</a>
+      </div>
+    } @else {
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="Seus cartões">
+        @for (cartao of lista; track cartao.id) {
+          <li>
+            <a
+              [routerLink]="['/cartoes', cartao.id]"
+              class="bg-card hover:bg-muted flex h-full flex-col gap-3 rounded-2xl border p-4 text-foreground no-underline"
+            >
+              <span class="flex items-center gap-3">
+                <span class="bg-primary text-primary-foreground flex size-10 items-center justify-center rounded-xl">
+                  <ng-icon name="lucideCreditCard" />
+                </span>
+                <span class="min-w-0">
+                  <span class="block truncate font-semibold">{{ cartao.nome }}</span>
+                  <span class="text-muted-foreground text-xs">
+                    @if (cartao.final) {
+                      final {{ cartao.final }} ·
+                    }
+                    fecha dia {{ cartao.dia_fechamento }} · vence dia {{ cartao.dia_vencimento }}
+                  </span>
+                </span>
+              </span>
+              <span class="grid grid-cols-2 gap-2 text-sm">
+                <span>
+                  <span class="text-muted-foreground block text-xs">Fatura {{ mesCurto(cartao.fatura_atual.mes) }}</span>
+                  <span class="apprumo-dinheiro font-semibold">{{ cartao.fatura_atual.total | dinheiro }}</span>
+                  <span class="block text-xs" [class]="classeSituacao[cartao.fatura_atual.situacao]">
+                    {{ rotuloSituacao[cartao.fatura_atual.situacao] }}
+                  </span>
+                </span>
+                <span>
+                  <span class="text-muted-foreground block text-xs">Disponível</span>
+                  <span class="apprumo-dinheiro font-semibold">{{ cartao.limite_disponivel | dinheiro }}</span>
+                  <span class="text-muted-foreground block text-xs">de {{ cartao.limite | dinheiro }}</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  }
+</div>

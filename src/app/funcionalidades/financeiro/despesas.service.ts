@@ -5,7 +5,7 @@ import { map } from 'rxjs';
 import { ambiente } from '../../nucleo/ambiente';
 
 /** Espelha `/despesas/` (docs/api.md). Valores em string decimal; situação vem da API. */
-export type FormaPagamento = 'a_vista' | 'conta_a_pagar';
+export type FormaPagamento = 'a_vista' | 'conta_a_pagar' | 'cartao' | 'parcelado';
 export type Repeticao = 'variavel' | 'fixa';
 export type SituacaoDespesa = 'paga' | 'a_pagar' | 'atrasada';
 
@@ -21,6 +21,10 @@ export type DespesaDoMes = {
   data_no_mes: string;
   situacao: SituacaoDespesa;
   encerrada_em: string | null;
+  /** No parcelado, `valor` é a parcela do mês e `valor_total` o da compra. */
+  valor_total: string;
+  cartao: { id: string; nome: string } | null;
+  parcela: { numero: number; total: number } | null;
 };
 
 export type Despesa = {
@@ -32,13 +36,23 @@ export type Despesa = {
   forma_pagamento: FormaPagamento;
   repeticao: Repeticao;
   data: string;
+  cartao: string | null;
+  numero_parcelas: number | null;
   encerrada_em: string | null;
   criado_em: string;
 };
 
 export type PedidoDespesa = Pick<
   Despesa,
-  'descricao' | 'observacao' | 'valor' | 'categoria' | 'forma_pagamento' | 'repeticao' | 'data'
+  | 'descricao'
+  | 'observacao'
+  | 'valor'
+  | 'categoria'
+  | 'forma_pagamento'
+  | 'repeticao'
+  | 'data'
+  | 'cartao'
+  | 'numero_parcelas'
 >;
 
 @Injectable({ providedIn: 'root' })

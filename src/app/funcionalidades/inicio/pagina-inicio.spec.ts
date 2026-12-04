@@ -28,7 +28,7 @@ function resumo(campos: Record<string, unknown> = {}) {
       { categoria: { id: 'c2', nome: 'Mercado' }, total: '100.10', percentual: '28.6' },
     ],
     proximas_a_pagar: [
-      { id: 'd1', descricao: 'Luz', valor: '50.25', data_no_mes: '2099-05-20', situacao: 'a_pagar' },
+      { tipo: 'despesa', id: 'd1', descricao: 'Luz', valor: '50.25', data_no_mes: '2099-05-20', situacao: 'a_pagar' },
     ],
     ...campos,
   };

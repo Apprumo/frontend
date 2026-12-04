@@ -1,0 +1,82 @@
+<div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">{{ id ? 'Editar cartão' : 'Novo cartão' }}</h1>
+    <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
+  </header>
+
+  @if (carregando()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  } @else {
+    <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+      <hlm-field>
+        <label hlmFieldLabel for="nome">Nome</label>
+        <input hlmInput id="nome" autocomplete="off" placeholder="Ex.: Cartão Roxo" [formField]="form.nome" />
+        @for (erro of form.nome().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <hlm-field>
+          <label hlmFieldLabel for="final">Final do número <span class="text-muted-foreground font-normal">(opcional)</span></label>
+          <input hlmInput id="final" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" [formField]="form.final" />
+          @for (erro of form.final().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="limite">Limite (R$)</label>
+          <input hlmInput id="limite" inputmode="decimal" autocomplete="off" placeholder="0,00" class="apprumo-dinheiro" [formField]="form.limite" />
+          @for (erro of form.limite().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="fechamento">Dia de fechamento</label>
+          <input hlmInput id="fechamento" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="5" [formField]="form.dia_fechamento" />
+          @for (erro of form.dia_fechamento().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="vencimento">Dia de vencimento</label>
+          <input hlmInput id="vencimento" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="12" [formField]="form.dia_vencimento" />
+          @for (erro of form.dia_vencimento().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+      </div>
+
+      <p class="text-muted-foreground text-sm">
+        Nunca pedimos o número completo, a validade nem o código de segurança. Compras depois do
+        fechamento entram na fatura seguinte.
+      </p>
+
+      @if (erroEnvio(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+
+      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+        @if (id) {
+          <button hlmBtn variant="destructive" type="button" (click)="confirmarExclusao.set(true)">Excluir cartão</button>
+        } @else {
+          <span></span>
+        }
+        <button hlmBtn type="submit" [disabled]="form().submitting()">Salvar</button>
+      </div>
+    </form>
+  }
+</div>
+
+@if (confirmarExclusao()) {
+  <app-caixa-dialogo titulo="Excluir cartão" (fechar)="confirmarExclusao.set(false)">
+    <p class="text-sm">
+      As compras já lançadas continuam no histórico; as parcelas das próximas faturas deixam de ser
+      previstas.
+    </p>
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn variant="destructive" type="button" (click)="excluir()">Excluir</button>
+      <button hlmBtn variant="ghost" type="button" (click)="confirmarExclusao.set(false)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}

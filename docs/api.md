@@ -25,8 +25,11 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `POST /despesas/`; `GET`/`PATCH`/`DELETE /despesas/{id}/` — `descricao`, `observacao`, `valor`, `categoria` (id), `forma_pagamento` (`a_vista`, `conta_a_pagar`), `repeticao` (`variavel`, `fixa`), `data`, `encerrada_em`
 - `POST /despesas/{id}/pagar/`, `/desfazer-pagamento/`, `/encerrar/` — body: `mes`
 - `GET /rendas/?mes=AAAA-MM`; `POST /rendas/`; `GET`/`PATCH`/`DELETE /rendas/{id}/`; `POST /rendas/{id}/encerrar/` — `descricao`, `valor`, `tipo` (`fixa`, `extra`), `mes_referencia` (`AAAA-MM`), `encerrada_em` (`ServicoRenda`)
-- `GET /resumo-mes/?mes=AAAA-MM` — totais e saldos prontos, `gastos_por_categoria` (com `percentual`), `proximas_a_pagar` (`ServicoResumoMes`)
-- `GET`/`POST /cartoes/` — ainda não implementado no backend
+- `GET /resumo-mes/?mes=AAAA-MM` — totais e saldos prontos, `gastos_por_categoria` (com `percentual`), `proximas_a_pagar` com `tipo` `despesa` ou `fatura` (`ServicoResumoMes`)
+- `GET`/`POST /cartoes/`; `GET`/`PATCH`/`DELETE /cartoes/{id}/` — com `comprometido`, `limite_disponivel`, `fatura_atual` calculados (`ServicoCartao`)
+- `GET /cartoes/{id}/faturas/{AAAA-MM}/`; `POST …/pagar/`, `…/desfazer-pagamento/` — situação, total, sua parte, lançamentos
+- Despesa no cartão: `forma_pagamento` `cartao`/`parcelado` com `cartao` e `numero_parcelas`; na lista do mês, `cartao`, `parcela`, `valor` (do mês) e `valor_total`
+- `GET /despesas/{id}/parcelas/`; `POST …/parcelas/pagar-proxima/`, `…/parcelas/desfazer-ultima/`; `POST /parcelamentos/simular/` (`ServicoParcelamento`)
 
 Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`) junto de `mensagem`; o serviço da fatia devolve só a lista.
 

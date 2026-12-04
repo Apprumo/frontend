@@ -34,7 +34,7 @@ src/
         ├── autenticacao/
         ├── inicio/
         ├── financeiro/     # despesas, rendas, categorias e resumo do mês
-        ├── cartoes/        # reserva de nome
+        ├── cartoes/        # cartões, fatura do mês e limite
         ├── objetivos/      # reserva de nome
         └── reservas/       # reserva de nome
 ```
@@ -63,7 +63,7 @@ Pastas de fatia que só têm `.gitkeep` são **reserva de nome**. Não implement
 
 ## Rotas
 
-Rotas em português: `/boas-vindas`, `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/despesas/nova`, `/despesas/:id`, `/rendas`, `/rendas/nova`, `/rendas/:id`, `/categorias`, `/conta`, `/conta/aparencia`, `/cartoes` e `/objetivos` (em breve).
+Rotas em português: `/boas-vindas`, `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/despesas/nova`, `/despesas/:id`, `/rendas`, `/rendas/nova`, `/rendas/:id`, `/categorias`, `/cartoes`, `/cartoes/novo`, `/cartoes/:id`, `/cartoes/:id/editar`, `/despesas/:id/parcelas`, `/conta`, `/conta/aparencia` e `/objetivos` (em breve).
 
 Padrão atual: `loadComponent` lazy em `app.routes.ts`. Fatia **nova e grande** pode ter `funcionalidades/<fatia>/<fatia>.rotas.ts` e ser carregada de lá. Não espalhe todas as fatias num `loadChildren` genérico em inglês (`features/auth`).
 

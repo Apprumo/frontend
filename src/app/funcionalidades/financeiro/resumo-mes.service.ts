@@ -28,7 +28,9 @@ export type ResumoMes = {
     total: string;
     percentual: string;
   }[];
+  /** `tipo: 'fatura'` agrupa o que é do cartão; aí `id` é o do cartão. */
   proximas_a_pagar: {
+    tipo: 'despesa' | 'fatura';
     id: string;
     descricao: string;
     valor: string;

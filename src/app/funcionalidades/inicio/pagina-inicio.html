@@ -103,21 +103,26 @@
         >
           <div class="flex items-center justify-between">
             <h2 id="titulo-proximas" class="font-semibold">Próximas a pagar</h2>
-            <a routerLink="/despesas" class="text-primary text-sm">Ver todas</a>
+            <a hlmBtn variant="ghost" size="sm" routerLink="/despesas">Ver todas</a>
           </div>
           @if (r.proximas_a_pagar.length === 0) {
             <p class="text-muted-foreground text-sm">Nada a pagar neste mês.</p>
           } @else {
             <ul class="flex flex-col divide-y">
               @for (item of r.proximas_a_pagar; track item.id) {
-                <li class="flex items-center justify-between gap-2 py-2 text-sm">
-                  <span class="min-w-0">
-                    <span class="block truncate font-medium">{{ item.descricao }}</span>
-                    <span class="text-xs" [class]="classeSituacao[item.situacao]">
-                      {{ rotuloSituacao[item.situacao] }} · {{ diaEMes(item.data_no_mes) }}
+                <li>
+                  <a
+                    class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-2 text-sm text-foreground no-underline"
+                    [routerLink]="item.tipo === 'fatura' ? ['/cartoes', item.id] : ['/despesas', item.id]"
+                  >
+                    <span class="min-w-0">
+                      <span class="block truncate font-medium">{{ item.descricao }}</span>
+                      <span class="text-xs" [class]="classeSituacao[item.situacao]">
+                        {{ rotuloSituacao[item.situacao] }} · {{ diaEMes(item.data_no_mes) }}
+                      </span>
                     </span>
-                  </span>
-                  <span class="apprumo-dinheiro font-semibold">{{ item.valor | dinheiro }}</span>
+                    <span class="apprumo-dinheiro font-semibold">{{ item.valor | dinheiro }}</span>
+                  </a>
                 </li>
               }
             </ul>
