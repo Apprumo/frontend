@@ -19,7 +19,7 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `POST /auth/sair/` — body: `refresh`; 204
 - `GET /auth/usuario/` — Bearer; 200: `id`, `nome`, `email`, `criado_em`
 - `GET`/`PATCH /auth/usuario/aparencia/` — `modo`, `paleta`, `cor_primaria`, `cores_graficos` (`ServicoPreferencias`)
-- `GET`/`PATCH /auth/usuario/painel/` — `quadros`, `resumo`, `grafico_carteira` (ainda sem tela)
+- `GET`/`PATCH /auth/usuario/painel/` — `quadros`, `resumo`, `grafico_carteira` (`ServicoPreferencias.obterPainel`/`salvarPainel`; o PATCH manda só o que mudou)
 - `GET`/`POST /categorias/`; `GET`/`PATCH`/`DELETE /categorias/{id}/` — `id`, `nome`, `criado_em` (`ServicoCategoria`)
 - `GET /despesas/?mes=AAAA-MM` — lista do mês com `categoria` {`id`, `nome`}, `data_no_mes`, `situacao` calculada (`ServicoDespesa`)
 - `POST /despesas/`; `GET`/`PATCH`/`DELETE /despesas/{id}/` — `descricao`, `observacao`, `valor`, `categoria` (id), `forma_pagamento` (`a_vista`, `conta_a_pagar`), `repeticao` (`variavel`, `fixa`), `data`, `encerrada_em`
@@ -33,8 +33,11 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `GET`/`POST /objetivos/`; `GET`/`PATCH`/`DELETE /objetivos/{id}/`; `POST …/aportes/`, `…/resgates/` — guardado, falta, progresso, média, previsão e `historico` vêm prontos (`ServicoObjetivo`)
 - `GET /objetivos/media/`, `GET /objetivos/reserva/alvo/` — prévias do formulário e da reserva (a conta é da API)
 - `POST /objetivos/simular/`; `GET`/`PATCH /objetivos/guardar-todo-mes/`; `GET`/`POST /objetivos/guardar-todo-mes/confirmacoes/`
+- `GET /investimentos/?status=`; `POST /investimentos/`; `GET`/`PATCH`/`DELETE /investimentos/{id}/`; `POST …/aportes/`, `…/resgates/`, `…/atualizacoes/`, `…/encerrar/` — resultado, rentabilidade e `historico` prontos (`ServicoInvestimento`)
+- `GET /investimentos/demonstrativo/` — totais e distribuição por tipo, ativo e instituição (o gráfico só desenha os percentuais)
+- `GET /painel/?mes=AAAA-MM` — números de todos os quadros do início (`ServicoPainel`); o layout vem da preferência do painel
 
-Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`, `objetivos`) junto de `mensagem`; o serviço da fatia devolve só a lista.
+Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`, `objetivos`, `investimentos`) junto de `mensagem`; o serviço da fatia devolve só a lista.
 
 Campos em português (`valor`, `data_vencimento`). **`usuario` nunca vai no JSON deste cliente** — o backend usa `request.user`.
 

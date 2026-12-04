@@ -156,6 +156,34 @@ export const rotas: Routes = [
           ),
       },
       {
+        path: 'investimentos',
+        loadComponent: () =>
+          import('./funcionalidades/investimentos/pagina-investimentos').then(
+            (m) => m.PaginaInvestimentos,
+          ),
+      },
+      {
+        path: 'investimentos/novo',
+        loadComponent: () =>
+          import('./funcionalidades/investimentos/pagina-investimento-formulario').then(
+            (m) => m.PaginaInvestimentoFormulario,
+          ),
+      },
+      {
+        path: 'investimentos/:id',
+        loadComponent: () =>
+          import('./funcionalidades/investimentos/pagina-investimento').then(
+            (m) => m.PaginaInvestimento,
+          ),
+      },
+      {
+        path: 'investimentos/:id/editar',
+        loadComponent: () =>
+          import('./funcionalidades/investimentos/pagina-investimento-formulario').then(
+            (m) => m.PaginaInvestimentoFormulario,
+          ),
+      },
+      {
         path: 'conta',
         loadComponent: () =>
           import('./funcionalidades/autenticacao/pagina-conta').then((m) => m.PaginaConta),

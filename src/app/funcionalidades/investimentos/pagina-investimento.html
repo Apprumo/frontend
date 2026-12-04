@@ -1,0 +1,135 @@
+<div class="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 md:p-6">
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (ativo(); as a) {
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">{{ a.nome }}</h1>
+        <p class="text-muted-foreground text-sm">
+          {{ rotuloTipo[a.tipo] }} · {{ a.instituicao }}
+          @if (a.status === 'encerrado') {
+            · <strong>Encerrado</strong>
+          }
+        </p>
+        @if (a.observacao) {
+          <p class="text-muted-foreground mt-1 text-sm">{{ a.observacao }}</p>
+        }
+      </div>
+      <a hlmBtn variant="outline" [routerLink]="['/investimentos', a.id, 'editar']"><ng-icon name="lucidePencil" /> Editar</a>
+    </header>
+
+    <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Posição">
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Valor atual</p>
+        <p class="apprumo-dinheiro text-lg font-semibold">{{ a.valor_atual | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Aplicado</p>
+        <p class="apprumo-dinheiro text-lg font-semibold">{{ a.valor_aplicado | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Resultado</p>
+        <p class="apprumo-dinheiro text-lg font-semibold" [class]="classeResultado(a.resultado)">{{ a.resultado | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Rentabilidade</p>
+        <p class="text-lg font-semibold" [class]="classeResultado(a.rentabilidade)">{{ a.rentabilidade }}%</p>
+      </div>
+    </section>
+    @if (a.quantidade) {
+      <p class="text-muted-foreground -mt-2 text-xs">Quantidade: {{ a.quantidade }}</p>
+    }
+
+    @if (aviso(); as texto) {
+      <p class="apprumo-ganho text-sm" role="status">{{ texto }}</p>
+    }
+
+    @if (a.status === 'ativo') {
+      <div class="flex flex-wrap gap-2">
+        <button hlmBtn type="button" (click)="abrir('aporte')">Aportar</button>
+        <button hlmBtn variant="outline" type="button" (click)="abrir('resgate')">Resgatar</button>
+        <button hlmBtn variant="outline" type="button" (click)="abrir('atualizacao')">Atualizar valor</button>
+        <button hlmBtn variant="ghost" type="button" (click)="abrir('encerrar')">Encerrar</button>
+      </div>
+    }
+
+    <section class="flex flex-col gap-2" aria-labelledby="titulo-historico">
+      <h2 id="titulo-historico" class="font-semibold">Histórico</h2>
+      <ul class="bg-card divide-y rounded-2xl border">
+        @for (m of a.historico; track m.id) {
+          <li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+            <span>
+              {{ rotuloMovimentacao[m.tipo] }} em {{ diaEMes(m.data) }}
+              @if (m.tipo === 'aporte' && !m.tira_do_saldo) {
+                <span class="text-muted-foreground">· não saiu do saldo</span>
+              }
+            </span>
+            <span class="apprumo-dinheiro font-semibold">
+              @switch (m.tipo) {
+                @case ('aporte') {
+                  + {{ m.valor | dinheiro }}
+                }
+                @case ('resgate') {
+                  − {{ m.valor | dinheiro }}
+                }
+                @default {
+                  = {{ m.valor | dinheiro }}
+                }
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <div>
+      <button hlmBtn variant="destructive" type="button" (click)="abrir('excluir')">Excluir ativo</button>
+    </div>
+  } @else if (!erro()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  }
+</div>
+
+@if (acao(); as qual) {
+  <app-caixa-dialogo [titulo]="titulo()" (fechar)="acao.set(null)">
+    @switch (qual) {
+      @case ('encerrar') {
+        <p class="text-sm">O valor atual volta para o saldo de hoje e o ativo sai da carteira. O histórico continua registrado.</p>
+      }
+      @case ('excluir') {
+        <p class="text-sm">Use só para cadastro errado: o ativo e o que ele tirou do saldo deixam de contar. Para vender ou sacar, use Encerrar.</p>
+      }
+      @default {
+        <label class="flex flex-col gap-1 text-sm font-medium" for="valor-acao">
+          {{ qual === 'atualizacao' ? 'Novo valor atual (R$)' : 'Valor (R$)' }}
+          <input hlmInput id="valor-acao" class="apprumo-dinheiro" inputmode="decimal" placeholder="0,00" [value]="valor()" (input)="valor.set($any($event.target).value)" />
+        </label>
+        <label class="flex flex-col gap-1 text-sm font-medium" for="data-acao">
+          Data
+          <input hlmInput id="data-acao" type="date" [max]="hoje" [value]="data()" (input)="data.set($any($event.target).value)" />
+        </label>
+        @if (qual === 'aporte') {
+          <label class="flex items-center gap-2 text-sm">
+            <input type="checkbox" class="accent-primary size-4" [checked]="tiraDoSaldo()" (change)="tiraDoSaldo.set($any($event.target).checked)" />
+            Tirar do saldo do mês da aplicação
+          </label>
+        }
+        @if (qual === 'resgate') {
+          <p class="text-muted-foreground text-xs">O valor volta para o saldo do mês.</p>
+        }
+        @if (qual === 'atualizacao') {
+          <p class="text-muted-foreground text-xs">Só muda quanto o ativo vale hoje; o saldo do mês não muda.</p>
+        }
+      }
+    }
+    @if (erroAcao(); as mensagem) {
+      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    }
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn type="button" [variant]="qual === 'excluir' ? 'destructive' : 'default'" [disabled]="ocupado()" (click)="confirmar()">{{ titulo() }}</button>
+      <button hlmBtn variant="ghost" type="button" (click)="acao.set(null)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}

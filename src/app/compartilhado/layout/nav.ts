@@ -53,13 +53,11 @@ export const itensNavMvp: ItemNav[] = [
   { rotulo: 'Categorias', rota: '/categorias', icone: 'lucideTags' },
   { rotulo: 'Cartões', rota: '/cartoes', icone: 'lucideCreditCard' },
   { rotulo: 'Objetivos', rota: '/objetivos', icone: 'lucideTarget' },
+  { rotulo: 'Investimentos', rota: '/investimentos', icone: 'lucideChartLine' },
 ];
 
 export const itensNavFuturos: ItemNav[] = [
   { rotulo: 'Amigos', icone: 'lucideUsers' },
-  { rotulo: 'Planejamentos', icone: 'lucideCalendar' },
-  { rotulo: 'Reservas', icone: 'lucidePiggyBank' },
-  { rotulo: 'Investimentos', icone: 'lucideChartLine' },
 ];
 
 /** Abas de baixo no celular. O botão do meio (+) abre a folha de "novo". */
@@ -96,5 +94,11 @@ export const atalhosNovo: (ItemNav & { descricao: string; parametros?: Record<st
     descricao: 'Algo para juntar dinheiro',
     rota: '/objetivos/novo',
     icone: 'lucideTarget',
+  },
+  {
+    rotulo: 'Novo investimento',
+    descricao: 'Um ativo da sua carteira',
+    rota: '/investimentos/novo',
+    icone: 'lucideChartLine',
   },
 ];

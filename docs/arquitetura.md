@@ -29,13 +29,15 @@ src/
     ├── compartilhado/
     │   ├── layout/
     │   ├── pipe-dinheiro
+    │   ├── grafico-fatias  # pizza, rosca, meia-lua, barras e tabela (só desenha percentuais da API)
     │   └── ui/             # Helm (copiado da CLI Spartan; não traduzir)
     └── funcionalidades/
         ├── autenticacao/
         ├── inicio/
         ├── financeiro/     # despesas, rendas, categorias e resumo do mês
         ├── cartoes/        # cartões, fatura do mês e limite
-        └── objetivos/      # objetivos, reserva de emergência, simulador e guardar todo mês
+        ├── objetivos/      # objetivos, reserva de emergência, simulador e guardar todo mês
+        └── investimentos/  # carteira, ativo, movimentações e gráfico da carteira
 ```
 
 ## O que vai em cada camada
@@ -62,7 +64,7 @@ Pastas de fatia que só têm `.gitkeep` são **reserva de nome**. Não implement
 
 ## Rotas
 
-Rotas em português: `/boas-vindas`, `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/despesas/nova`, `/despesas/:id`, `/rendas`, `/rendas/nova`, `/rendas/:id`, `/categorias`, `/cartoes`, `/cartoes/novo`, `/cartoes/:id`, `/cartoes/:id/editar`, `/despesas/:id/parcelas`, `/objetivos` (abas `?aba=simulador`, `?aba=guardar`), `/objetivos/novo`, `/objetivos/reserva`, `/objetivos/:id`, `/objetivos/:id/editar`, `/conta` e `/conta/aparencia`.
+Rotas em português: `/boas-vindas`, `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/despesas/nova`, `/despesas/:id`, `/rendas`, `/rendas/nova`, `/rendas/:id`, `/categorias`, `/cartoes`, `/cartoes/novo`, `/cartoes/:id`, `/cartoes/:id/editar`, `/despesas/:id/parcelas`, `/objetivos` (abas `?aba=simulador`, `?aba=guardar`), `/objetivos/novo`, `/objetivos/reserva`, `/objetivos/:id`, `/objetivos/:id/editar`, `/investimentos`, `/investimentos/novo`, `/investimentos/:id`, `/investimentos/:id/editar`, `/conta` e `/conta/aparencia`.
 
 Padrão atual: `loadComponent` lazy em `app.routes.ts`. Fatia **nova e grande** pode ter `funcionalidades/<fatia>/<fatia>.rotas.ts` e ser carregada de lá. Não espalhe todas as fatias num `loadChildren` genérico em inglês (`features/auth`).
 
@@ -72,10 +74,11 @@ Padrão atual: `loadComponent` lazy em `app.routes.ts`. Fatia **nova e grande** 
 |---|---|---|
 | `nucleo/` | JWT, guarda, `apiUrl` | Lógica de saldo |
 | `autenticacao/` | `/entrar`, `/cadastro`, `/recuperar`, `/conta` | Guardar senha |
-| `inicio/` | `/inicio` (placeholder até J10) | Inventar saldo |
+| `inicio/` | `/inicio`: painel de quadros (`quadro-painel`), personalizar (ordem, tamanho, tipo, modelo, quadrinhos) | Inventar saldo; somar quadrinhos |
 | `financeiro/` | despesas, rendas, categorias | Somar saldo no cliente |
 | `cartoes/` | lista/fatura | Calcular limite localmente além do que a API devolver |
 | `objetivos/` | lista em abas, detalhe com guardar/resgatar, formulário, reserva | Calcular média, alvo da reserva ou saldo; tratar guardado como despesa |
+| `investimentos/` | carteira (demonstrativo + gráfico), ativo, formulário | Calcular resultado, rentabilidade ou distribuição |
 
 Uma pasta de funcionalidade = uma fatia. Sem “god module”. Componentes standalone; estado com signals; formulários com signal forms; HTTP em `Servico*` da fatia.
 

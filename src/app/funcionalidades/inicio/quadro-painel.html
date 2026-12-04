@@ -1,0 +1,309 @@
+@let q = quadro();
+@let p = painel();
+<div class="flex items-center justify-between gap-2">
+  <h2 class="font-semibold">{{ nomeQuadro[q.id] }}</h2>
+  @switch (q.id) {
+    @case ('proximas') {
+      <a hlmBtn variant="ghost" size="sm" routerLink="/despesas">Ver todas</a>
+    }
+    @case ('objetivos') {
+      <a hlmBtn variant="ghost" size="sm" routerLink="/objetivos">Ver todos</a>
+    }
+    @case ('carteira') {
+      <a hlmBtn variant="ghost" size="sm" routerLink="/investimentos">Ver carteira</a>
+    }
+    @case ('faturas') {
+      <a hlmBtn variant="ghost" size="sm" routerLink="/cartoes">Ver cartões</a>
+    }
+  }
+</div>
+
+@switch (q.id) {
+  @case ('resumo') {
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
+      @for (item of quadrinhos(); track item.id) {
+        <div
+          class="flex flex-col gap-1 rounded-2xl p-4"
+          [class.col-span-2]="item.largo"
+          [class.bg-primary]="item.destaque"
+          [class.text-primary-foreground]="item.destaque"
+          [class.bg-muted]="!item.destaque"
+        >
+          <span class="text-xs" [class.opacity-90]="item.destaque" [class.text-muted-foreground]="!item.destaque">{{ item.rotulo }}</span>
+          @if (item.valor === null) {
+            <span class="text-muted-foreground text-sm">Em breve</span>
+          } @else {
+            <span class="apprumo-dinheiro font-semibold" [class.text-2xl]="item.destaque" [class.text-lg]="!item.destaque" [class]="item.destaque ? '' : item.tom">
+              {{ item.valor | dinheiro }}
+            </span>
+          }
+          @if (item.destaque && item.id === 'saldo_previsto') {
+            <span class="text-xs opacity-90">Saldo atual {{ p.resumo.saldo_atual | dinheiro }}</span>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  @case ('seis_meses') {
+    @let g = seisMeses();
+    <svg [attr.viewBox]="'0 0 ' + largura + ' ' + altura" class="w-full" role="img" aria-label="Rendas e despesas dos últimos 6 meses">
+      @if (q.tipo === 'barras' && q.modelo === 'so_sobra') {
+        <line x1="0" [attr.y1]="g.meio" [attr.x2]="largura" [attr.y2]="g.meio" class="stroke-border" />
+        @for (c of g.colunas; track c.mes) {
+          <rect [attr.x]="c.centro - c.largura / 2" [attr.y]="c.ySobra" [attr.width]="c.largura" [attr.height]="c.hSobra" rx="2" [attr.fill]="c.positiva ? 'var(--apprumo-cor-sucesso)' : 'var(--apprumo-cor-perigo)'">
+            <title>{{ c.rotulo }}: sobra {{ c.sobra | dinheiro }}</title>
+          </rect>
+        }
+      } @else if (q.tipo === 'barras') {
+        <line x1="0" [attr.y1]="base" [attr.x2]="largura" [attr.y2]="base" class="stroke-border" />
+        @for (c of g.colunas; track c.mes) {
+          <rect [attr.x]="c.xRendas" [attr.y]="c.yRendas" [attr.width]="c.largura" [attr.height]="c.hRendas" rx="2" fill="var(--apprumo-cor-sucesso)">
+            <title>{{ c.rotulo }}: rendas {{ c.rendas | dinheiro }}</title>
+          </rect>
+          <rect [attr.x]="c.xDespesas" [attr.y]="c.yDespesas" [attr.width]="c.largura" [attr.height]="c.hDespesas" rx="2" fill="var(--apprumo-cor-perigo)">
+            <title>{{ c.rotulo }}: despesas {{ c.despesas | dinheiro }}</title>
+          </rect>
+        }
+      } @else {
+        <line x1="0" [attr.y1]="base" [attr.x2]="largura" [attr.y2]="base" class="stroke-border" />
+        @if (q.modelo === 'com_area') {
+          <polygon [attr.points]="g.areaRendas" fill="var(--apprumo-cor-sucesso)" fill-opacity="0.15" />
+          <polygon [attr.points]="g.areaDespesas" fill="var(--apprumo-cor-perigo)" fill-opacity="0.15" />
+        }
+        <polyline [attr.points]="g.linhaRendas" fill="none" stroke="var(--apprumo-cor-sucesso)" stroke-width="2" />
+        <polyline [attr.points]="g.linhaDespesas" fill="none" stroke="var(--apprumo-cor-perigo)" stroke-width="2" />
+        @if (q.modelo === 'com_pontos') {
+          @for (c of g.colunas; track c.mes) {
+            <circle [attr.cx]="c.centro" [attr.cy]="c.yRendas" r="3" fill="var(--apprumo-cor-sucesso)"><title>{{ c.rotulo }}: rendas {{ c.rendas | dinheiro }}</title></circle>
+            <circle [attr.cx]="c.centro" [attr.cy]="c.yDespesas" r="3" fill="var(--apprumo-cor-perigo)"><title>{{ c.rotulo }}: despesas {{ c.despesas | dinheiro }}</title></circle>
+          }
+        }
+      }
+      @for (c of g.colunas; track c.mes) {
+        <text [attr.x]="c.centro" [attr.y]="altura - 2" text-anchor="middle" class="fill-muted-foreground" font-size="9">{{ c.rotulo }}</text>
+      }
+    </svg>
+    <div class="text-muted-foreground flex flex-wrap gap-3 text-xs">
+      @if (q.modelo === 'so_sobra') {
+        <span>Sobra (rendas − despesas): verde positiva, vermelha negativa</span>
+      } @else {
+        <span class="flex items-center gap-1"><span class="inline-block size-2 rounded-full bg-(--apprumo-cor-sucesso)"></span>Rendas</span>
+        <span class="flex items-center gap-1"><span class="inline-block size-2 rounded-full bg-(--apprumo-cor-perigo)"></span>Despesas</span>
+      }
+      @if (valores()) {
+        @let ultimo = p.seis_meses[p.seis_meses.length - 1];
+        @if (ultimo) {
+          <span class="apprumo-dinheiro">Este mês: sobra {{ ultimo.sobra | dinheiro }}</span>
+        }
+      }
+    </div>
+  }
+
+  @case ('proximas') {
+    @if (p.proximas.length === 0) {
+      <p class="text-muted-foreground text-sm">Nada a pagar neste mês.</p>
+    } @else if (q.modelo === 'linha_do_tempo') {
+      <ol class="flex flex-col">
+        @for (item of p.proximas; track item.id) {
+          <li class="border-border relative ml-2 border-l pb-3 pl-4 last:pb-0">
+            <span class="bg-primary absolute -left-[5px] top-1 size-2.5 rounded-full"></span>
+            <a class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-1 text-sm text-foreground no-underline" [routerLink]="item.tipo === 'fatura' ? ['/cartoes', item.id] : ['/despesas', item.id]">
+              <span class="min-w-0">
+                <span class="text-muted-foreground block text-xs">{{ diaEMes(item.data_no_mes) }}</span>
+                <span class="block truncate font-medium">{{ item.descricao }}</span>
+              </span>
+              @if (valores()) {
+                <span class="apprumo-dinheiro font-semibold">{{ item.valor | dinheiro }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ol>
+    } @else {
+      <ul class="flex flex-col divide-y">
+        @for (item of p.proximas; track item.id) {
+          <li>
+            <a class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-2 text-sm text-foreground no-underline" [routerLink]="item.tipo === 'fatura' ? ['/cartoes', item.id] : ['/despesas', item.id]">
+              <span class="min-w-0">
+                <span class="block truncate font-medium">{{ item.descricao }}</span>
+                <span class="text-xs" [class]="classeSituacao[item.situacao]">{{ rotuloSituacao[item.situacao] }} · {{ diaEMes(item.data_no_mes) }}</span>
+              </span>
+              @if (valores()) {
+                <span class="apprumo-dinheiro font-semibold">{{ item.valor | dinheiro }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  @case ('objetivos') {
+    @if (p.objetivos.length === 0) {
+      <p class="text-muted-foreground text-sm">Nenhum objetivo ainda.</p>
+    } @else if (q.modelo === 'aneis') {
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        @for (o of p.objetivos; track o.id) {
+          <li>
+            <a [routerLink]="['/objetivos', o.id]" class="hover:bg-muted flex flex-col items-center gap-1 rounded-2xl p-2 text-center text-sm text-foreground no-underline">
+              <svg viewBox="0 0 40 40" class="size-16" aria-hidden="true">
+                <circle cx="20" cy="20" r="15" fill="none" class="stroke-muted" stroke-width="5" />
+                <circle cx="20" cy="20" r="15" fill="none" stroke="var(--apprumo-cor-primaria)" stroke-width="5" stroke-linecap="round" [attr.stroke-dasharray]="anel(o.progresso)" transform="rotate(-90 20 20)" />
+                <text x="20" y="23" text-anchor="middle" font-size="8" class="fill-foreground">{{ o.progresso }}%</text>
+              </svg>
+              <span class="truncate font-medium">{{ o.nome }}</span>
+              @if (valores()) {
+                <span class="apprumo-dinheiro text-muted-foreground text-xs">{{ o.guardado | dinheiro }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    } @else {
+      <ul class="flex flex-col gap-3">
+        @for (o of p.objetivos; track o.id) {
+          <li>
+            <a [routerLink]="['/objetivos', o.id]" class="hover:bg-muted -mx-2 flex flex-col gap-1 rounded-xl px-2 py-1 text-sm text-foreground no-underline">
+              <span class="flex justify-between gap-2">
+                <span class="truncate font-medium">{{ o.nome }}</span>
+                <span class="text-muted-foreground whitespace-nowrap">
+                  @if (valores()) {
+                    <span class="apprumo-dinheiro">{{ o.guardado | dinheiro }} de {{ o.valor_alvo | dinheiro }} · </span>
+                  }
+                  {{ o.progresso }}%
+                </span>
+              </span>
+              <span class="bg-muted block h-2 overflow-hidden rounded-full" aria-hidden="true">
+                <span class="bg-primary block h-full rounded-full" [style.width]="o.progresso + '%'"></span>
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  @case ('faturas') {
+    @if (p.faturas.length === 0) {
+      <p class="text-muted-foreground text-sm">Nenhum cartão cadastrado.</p>
+    } @else {
+      <ul class="flex flex-col divide-y">
+        @for (f of p.faturas; track f.cartao.id) {
+          <li>
+            <a [routerLink]="['/cartoes', f.cartao.id]" class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-2 text-sm text-foreground no-underline">
+              <span class="min-w-0">
+                <span class="block truncate font-medium">{{ f.cartao.nome }}</span>
+                <span class="text-xs" [class]="classeFatura[f.situacao]">{{ rotuloFatura[f.situacao] }} · vence {{ diaEMes(f.data_vencimento) }}</span>
+              </span>
+              @if (valores()) {
+                <span class="apprumo-dinheiro font-semibold">{{ f.total | dinheiro }}</span>
+              }
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  }
+
+  @case ('amigos') {
+    <p class="text-muted-foreground text-sm">Os acertos com amigos aparecem aqui quando Amigos chegar.</p>
+  }
+
+  @default {
+    <!-- categorias e carteira -->
+    @if (q.id === 'carteira' && q.tipo === 'numero') {
+      <div class="flex flex-col gap-1">
+        <span class="text-muted-foreground text-xs">Patrimônio investido</span>
+        <span class="apprumo-dinheiro text-2xl font-bold">{{ p.carteira.totais.atual | dinheiro }}</span>
+        <span class="text-sm" [class]="classeResultado(p.carteira.totais.resultado)">
+          @if (valores()) {
+            <span class="apprumo-dinheiro">{{ p.carteira.totais.resultado | dinheiro }}</span>
+          }
+          ({{ p.carteira.totais.rentabilidade }}%)
+        </span>
+      </div>
+      @if (q.modelo === 'com_distribuicao' && linhasFatias().length > 0) {
+        <div class="flex h-3 overflow-hidden rounded-full" aria-hidden="true">
+          @for (f of linhasFatias(); track f.chave) {
+            <span class="h-full" [style.width]="f.percentual + '%'" [style.background]="f.cor"></span>
+          }
+        </div>
+        <ul class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
+          @for (f of linhasFatias(); track f.chave) {
+            <li class="flex items-center gap-1"><span class="inline-block size-2 rounded-full" [style.background]="f.cor"></span>{{ f.nome }} {{ f.percentual }}%</li>
+          }
+        </ul>
+      }
+    } @else if (fatias().length === 0) {
+      <p class="text-muted-foreground text-sm">{{ q.id === 'carteira' ? 'Nenhum ativo na carteira.' : 'Sem despesas neste mês.' }}</p>
+    } @else if (q.tipo === 'pizza') {
+      <app-grafico-fatias [fatias]="fatias()" [tipo]="modeloPizza()" [cores]="cores()" [mostrarValores]="valores()" [rotulo]="nomeQuadro[q.id]" />
+    } @else if (q.tipo === 'tabela') {
+      <table class="w-full text-sm">
+        <tbody class="divide-y">
+          @for (f of linhasFatias(); track f.chave) {
+            <tr>
+              <td class="py-2">{{ f.nome }}</td>
+              @if (q.modelo === 'com_barras') {
+                <td class="w-1/3 py-2">
+                  <span class="bg-muted block h-2 overflow-hidden rounded-full"><span class="block h-full rounded-full" [style.width]="f.percentual + '%'" [style.background]="f.cor"></span></span>
+                </td>
+              }
+              @if (valores()) {
+                <td class="apprumo-dinheiro py-2 text-right">{{ f.valor | dinheiro }}</td>
+              }
+              <td class="text-muted-foreground py-2 text-right">{{ f.percentual }}%</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    } @else if (q.modelo === 'colunas') {
+      <div class="flex h-40 items-end gap-2" role="img" [attr.aria-label]="nomeQuadro[q.id]">
+        @for (f of linhasFatias(); track f.chave) {
+          <div class="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
+            <span class="text-muted-foreground text-[10px]">{{ f.percentual }}%</span>
+            <span class="block w-full rounded-t-lg" [style.height]="f.percentual + '%'" [style.background]="f.cor" [attr.title]="f.nome"></span>
+            <span class="w-full truncate text-center text-[10px]">{{ f.nome }}</span>
+          </div>
+        }
+      </div>
+    } @else if (q.modelo === 'nome_na_barra') {
+      <ul class="flex flex-col gap-2">
+        @for (f of linhasFatias(); track f.chave) {
+          <li class="bg-muted relative h-8 overflow-hidden rounded-xl text-sm">
+            <span class="absolute inset-y-0 left-0 opacity-80" [style.width]="f.percentual + '%'" [style.background]="f.cor"></span>
+            <span class="relative flex h-full items-center justify-between gap-2 px-3">
+              <span class="truncate font-medium">{{ f.nome }}</span>
+              <span>
+                @if (valores()) {
+                  <span class="apprumo-dinheiro">{{ f.valor | dinheiro }} · </span>
+                }
+                {{ f.percentual }}%
+              </span>
+            </span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <ul class="flex flex-col gap-3">
+        @for (f of linhasFatias(); track f.chave) {
+          <li class="flex flex-col gap-1">
+            <div class="flex items-center justify-between gap-2 text-sm">
+              <span class="truncate">{{ f.nome }}</span>
+              <span class="font-medium">
+                @if (valores()) {
+                  <span class="apprumo-dinheiro">{{ f.valor | dinheiro }}</span>
+                }
+                <span class="text-muted-foreground font-normal"> · {{ f.percentual }}%</span>
+              </span>
+            </div>
+            <div class="bg-muted h-2 overflow-hidden rounded-full" aria-hidden="true">
+              <div class="h-full rounded-full" [style.width]="f.percentual + '%'" [style.background]="f.cor"></div>
+            </div>
+          </li>
+        }
+      </ul>
+    }
+  }
+}

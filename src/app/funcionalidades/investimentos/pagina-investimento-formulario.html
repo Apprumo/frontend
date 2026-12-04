@@ -1,0 +1,109 @@
+<div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">{{ id ? 'Editar ativo' : 'Novo ativo' }}</h1>
+    <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
+  </header>
+
+  @if (carregando()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  } @else {
+    <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+      <hlm-field>
+        <label hlmFieldLabel for="nome">Nome</label>
+        <input hlmInput id="nome" autocomplete="off" placeholder="Ex.: Tesouro Selic, PETR4" [formField]="form.nome" />
+        @for (erro of form.nome().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <hlm-field>
+          <label hlmFieldLabel for="tipo">Tipo</label>
+          <select
+            id="tipo"
+            class="bg-input/50 focus-visible:border-ring focus-visible:ring-ring/30 h-9 w-full rounded-3xl border border-transparent px-3 text-sm outline-none focus-visible:ring-3"
+            [formField]="form.tipo"
+          >
+            <option value="" disabled [selected]="modelo().tipo === ''">Escolha…</option>
+            @for (t of tipos; track t.id) {
+              <option [value]="t.id" [selected]="t.id === modelo().tipo">{{ t.rotulo }}</option>
+            }
+          </select>
+          @for (erro of form.tipo().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="instituicao">Corretora ou banco</label>
+          <input hlmInput id="instituicao" autocomplete="off" placeholder="Ex.: Banco X" [formField]="form.instituicao" />
+          @for (erro of form.instituicao().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+
+        @if (!id) {
+          <hlm-field>
+            <label hlmFieldLabel for="aplicado">Valor aplicado (R$)</label>
+            <input hlmInput id="aplicado" inputmode="decimal" autocomplete="off" placeholder="0,00" class="apprumo-dinheiro" [formField]="form.valor_aplicado" (blur)="copiarAplicado()" />
+            @for (erro of form.valor_aplicado().errors(); track erro) {
+              <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+            }
+          </hlm-field>
+          <hlm-field>
+            <label hlmFieldLabel for="atual">Valor atual (R$)</label>
+            <input hlmInput id="atual" inputmode="decimal" autocomplete="off" placeholder="0,00" class="apprumo-dinheiro" [formField]="form.valor_atual" />
+            @for (erro of form.valor_atual().errors(); track erro) {
+              <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+            }
+          </hlm-field>
+        }
+
+        <hlm-field>
+          <label hlmFieldLabel for="quantidade">Quantidade <span class="text-muted-foreground font-normal">(opcional)</span></label>
+          <input hlmInput id="quantidade" inputmode="decimal" autocomplete="off" placeholder="Cotas ou ações" [formField]="form.quantidade" />
+          @for (erro of form.quantidade().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="data">Data da aplicação <span class="text-muted-foreground font-normal">(opcional)</span></label>
+          <input hlmInput id="data" type="date" [max]="hoje" [formField]="form.data_aplicacao_inicial" />
+        </hlm-field>
+      </div>
+
+      @if (!id) {
+        <label class="flex items-start gap-2 text-sm">
+          <input type="checkbox" class="accent-primary mt-0.5 size-4" [formField]="form.tira_do_saldo" />
+          <span>
+            Tirar do saldo do mês da aplicação
+            <span class="text-muted-foreground block text-xs">Desmarque se é um ativo antigo e o dinheiro não saiu da conta agora.</span>
+          </span>
+        </label>
+      } @else {
+        <p class="text-muted-foreground text-sm">Para mudar aplicado ou valor atual, use Aportar, Resgatar ou Atualizar valor na tela do ativo.</p>
+      }
+
+      <hlm-field>
+        <label hlmFieldLabel for="observacao">Observação <span class="text-muted-foreground font-normal">(opcional)</span></label>
+        <textarea
+          id="observacao"
+          rows="2"
+          class="bg-input/50 placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/30 w-full rounded-(--apprumo-raio-caixa) border border-transparent px-3 py-2 text-sm outline-none focus-visible:ring-3"
+          placeholder="Vencimento, taxa, o que quiser lembrar"
+          [formField]="form.observacao"
+        ></textarea>
+        @for (erro of form.observacao().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+
+      @if (erroEnvio(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+
+      <div class="flex justify-end">
+        <button hlmBtn type="submit" [disabled]="form().submitting()">Salvar</button>
+      </div>
+    </form>
+  }
+</div>

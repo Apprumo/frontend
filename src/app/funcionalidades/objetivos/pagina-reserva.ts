@@ -73,7 +73,7 @@ export class PaginaReserva {
 
   private mesesValidos(): number | null {
     const numero = Number(this.meses());
-    return Number.isInteger(numero) && numero >= 1 && numero <= 60 ? numero : null;
+    return Number.isInteger(numero) && numero >= 1 && numero <= 36 ? numero : null;
   }
 
   private valorFixoValido(): string | null {
@@ -95,7 +95,7 @@ export class PaginaReserva {
     };
     if (modelo === 'personalizado') {
       if (this.meses().trim() && !this.mesesValidos()) {
-        this.erro.set('Use de 1 a 60 meses.');
+        this.erro.set('Use de 1 a 36 meses.');
         return;
       }
       if (this.valorFixo().trim() && !this.valorFixoValido()) {

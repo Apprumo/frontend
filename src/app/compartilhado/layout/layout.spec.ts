@@ -60,10 +60,11 @@ describe('LayoutApp', () => {
     expect(texto).toContain('Rendas');
     expect(texto).toContain('Categorias');
     expect(texto).toContain('Objetivos');
-    const investimentos = [...fixture.nativeElement.querySelectorAll('button')].find(
-      (el: HTMLButtonElement) => el.textContent?.includes('Investimentos'),
+    expect(texto).toContain('Investimentos');
+    const amigos = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (el: HTMLButtonElement) => el.textContent?.includes('Amigos'),
     );
-    expect(investimentos?.disabled).toBe(true);
+    expect(amigos?.disabled).toBe(true);
     const cartoes = [...fixture.nativeElement.querySelectorAll('a')].find((el: HTMLAnchorElement) =>
       el.getAttribute('href') === '/cartoes',
     );

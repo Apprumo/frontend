@@ -1,0 +1,172 @@
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">Investimentos</h1>
+    <a hlmBtn routerLink="/investimentos/novo"><ng-icon name="lucidePlus" /> Novo ativo</a>
+  </header>
+
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (demonstrativo(); as d) {
+    <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Totais da carteira">
+      <div class="bg-primary text-primary-foreground col-span-2 flex flex-col gap-1 rounded-2xl p-4 md:col-span-1">
+        <span class="text-xs opacity-90">Patrimônio investido</span>
+        <span class="apprumo-dinheiro text-2xl font-bold">{{ d.totais.atual | dinheiro }}</span>
+      </div>
+      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4">
+        <span class="text-muted-foreground text-xs">Aplicado</span>
+        <span class="apprumo-dinheiro text-lg font-semibold">{{ d.totais.aplicado | dinheiro }}</span>
+      </div>
+      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4">
+        <span class="text-muted-foreground text-xs">Resultado</span>
+        <span class="apprumo-dinheiro text-lg font-semibold" [class]="classeResultado(d.totais.resultado)">{{ d.totais.resultado | dinheiro }}</span>
+      </div>
+      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4">
+        <span class="text-muted-foreground text-xs">Rentabilidade</span>
+        <span class="text-lg font-semibold" [class]="classeResultado(d.totais.rentabilidade)">{{ d.totais.rentabilidade }}%</span>
+      </div>
+    </section>
+    <p class="text-muted-foreground -mt-2 text-xs">O patrimônio investido não entra no saldo do mês.</p>
+
+    @if (d.ativos.length === 0) {
+      <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center">
+        <p class="text-muted-foreground">Nenhum ativo ainda. Cadastre o que você já tem investido para ver a carteira.</p>
+        <a hlmBtn routerLink="/investimentos/novo"><ng-icon name="lucidePlus" /> Novo ativo</a>
+      </div>
+    } @else {
+      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" aria-labelledby="titulo-distribuicao">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="titulo-distribuicao" class="font-semibold">Distribuição</h2>
+          <button hlmBtn size="sm" variant="outline" type="button" (click)="abrirPersonalizar()">
+            <ng-icon name="lucideSlidersHorizontal" /> Personalizar gráfico
+          </button>
+        </div>
+        <app-grafico-fatias
+          [fatias]="fatias()"
+          [tipo]="grafico().tipo"
+          [cores]="cores()"
+          [mostrarValores]="grafico().mostrar_valores"
+          [mostrarPercentuais]="grafico().mostrar_percentuais"
+          rotulo="Distribuição da carteira"
+        />
+      </section>
+
+      <section class="flex flex-col gap-2" aria-labelledby="titulo-ativos">
+        <h2 id="titulo-ativos" class="font-semibold">Ativos</h2>
+        <ul class="bg-card divide-y rounded-2xl border">
+          @for (a of d.ativos; track a.id) {
+            <li>
+              <a
+                [routerLink]="['/investimentos', a.id]"
+                class="hover:bg-muted grid grid-cols-2 gap-x-3 gap-y-1 px-4 py-3 text-sm text-foreground no-underline md:grid-cols-[2fr_1fr_1fr_1fr]"
+              >
+                <span class="flex flex-col">
+                  <span class="font-medium">{{ a.nome }}</span>
+                  <span class="text-muted-foreground text-xs">{{ rotuloTipo[a.tipo] }} · {{ a.instituicao }}</span>
+                </span>
+                <span class="apprumo-dinheiro text-right font-semibold md:order-3">{{ a.valor_atual | dinheiro }}</span>
+                <span class="text-muted-foreground apprumo-dinheiro md:order-2 md:text-right">aplicado {{ a.valor_aplicado | dinheiro }}</span>
+                <span class="text-right md:order-4" [class]="classeResultado(a.resultado)">
+                  <span class="apprumo-dinheiro">{{ a.resultado | dinheiro }}</span> ({{ a.rentabilidade }}%)
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+
+    <div>
+      <button hlmBtn size="sm" variant="ghost" type="button" [attr.aria-expanded]="verEncerrados()" (click)="alternarEncerrados()">
+        {{ verEncerrados() ? 'Esconder encerrados' : 'Ver encerrados' }}
+      </button>
+    </div>
+    @if (verEncerrados()) {
+      @if (encerrados(); as lista) {
+        @if (lista.length === 0) {
+          <p class="text-muted-foreground text-sm">Nenhum ativo encerrado.</p>
+        } @else {
+          <ul class="bg-card divide-y rounded-2xl border" aria-label="Ativos encerrados">
+            @for (a of lista; track a.id) {
+              <li>
+                <a [routerLink]="['/investimentos', a.id]" class="hover:bg-muted flex justify-between gap-3 px-4 py-3 text-sm text-foreground no-underline">
+                  <span>{{ a.nome }} <span class="text-muted-foreground text-xs">· {{ a.instituicao }}</span></span>
+                  <span class="text-muted-foreground">Encerrado</span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      }
+    }
+  } @else if (!erro()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  }
+</div>
+
+@if (editando(); as g) {
+  <app-caixa-dialogo titulo="Personalizar gráfico" (fechar)="editando.set(null)">
+    <fieldset class="flex flex-col gap-2">
+      <legend class="mb-1 text-sm font-medium">Tipo</legend>
+      <div class="flex flex-wrap gap-2">
+        @for (t of tiposGrafico; track t.id) {
+          <button hlmBtn size="sm" type="button" [variant]="g.tipo === t.id ? 'default' : 'outline'" [attr.aria-pressed]="g.tipo === t.id" (click)="mudar('tipo', t.id)">{{ t.rotulo }}</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="flex flex-col gap-2">
+      <legend class="mb-1 text-sm font-medium">Agrupar por</legend>
+      <div class="flex flex-wrap gap-2">
+        @for (a of agrupamentos; track a.id) {
+          <button hlmBtn size="sm" type="button" [variant]="g.agrupar === a.id ? 'default' : 'outline'" [attr.aria-pressed]="g.agrupar === a.id" (click)="mudar('agrupar', a.id)">{{ a.rotulo }}</button>
+        }
+      </div>
+    </fieldset>
+    <fieldset class="flex flex-col gap-2">
+      <legend class="mb-1 text-sm font-medium">Cores</legend>
+      <div class="flex flex-wrap gap-2">
+        @for (e of esquemas; track e.id) {
+          <button hlmBtn size="sm" type="button" [variant]="g.cores === e.id ? 'default' : 'outline'" [attr.aria-pressed]="g.cores === e.id" (click)="mudar('cores', e.id)">{{ e.rotulo }}</button>
+        }
+      </div>
+      @if (g.cores === 'personalizadas') {
+        <div class="flex flex-wrap items-center gap-2">
+          @for (cor of g.cores_personalizadas; track $index) {
+            <span class="flex items-center gap-1">
+              <input type="color" class="size-8 cursor-pointer rounded border" [value]="cor" [attr.aria-label]="'Cor ' + ($index + 1)" (input)="mudarCor($index, $any($event.target).value)" />
+              <button hlmBtn size="sm" variant="ghost" type="button" [attr.aria-label]="'Remover cor ' + ($index + 1)" (click)="removerCor($index)">×</button>
+            </span>
+          }
+          @if (g.cores_personalizadas.length < 12) {
+            <button hlmBtn size="sm" variant="outline" type="button" (click)="adicionarCor()">+ Cor</button>
+          }
+        </div>
+      } @else {
+        <div class="flex gap-1" aria-hidden="true">
+          @for (cor of coresEditando(); track $index) {
+            <span class="size-5 rounded-full" [style.background]="cor"></span>
+          }
+        </div>
+      }
+    </fieldset>
+    <div class="flex flex-col gap-2 text-sm">
+      <label class="flex items-center gap-2">
+        <input type="checkbox" class="accent-primary size-4" [checked]="g.mostrar_valores" (change)="mudar('mostrar_valores', $any($event.target).checked)" />
+        Mostrar valores em reais
+      </label>
+      <label class="flex items-center gap-2">
+        <input type="checkbox" class="accent-primary size-4" [checked]="g.mostrar_percentuais" (change)="mudar('mostrar_percentuais', $any($event.target).checked)" />
+        Mostrar porcentagens
+      </label>
+    </div>
+    <p class="text-muted-foreground text-xs">Ganho fica sempre verde e perda sempre vermelha.</p>
+    @if (erroGrafico(); as mensagem) {
+      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    }
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn type="button" (click)="salvarGrafico()">Salvar</button>
+      <button hlmBtn variant="ghost" type="button" (click)="editando.set(null)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}
