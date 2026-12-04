@@ -30,8 +30,11 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `GET /cartoes/{id}/faturas/{AAAA-MM}/`; `POST …/pagar/`, `…/desfazer-pagamento/` — situação, total, sua parte, lançamentos
 - Despesa no cartão: `forma_pagamento` `cartao`/`parcelado` com `cartao` e `numero_parcelas`; na lista do mês, `cartao`, `parcela`, `valor` (do mês) e `valor_total`
 - `GET /despesas/{id}/parcelas/`; `POST …/parcelas/pagar-proxima/`, `…/parcelas/desfazer-ultima/`; `POST /parcelamentos/simular/` (`ServicoParcelamento`)
+- `GET`/`POST /objetivos/`; `GET`/`PATCH`/`DELETE /objetivos/{id}/`; `POST …/aportes/`, `…/resgates/` — guardado, falta, progresso, média, previsão e `historico` vêm prontos (`ServicoObjetivo`)
+- `GET /objetivos/media/`, `GET /objetivos/reserva/alvo/` — prévias do formulário e da reserva (a conta é da API)
+- `POST /objetivos/simular/`; `GET`/`PATCH /objetivos/guardar-todo-mes/`; `GET`/`POST /objetivos/guardar-todo-mes/confirmacoes/`
 
-Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`) junto de `mensagem`; o serviço da fatia devolve só a lista.
+Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`, `objetivos`) junto de `mensagem`; o serviço da fatia devolve só a lista.
 
 Campos em português (`valor`, `data_vencimento`). **`usuario` nunca vai no JSON deste cliente** — o backend usa `request.user`.
 

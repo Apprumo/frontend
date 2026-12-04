@@ -52,10 +52,10 @@ export const itensNavMvp: ItemNav[] = [
   { rotulo: 'Rendas', rota: '/rendas', icone: 'lucideBanknote' },
   { rotulo: 'Categorias', rota: '/categorias', icone: 'lucideTags' },
   { rotulo: 'Cartões', rota: '/cartoes', icone: 'lucideCreditCard' },
+  { rotulo: 'Objetivos', rota: '/objetivos', icone: 'lucideTarget' },
 ];
 
 export const itensNavFuturos: ItemNav[] = [
-  { rotulo: 'Objetivos', icone: 'lucideTarget' },
   { rotulo: 'Amigos', icone: 'lucideUsers' },
   { rotulo: 'Planejamentos', icone: 'lucideCalendar' },
   { rotulo: 'Reservas', icone: 'lucidePiggyBank' },
@@ -90,5 +90,11 @@ export const atalhosNovo: (ItemNav & { descricao: string; parametros?: Record<st
     rota: '/categorias',
     icone: 'lucideTags',
     parametros: { nova: '1' },
+  },
+  {
+    rotulo: 'Novo objetivo',
+    descricao: 'Algo para juntar dinheiro',
+    rota: '/objetivos/novo',
+    icone: 'lucideTarget',
   },
 ];

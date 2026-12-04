@@ -8,7 +8,7 @@ Ordem alinhada ao backend. Não pular fatia sem pedido.
 4. Despesas, rendas e resumo do mês (J7–J10) — feito (`/despesas`, `/rendas`, `/inicio`), sem saldo local
 4b. Casca web e celular — feito: barra lateral / ☰, painel do perfil, abas com +, boas-vindas
 5. Cartões e fatura do mês (J11–J14, J25) — feito (`/cartoes`, `/cartoes/:id`, despesa no cartão e parcelado, `/despesas/:id/parcelas`)
-6. Objetivos, reserva, simulador e guardar todo mês (J15–J17, quando a API existir)
+6. Objetivos, reserva, simulador e guardar todo mês (J15–J17) — feito (`/objetivos` com abas, `/objetivos/novo`, `/objetivos/reserva`, `/objetivos/:id`, `/objetivos/:id/editar`)
 7. Painel inicial personalizável (J21) e carteira (J18–J20)
 8. Amigos e despesas compartilhadas (J26, J27)
 9. Contas bancárias e importação de extrato (J28, J29)

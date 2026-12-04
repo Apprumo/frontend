@@ -1,0 +1,71 @@
+<div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">Reserva de emergência</h1>
+    <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
+  </header>
+
+  @if (carregando()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  } @else {
+    <section class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+      <p class="text-muted-foreground text-sm">
+        Dinheiro para imprevistos, como perder a renda ou um conserto urgente. O alvo usa seus gastos
+        fixos de hoje e acompanha quando eles mudam.
+      </p>
+
+      <fieldset class="flex flex-col gap-2">
+        <legend class="mb-2 text-sm font-medium">Quantos meses de gastos fixos</legend>
+        <div class="grid gap-2 sm:grid-cols-2" role="radiogroup">
+          @for (m of modelos; track m.id) {
+            <button
+              type="button"
+              role="radio"
+              [attr.aria-checked]="modelo() === m.id"
+              class="flex flex-col items-start rounded-2xl border p-3 text-left"
+              [class.border-primary]="modelo() === m.id"
+              [class.bg-muted]="modelo() === m.id"
+              (click)="modelo.set(m.id)"
+            >
+              <span class="font-medium">{{ m.rotulo }}</span>
+              <span class="text-muted-foreground text-xs">{{ m.ajuda }}</span>
+            </button>
+          }
+        </div>
+      </fieldset>
+
+      @if (modelo() === 'personalizado') {
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="flex flex-col gap-1 text-sm font-medium" for="meses">
+            Meses de gastos <span class="text-muted-foreground font-normal">(opcional)</span>
+            <input hlmInput id="meses" inputmode="numeric" maxlength="2" placeholder="8" [value]="meses()" (input)="meses.set($any($event.target).value)" />
+          </label>
+          <label class="flex flex-col gap-1 text-sm font-medium" for="valor-fixo">
+            Valor fixo (R$) <span class="text-muted-foreground font-normal">(opcional)</span>
+            <input hlmInput id="valor-fixo" inputmode="decimal" class="apprumo-dinheiro" placeholder="0,00" [value]="valorFixo()" (input)="valorFixo.set($any($event.target).value)" />
+          </label>
+        </div>
+        <p class="text-muted-foreground text-xs">Com os dois, vale o maior.</p>
+      }
+
+      @if (previa(); as p) {
+        <p class="bg-muted rounded-2xl p-3 text-sm" role="status">
+          Gastos fixos por mês: <span class="apprumo-dinheiro">{{ p.gastos | dinheiro }}</span> ·
+          alvo da reserva: <strong class="apprumo-dinheiro">{{ p.alvo | dinheiro }}</strong>
+        </p>
+      }
+
+      <label class="flex max-w-xs flex-col gap-1 text-sm font-medium" for="data-alvo">
+        Até quando <span class="text-muted-foreground font-normal">(opcional)</span>
+        <input hlmInput id="data-alvo" type="month" [value]="dataAlvo()" (input)="dataAlvo.set($any($event.target).value)" />
+      </label>
+
+      @if (erro(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+
+      <div class="flex justify-end">
+        <button hlmBtn type="button" (click)="salvar()">{{ idExistente() ? 'Salvar' : 'Criar reserva' }}</button>
+      </div>
+    </section>
+  }
+</div>

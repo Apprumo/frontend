@@ -129,8 +129,31 @@ export const rotas: Routes = [
       {
         path: 'objetivos',
         loadComponent: () =>
-          import('./funcionalidades/inicio/pagina-placeholder').then((m) => m.PaginaPlaceholder),
-        data: { titulo: 'Objetivos' },
+          import('./funcionalidades/objetivos/pagina-objetivos').then((m) => m.PaginaObjetivos),
+      },
+      {
+        path: 'objetivos/novo',
+        loadComponent: () =>
+          import('./funcionalidades/objetivos/pagina-objetivo-formulario').then(
+            (m) => m.PaginaObjetivoFormulario,
+          ),
+      },
+      {
+        path: 'objetivos/reserva',
+        loadComponent: () =>
+          import('./funcionalidades/objetivos/pagina-reserva').then((m) => m.PaginaReserva),
+      },
+      {
+        path: 'objetivos/:id',
+        loadComponent: () =>
+          import('./funcionalidades/objetivos/pagina-objetivo').then((m) => m.PaginaObjetivo),
+      },
+      {
+        path: 'objetivos/:id/editar',
+        loadComponent: () =>
+          import('./funcionalidades/objetivos/pagina-objetivo-formulario').then(
+            (m) => m.PaginaObjetivoFormulario,
+          ),
       },
       {
         path: 'conta',

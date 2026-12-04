@@ -1,0 +1,153 @@
+<div class="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 md:p-6">
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (objetivo(); as o) {
+    <header class="flex flex-wrap items-start justify-between gap-3">
+      <div>
+        <h1 class="text-2xl font-bold">{{ o.nome }}</h1>
+        <p class="text-sm">
+          <span [class]="classeStatus[o.status]">{{ rotuloStatus[o.status] }}</span>
+          @if (o.tipo === 'reserva_emergencia') {
+            <span class="text-muted-foreground"> · reserva de emergência · {{ rotuloModelo(o.modelo_reserva) }}</span>
+          }
+        </p>
+        @if (o.descricao) {
+          <p class="text-muted-foreground mt-1 text-sm">{{ o.descricao }}</p>
+        }
+      </div>
+      <a
+        hlmBtn
+        variant="outline"
+        [routerLink]="o.tipo === 'reserva_emergencia' ? ['/objetivos/reserva'] : ['/objetivos', o.id, 'editar']"
+      >
+        <ng-icon name="lucidePencil" /> Editar
+      </a>
+    </header>
+
+    <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Andamento">
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Guardado</p>
+        <p class="apprumo-dinheiro apprumo-ganho text-lg font-semibold">{{ o.guardado | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Alvo</p>
+        <p class="apprumo-dinheiro text-lg font-semibold">{{ o.valor_alvo | dinheiro }}</p>
+        @if (o.data_alvo) {
+          <p class="text-muted-foreground text-xs">até {{ mesCurto(o.data_alvo) }}</p>
+        }
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Falta</p>
+        <p class="apprumo-dinheiro text-lg font-semibold">{{ o.falta | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Por mês</p>
+        @if (o.media_mensal) {
+          <p class="apprumo-dinheiro text-lg font-semibold">{{ o.media_mensal | dinheiro }}</p>
+          <p class="text-muted-foreground text-xs">em {{ o.meses_restantes }} meses</p>
+        } @else if (o.valor_planejado_mes) {
+          <p class="apprumo-dinheiro text-lg font-semibold">{{ o.valor_planejado_mes | dinheiro }}</p>
+          <p class="text-muted-foreground text-xs">no guardar todo mês</p>
+        } @else {
+          <p class="text-muted-foreground text-sm">sem data</p>
+        }
+      </div>
+    </section>
+
+    <div class="flex flex-col gap-1">
+      <div class="bg-muted h-3 overflow-hidden rounded-full" aria-hidden="true">
+        <div class="bg-primary h-full rounded-full" [style.width]="o.progresso + '%'"></div>
+      </div>
+      <p class="text-muted-foreground text-xs">
+        {{ o.progresso }}% concluído
+        @if (o.previsao_conclusao) {
+          · previsão {{ mesCurto(o.previsao_conclusao) }}
+        }
+      </p>
+    </div>
+
+    <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4" aria-label="Guardar dinheiro">
+      <label class="text-sm font-medium" for="valor-guardar">Quanto guardar agora (R$)</label>
+      <div class="flex flex-wrap gap-2">
+        <input
+          hlmInput
+          id="valor-guardar"
+          class="apprumo-dinheiro w-40"
+          inputmode="decimal"
+          placeholder="0,00"
+          [value]="valor()"
+          (input)="valor.set($any($event.target).value)"
+        />
+        <button hlmBtn type="button" [disabled]="ocupado()" (click)="guardar()">Guardar</button>
+        <button hlmBtn variant="outline" type="button" (click)="resgateAberto.set(true)">Resgatar dinheiro</button>
+      </div>
+      @if (erroValor(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+      <p class="text-muted-foreground text-xs">Guardar não é despesa: sai do saldo do mês e continua seu.</p>
+    </section>
+
+    <section class="flex flex-col gap-2" aria-labelledby="titulo-historico">
+      <h2 id="titulo-historico" class="font-semibold">Histórico</h2>
+      @if (o.historico.length === 0) {
+        <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center">Nada guardado ainda.</p>
+      } @else {
+        <ul class="bg-card divide-y rounded-2xl border">
+          @for (m of o.historico; track m.id) {
+            <li class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+              <span>
+                {{ m.tipo === 'aporte' ? 'Guardado' : 'Resgatado' }} em {{ diaEMes(m.data) }}
+                @if (origem[m.origem]) {
+                  <span class="text-muted-foreground">· {{ origem[m.origem] }}</span>
+                }
+              </span>
+              <span class="apprumo-dinheiro font-semibold" [class.apprumo-ganho]="m.tipo === 'aporte'">
+                {{ m.tipo === 'aporte' ? '+' : '−' }} {{ m.valor | dinheiro }}
+              </span>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <div>
+      <button hlmBtn variant="destructive" type="button" (click)="exclusaoAberta.set(true)">Excluir objetivo</button>
+    </div>
+  } @else if (!erro()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  }
+</div>
+
+@if (resgateAberto()) {
+  <app-caixa-dialogo titulo="Resgatar dinheiro" (fechar)="resgateAberto.set(false)">
+    <p class="text-muted-foreground text-sm">O valor volta para o saldo do mês.</p>
+    <input
+      hlmInput
+      class="apprumo-dinheiro"
+      inputmode="decimal"
+      placeholder="0,00"
+      aria-label="Valor do resgate"
+      [value]="valorResgate()"
+      (input)="valorResgate.set($any($event.target).value)"
+    />
+    @if (erroResgate(); as mensagem) {
+      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    }
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn type="button" (click)="resgatar()">Resgatar</button>
+      <button hlmBtn variant="ghost" type="button" (click)="resgateAberto.set(false)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}
+
+@if (exclusaoAberta()) {
+  <app-caixa-dialogo titulo="Excluir objetivo" (fechar)="exclusaoAberta.set(false)">
+    <p class="text-sm">O que está guardado volta para o saldo deste mês. O histórico continua registrado.</p>
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn variant="destructive" type="button" (click)="excluir()">Excluir</button>
+      <button hlmBtn variant="ghost" type="button" (click)="exclusaoAberta.set(false)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}

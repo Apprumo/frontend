@@ -1,0 +1,250 @@
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">Objetivos</h1>
+    <div class="flex flex-wrap gap-2">
+      @if (!temReserva()) {
+        <a hlmBtn variant="outline" routerLink="/objetivos/reserva">
+          <ng-icon name="lucideShieldCheck" /> Reserva de emergência
+        </a>
+      }
+      <a hlmBtn routerLink="/objetivos/novo"><ng-icon name="lucidePlus" /> Novo objetivo</a>
+    </div>
+  </header>
+
+  <div class="flex gap-2 overflow-x-auto" role="tablist" aria-label="Seções de objetivos">
+    @for (opcao of abas; track opcao.id) {
+      <button
+        hlmBtn
+        size="sm"
+        type="button"
+        role="tab"
+        [variant]="aba() === opcao.id ? 'default' : 'outline'"
+        [attr.aria-selected]="aba() === opcao.id"
+        (click)="trocarAba(opcao.id)"
+      >
+        {{ opcao.rotulo }}
+      </button>
+    }
+  </div>
+
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @switch (aba()) {
+    @case ('meus') {
+      @if (objetivos(); as lista) {
+        @if (lista.length === 0) {
+          <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center">
+            <p class="text-muted-foreground">
+              Nenhum objetivo ainda. Guardar dinheiro não é despesa: ele sai do saldo do mês, mas continua seu.
+            </p>
+            <a hlmBtn routerLink="/objetivos/novo"><ng-icon name="lucidePlus" /> Novo objetivo</a>
+          </div>
+        } @else {
+          <ul class="grid gap-3 sm:grid-cols-2" aria-label="Seus objetivos">
+            @for (o of lista; track o.id) {
+              <li>
+                <a
+                  [routerLink]="['/objetivos', o.id]"
+                  class="bg-card hover:bg-muted flex h-full flex-col gap-3 rounded-2xl border p-4 text-foreground no-underline"
+                >
+                  <span class="flex items-start justify-between gap-2">
+                    <span class="font-semibold">{{ o.nome }}</span>
+                    <span class="text-xs font-medium" [class]="classeStatus[o.status]">{{ rotuloStatus[o.status] }}</span>
+                  </span>
+                  <span class="apprumo-dinheiro text-sm">
+                    <strong>{{ o.guardado | dinheiro }}</strong>
+                    <span class="text-muted-foreground"> de {{ o.valor_alvo | dinheiro }}</span>
+                  </span>
+                  <span class="bg-muted h-2 overflow-hidden rounded-full" aria-hidden="true">
+                    <span class="bg-primary block h-full rounded-full" [style.width]="o.progresso + '%'"></span>
+                  </span>
+                  <span class="text-muted-foreground text-xs">
+                    {{ o.progresso }}%
+                    @if (o.media_mensal) {
+                      · {{ o.media_mensal | dinheiro }} por mês até {{ mesCurto(o.data_alvo!) }}
+                    } @else if (o.valor_planejado_mes) {
+                      · guardando {{ o.valor_planejado_mes | dinheiro }} por mês
+                    }
+                  </span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      } @else {
+        <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+      }
+    }
+
+    @case ('simulador') {
+      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" aria-label="Simulador">
+        <p class="text-muted-foreground text-sm">
+          Escolha quanto da renda vai para cada objetivo. Nada é salvo até você usar os valores.
+        </p>
+        <label class="flex max-w-xs flex-col gap-1 text-sm font-medium" for="renda">
+          Renda do mês (R$)
+          <input hlmInput id="renda" inputmode="decimal" class="apprumo-dinheiro" [value]="renda()" (input)="renda.set($any($event.target).value)" />
+        </label>
+        @if (ativos().length === 0) {
+          <p class="text-muted-foreground text-sm">Crie um objetivo para simular.</p>
+        } @else {
+          <ul class="flex flex-col gap-2">
+            @for (o of ativos(); track o.id) {
+              <li class="flex flex-wrap items-center gap-3">
+                <span class="min-w-40 flex-1">{{ o.nome }}</span>
+                <label class="flex items-center gap-1 text-sm">
+                  <input
+                    hlmInput
+                    class="w-20 text-right"
+                    inputmode="decimal"
+                    [attr.aria-label]="'Porcentagem para ' + o.nome"
+                    [value]="percentuais()[o.id] ?? ''"
+                    (input)="mudarPercentual(o.id, $any($event.target).value)"
+                  />
+                  %
+                </label>
+              </li>
+            }
+          </ul>
+          <div><button hlmBtn type="button" (click)="simular()">Simular</button></div>
+        }
+        @if (erroSimulacao(); as mensagem) {
+          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        }
+        @if (simulacao(); as s) {
+          @if (s.itens.length > 0) {
+            <ul class="divide-y rounded-2xl border">
+              @for (linha of s.itens; track linha.objetivo.id) {
+                <li class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-sm">
+                  <span class="font-medium">{{ linha.objetivo.nome }}</span>
+                  <span class="apprumo-dinheiro">{{ linha.valor_mes | dinheiro }}/mês</span>
+                  <span class="text-muted-foreground">
+                    @if (linha.termina_em) {
+                      termina em {{ mesCurto(linha.termina_em) }}
+                    } @else {
+                      não termina nesse ritmo
+                    }
+                  </span>
+                  @if (linha.no_prazo !== null) {
+                    <span [class.apprumo-ganho]="linha.no_prazo" [class.apprumo-perda]="!linha.no_prazo">
+                      {{ linha.no_prazo ? 'no prazo' : 'fora do prazo' }}
+                    </span>
+                  }
+                </li>
+              }
+            </ul>
+            <p class="text-sm">
+              Total por mês: <strong class="apprumo-dinheiro">{{ s.total | dinheiro }}</strong>
+              · sobra do mês {{ s.sobra_do_mes | dinheiro }}
+            </p>
+            @if (s.passa_da_sobra) {
+              <p class="apprumo-perda text-sm" role="status">O total passa da sobra do mês (rendas − despesas).</p>
+            }
+            <div>
+              <button hlmBtn variant="outline" type="button" (click)="usarSimulacao()">
+                Usar estes valores no Guardar todo mês
+              </button>
+            </div>
+          }
+        }
+      </section>
+    }
+
+    @case ('guardar') {
+      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" aria-labelledby="titulo-plano">
+        <h2 id="titulo-plano" class="font-semibold">Quanto guardar por mês</h2>
+        <p class="text-muted-foreground text-sm">
+          O Apprumo não mexe no seu banco. No dia escolhido ele pede para você confirmar o que guardou.
+        </p>
+        <label class="flex max-w-xs flex-col gap-1 text-sm font-medium" for="dia">
+          Dia do lembrete (1 a 28)
+          <input hlmInput id="dia" inputmode="numeric" maxlength="2" [value]="dia()" (input)="dia.set($any($event.target).value)" />
+        </label>
+        @if (ativos().length === 0) {
+          <p class="text-muted-foreground text-sm">Crie um objetivo para planejar.</p>
+        } @else {
+          <ul class="flex flex-col gap-2">
+            @for (o of ativos(); track o.id) {
+              <li class="flex flex-wrap items-center gap-3">
+                <span class="min-w-40 flex-1">{{ o.nome }}</span>
+                <input
+                  hlmInput
+                  class="apprumo-dinheiro w-32 text-right"
+                  inputmode="decimal"
+                  placeholder="0,00"
+                  [attr.aria-label]="'Valor por mês para ' + o.nome"
+                  [value]="valores()[o.id] ?? ''"
+                  (input)="mudarValor(o.id, $any($event.target).value)"
+                />
+              </li>
+            }
+          </ul>
+          <div><button hlmBtn type="button" (click)="salvarPlano()">Salvar plano</button></div>
+        }
+        @if (avisoPlano(); as aviso) {
+          <p class="apprumo-ganho text-sm" role="status">{{ aviso }}</p>
+        }
+        @if (erroPlano(); as mensagem) {
+          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        }
+      </section>
+
+      @if (confirmacoes(); as c) {
+        @if (c.confirmacoes.length > 0) {
+          <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4" aria-labelledby="titulo-confirmacoes">
+            <h2 id="titulo-confirmacoes" class="font-semibold first-letter:uppercase">Confirmações de {{ nomeMes }}</h2>
+            <ul class="flex flex-col divide-y">
+              @for (linha of c.confirmacoes; track linha.objetivo.id) {
+                <li class="flex flex-col gap-2 py-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="font-medium">{{ linha.objetivo.nome }}</span>
+                    <span class="apprumo-dinheiro text-sm">planejado {{ linha.valor_planejado | dinheiro }}</span>
+                  </div>
+                  @if (linha.situacao === 'pendente' || corrigindo() === linha.objetivo.id) {
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button hlmBtn size="sm" type="button" (click)="responder(linha.objetivo.id, 'confirmado')">
+                        Confirmar {{ linha.valor_planejado | dinheiro }}
+                      </button>
+                      <input
+                        hlmInput
+                        class="apprumo-dinheiro w-28"
+                        inputmode="decimal"
+                        placeholder="0,00"
+                        [attr.aria-label]="'Valor enviado para ' + linha.objetivo.nome"
+                        [value]="outroValor()[linha.objetivo.id] ?? ''"
+                        (input)="mudarOutroValor(linha.objetivo.id, $any($event.target).value)"
+                      />
+                      <button hlmBtn size="sm" variant="outline" type="button" (click)="responder(linha.objetivo.id, 'outro_valor')">
+                        Enviei outro valor
+                      </button>
+                      <button hlmBtn size="sm" variant="ghost" type="button" (click)="responder(linha.objetivo.id, 'nao_enviado')">
+                        Não enviei
+                      </button>
+                    </div>
+                  } @else {
+                    <div class="flex flex-wrap items-center gap-2 text-sm">
+                      @switch (linha.situacao) {
+                        @case ('confirmado') {
+                          <span class="apprumo-ganho">Guardado {{ linha.valor_enviado | dinheiro }}</span>
+                        }
+                        @case ('outro_valor') {
+                          <span class="apprumo-ganho">Guardado {{ linha.valor_enviado | dinheiro }} (outro valor)</span>
+                        }
+                        @default {
+                          <span class="text-muted-foreground">Não enviado este mês</span>
+                        }
+                      }
+                      <button hlmBtn size="sm" variant="ghost" type="button" (click)="corrigindo.set(linha.objetivo.id)">Corrigir</button>
+                    </div>
+                  }
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      }
+    }
+  }
+</div>

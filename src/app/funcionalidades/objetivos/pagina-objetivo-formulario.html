@@ -1,0 +1,80 @@
+<div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">{{ id ? 'Editar objetivo' : 'Novo objetivo' }}</h1>
+    <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
+  </header>
+
+  @if (carregando()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  } @else {
+    <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+      <hlm-field>
+        <label hlmFieldLabel for="nome">Nome</label>
+        <input hlmInput id="nome" autocomplete="off" placeholder="Ex.: Viagem, notebook novo" [formField]="form.nome" />
+        @for (erro of form.nome().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <hlm-field>
+          <label hlmFieldLabel for="valor-alvo">Quanto quer juntar (R$)</label>
+          <input hlmInput id="valor-alvo" inputmode="decimal" autocomplete="off" placeholder="0,00" class="apprumo-dinheiro" [formField]="form.valor_alvo" />
+          @for (erro of form.valor_alvo().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="data-alvo">Até quando</label>
+          <input hlmInput id="data-alvo" type="month" [formField]="form.data_alvo" />
+          @for (erro of form.data_alvo().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+      </div>
+
+      @if (media(); as m) {
+        <p class="bg-muted rounded-2xl p-3 text-sm" role="status">
+          @if (m.valor) {
+            Guardando <strong class="apprumo-dinheiro">{{ m.valor | dinheiro }}</strong> por mês, você chega lá em {{ m.meses }}
+            {{ m.meses === 1 ? 'mês' : 'meses' }}.
+          } @else {
+            Escolha um mês depois deste para ver quanto guardar por mês.
+          }
+        </p>
+      }
+
+      <hlm-field>
+        <label hlmFieldLabel for="descricao">Descrição <span class="text-muted-foreground font-normal">(opcional)</span></label>
+        <textarea
+          id="descricao"
+          rows="2"
+          class="bg-input/50 placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/30 w-full rounded-(--apprumo-raio-caixa) border border-transparent px-3 py-2 text-sm outline-none focus-visible:ring-3"
+          placeholder="Para que é esse dinheiro"
+          [formField]="form.descricao"
+        ></textarea>
+        @for (erro of form.descricao().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+
+      @if (id) {
+        <fieldset class="flex flex-col gap-2">
+          <legend class="mb-1 text-sm font-medium">Situação</legend>
+          <div class="flex gap-2">
+            <button hlmBtn size="sm" type="button" [variant]="modelo().status === 'ativo' ? 'default' : 'outline'" [attr.aria-pressed]="modelo().status === 'ativo'" (click)="mudarStatus('ativo')">Ativo</button>
+            <button hlmBtn size="sm" type="button" [variant]="modelo().status === 'pausado' ? 'default' : 'outline'" [attr.aria-pressed]="modelo().status === 'pausado'" (click)="mudarStatus('pausado')">Pausado</button>
+          </div>
+        </fieldset>
+      }
+
+      @if (erroEnvio(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+
+      <div class="flex justify-end">
+        <button hlmBtn type="submit" [disabled]="form().submitting()">Salvar</button>
+      </div>
+    </form>
+  }
+</div>
