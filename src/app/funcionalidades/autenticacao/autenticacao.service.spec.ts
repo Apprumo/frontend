@@ -12,7 +12,7 @@ describe('ServicoAutenticacao', () => {
   let http: HttpTestingController;
 
   beforeEach(() => {
-    sessionStorage.clear();
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [provideZonelessChangeDetection(), provideHttpClient(), provideHttpClientTesting()],
     });
@@ -22,7 +22,7 @@ describe('ServicoAutenticacao', () => {
 
   afterEach(() => {
     http.verify();
-    sessionStorage.clear();
+    localStorage.clear();
   });
 
   it('envia nome, e-mail e senha para o cadastro, sem usuario_id', () => {

@@ -1,0 +1,110 @@
+<div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">{{ id ? 'Editar renda' : 'Nova renda' }}</h1>
+    <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
+  </header>
+
+  @if (carregando()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  } @else {
+    <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+      <fieldset class="flex flex-col gap-2">
+        <legend class="mb-2 text-sm font-medium">Tipo</legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+          @for (tipo of tipos; track tipo.id) {
+            <button
+              type="button"
+              class="flex flex-col gap-1 rounded-2xl border p-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+              [class.border-primary]="modelo().tipo === tipo.id"
+              [class.bg-secondary]="modelo().tipo === tipo.id"
+              [attr.aria-pressed]="modelo().tipo === tipo.id"
+              (click)="escolherTipo(tipo.id)"
+            >
+              <span class="font-medium">{{ tipo.rotulo }}</span>
+              <span class="text-muted-foreground text-xs">{{ tipo.ajuda }}</span>
+            </button>
+          }
+        </div>
+      </fieldset>
+
+      <hlm-field>
+        <label hlmFieldLabel for="descricao">Descrição</label>
+        <input hlmInput id="descricao" autocomplete="off" placeholder="Ex.: Salário" [formField]="form.descricao" />
+        @for (erro of form.descricao().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <hlm-field>
+          <label hlmFieldLabel for="valor">Valor (R$)</label>
+          <input hlmInput id="valor" inputmode="decimal" autocomplete="off" placeholder="0,00" class="apprumo-dinheiro" [formField]="form.valor" />
+          @for (erro of form.valor().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="mes">{{ modelo().tipo === 'fixa' ? 'A partir de' : 'Mês' }}</label>
+          <input hlmInput id="mes" type="month" [formField]="form.mes_referencia" />
+          @for (erro of form.mes_referencia().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+      </div>
+
+      @if (erroEnvio(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+
+      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+        @if (id) {
+          <button hlmBtn variant="destructive" type="button" (click)="confirmarExclusao.set(true)">Excluir</button>
+        } @else {
+          <span></span>
+        }
+        <button hlmBtn type="submit" [disabled]="form().submitting()">Salvar</button>
+      </div>
+    </form>
+
+    @if (original(); as renda) {
+      @if (renda.tipo === 'fixa') {
+        <section class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm">
+          <h2 class="font-semibold">Repetição</h2>
+          @if (renda.encerrada_em) {
+            <p>Encerrada: vale até {{ mesCurto(renda.encerrada_em) }}.</p>
+          } @else {
+            <p class="text-muted-foreground">Entra todo mês. Para parar, escolha o último mês em que ela vale.</p>
+            <div class="flex flex-wrap items-end gap-2">
+              <label class="flex flex-col gap-1 font-medium" for="mes-encerrar">
+                Último mês
+                <input
+                  hlmInput
+                  id="mes-encerrar"
+                  type="month"
+                  [value]="mesEncerrar()"
+                  (change)="mesEncerrar.set($any($event.target).value)"
+                />
+              </label>
+              <button hlmBtn variant="outline" size="sm" type="button" (click)="encerrar()">Encerrar</button>
+            </div>
+          }
+        </section>
+      }
+    }
+  }
+</div>
+
+@if (confirmarExclusao()) {
+  <app-caixa-dialogo titulo="Excluir renda" (fechar)="confirmarExclusao.set(false)">
+    <p class="text-sm">
+      Excluir “{{ modelo().descricao }}”?
+      @if (modelo().tipo === 'fixa') {
+        Ela sai de todos os meses. Para só parar de entrar, use “Encerrar”.
+      }
+    </p>
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn variant="destructive" type="button" (click)="excluir()">Excluir</button>
+      <button hlmBtn variant="ghost" type="button" (click)="confirmarExclusao.set(false)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}

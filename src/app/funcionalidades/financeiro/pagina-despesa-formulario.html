@@ -1,0 +1,190 @@
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">{{ id ? 'Editar despesa' : 'Nova despesa' }}</h1>
+    <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
+  </header>
+
+  @if (pendentes() > 0) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  } @else {
+    <div class="grid gap-5 lg:grid-cols-[1fr_18rem]">
+      <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+        <fieldset class="flex flex-col gap-2">
+          <legend class="mb-2 text-sm font-medium">Forma de pagamento</legend>
+          <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
+            @for (forma of formas; track forma.id) {
+              <button
+                type="button"
+                class="flex flex-col gap-1 rounded-2xl border p-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50"
+                [class.border-primary]="modelo().forma_pagamento === forma.id"
+                [class.bg-secondary]="modelo().forma_pagamento === forma.id"
+                [attr.aria-pressed]="modelo().forma_pagamento === forma.id"
+                [disabled]="!forma.disponivel"
+                (click)="forma.disponivel && escolherForma($any(forma.id))"
+              >
+                <span class="font-medium">{{ forma.rotulo }}</span>
+                <span class="text-muted-foreground text-xs">{{ forma.ajuda }}</span>
+              </button>
+            }
+          </div>
+        </fieldset>
+
+        <hlm-field>
+          <label hlmFieldLabel for="descricao">Descrição</label>
+          <input hlmInput id="descricao" autocomplete="off" placeholder="Ex.: Conta de luz" [formField]="form.descricao" />
+          @for (erro of form.descricao().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+
+        <hlm-field>
+          <label hlmFieldLabel for="observacao">Observação <span class="text-muted-foreground font-normal">(opcional)</span></label>
+          <textarea
+            id="observacao"
+            rows="2"
+            class="bg-input/50 placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/30 w-full rounded-(--apprumo-raio-caixa) border border-transparent px-3 py-2 text-sm outline-none focus-visible:ring-3"
+            placeholder="Um detalhe para lembrar depois"
+            [formField]="form.observacao"
+          ></textarea>
+          @for (erro of form.observacao().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <hlm-field>
+            <label hlmFieldLabel for="valor">Valor (R$)</label>
+            <input hlmInput id="valor" inputmode="decimal" autocomplete="off" placeholder="0,00" class="apprumo-dinheiro" [formField]="form.valor" />
+            @for (erro of form.valor().errors(); track erro) {
+              <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+            }
+          </hlm-field>
+
+          <hlm-field>
+            <label hlmFieldLabel for="data">{{ rotuloData() }}</label>
+            <input hlmInput id="data" type="date" [formField]="form.data" />
+            @for (erro of form.data().errors(); track erro) {
+              <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+            }
+          </hlm-field>
+        </div>
+
+        <hlm-field>
+          <label hlmFieldLabel for="categoria">Categoria</label>
+          <select
+            id="categoria"
+            class="bg-input/50 focus-visible:border-ring focus-visible:ring-ring/30 h-9 w-full rounded-3xl border border-transparent px-3 text-sm outline-none focus-visible:ring-3"
+            [formField]="form.categoria"
+          >
+            <option value="" disabled [selected]="modelo().categoria === ''">Escolha…</option>
+            @for (categoria of categorias(); track categoria.id) {
+              <option [value]="categoria.id" [selected]="categoria.id === modelo().categoria">{{ categoria.nome }}</option>
+            }
+            <option [value]="opcaoNova">+ Adicionar nova categoria…</option>
+          </select>
+          @for (erro of form.categoria().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+
+        <fieldset class="flex flex-col gap-2">
+          <legend class="mb-2 text-sm font-medium">Repetição</legend>
+          <div class="flex flex-wrap gap-2">
+            @for (opcao of repeticoes; track opcao.id) {
+              <button
+                hlmBtn
+                type="button"
+                size="sm"
+                [variant]="modelo().repeticao === opcao.id ? 'default' : 'outline'"
+                [attr.aria-pressed]="modelo().repeticao === opcao.id"
+                (click)="escolherRepeticao(opcao.id)"
+              >
+                {{ opcao.rotulo }}
+              </button>
+            }
+          </div>
+        </fieldset>
+
+        @if (erroEnvio(); as mensagem) {
+          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        }
+
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+          @if (id) {
+            <button hlmBtn variant="destructive" type="button" (click)="confirmarExclusao.set(true)">Excluir</button>
+          } @else {
+            <span></span>
+          }
+          <button hlmBtn type="submit" [disabled]="form().submitting()">Salvar</button>
+        </div>
+      </form>
+
+      <aside class="flex flex-col gap-4">
+        <section class="bg-secondary text-secondary-foreground flex flex-col gap-2 rounded-2xl p-4 text-sm" aria-label="Como esta despesa entra no mês">
+          <h2 class="font-semibold">Como ela entra no mês</h2>
+          @for (linha of explicacao(); track linha) {
+            <p>{{ linha }}</p>
+          }
+        </section>
+
+        @if (original(); as despesa) {
+          @if (despesa.repeticao === 'fixa') {
+            <section class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm">
+              <h2 class="font-semibold">Repetição</h2>
+              @if (despesa.encerrada_em) {
+                <p>Encerrada: vale até {{ mesCurto(despesa.encerrada_em) }}.</p>
+              } @else {
+                <p class="text-muted-foreground">Repete todo mês. Para parar, escolha o último mês em que ela vale.</p>
+                <label class="font-medium" for="mes-encerrar">Último mês</label>
+                <input
+                  hlmInput
+                  id="mes-encerrar"
+                  type="month"
+                  [value]="mesEncerrar()"
+                  (change)="mesEncerrar.set($any($event.target).value)"
+                />
+                <button hlmBtn variant="outline" size="sm" type="button" (click)="encerrar()">Encerrar repetição</button>
+              }
+            </section>
+          }
+        }
+      </aside>
+    </div>
+  }
+</div>
+
+@if (novaCategoriaAberta()) {
+  <app-caixa-dialogo titulo="Nova categoria" (fechar)="cancelarNovaCategoria()">
+    <form [formRoot]="formCategoria" class="flex flex-col gap-3">
+      <hlm-field>
+        <label hlmFieldLabel for="nome-categoria">Nome</label>
+        <input hlmInput id="nome-categoria" autocomplete="off" placeholder="Ex.: Mercado" [formField]="formCategoria.nome" />
+        @for (erro of formCategoria.nome().errors(); track erro) {
+          <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+        }
+      </hlm-field>
+      @if (erroCategoria(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+      <div class="flex flex-col gap-2 sm:flex-row-reverse">
+        <button hlmBtn type="submit" [disabled]="formCategoria().submitting()">Criar e usar</button>
+        <button hlmBtn variant="ghost" type="button" (click)="cancelarNovaCategoria()">Cancelar</button>
+      </div>
+    </form>
+  </app-caixa-dialogo>
+}
+
+@if (confirmarExclusao()) {
+  <app-caixa-dialogo titulo="Excluir despesa" (fechar)="confirmarExclusao.set(false)">
+    <p class="text-sm">
+      Excluir “{{ modelo().descricao }}”?
+      @if (modelo().repeticao === 'fixa') {
+        Ela sai de todos os meses. Para só parar de repetir, use “Encerrar repetição”.
+      }
+    </p>
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn variant="destructive" type="button" (click)="excluir()">Excluir</button>
+      <button hlmBtn variant="ghost" type="button" (click)="confirmarExclusao.set(false)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}

@@ -1,0 +1,63 @@
+<div class="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">Rendas</h1>
+    <div class="flex flex-wrap items-center gap-2">
+      <app-seletor-mes [(mes)]="mes" />
+      <a hlmBtn routerLink="/rendas/nova" [queryParams]="{ mes: mes() }">
+        <ng-icon name="lucidePlus" /> Nova renda
+      </a>
+    </div>
+  </header>
+
+  @if (resumo(); as totais) {
+    <section class="bg-card flex items-center justify-between rounded-2xl border p-4" aria-label="Total de rendas">
+      <span class="text-muted-foreground text-sm">Rendas em {{ nomeMes() }}</span>
+      <span class="apprumo-dinheiro apprumo-ganho text-xl font-semibold">{{ totais.total_rendas | dinheiro }}</span>
+    </section>
+  }
+
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (rendas(); as lista) {
+    @if (lista.length === 0) {
+      <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center">
+        <p class="text-muted-foreground">Nenhuma renda em {{ nomeMes() }}.</p>
+        <a hlmBtn routerLink="/rendas/nova" [queryParams]="{ mes: mes() }"><ng-icon name="lucidePlus" /> Nova renda</a>
+      </div>
+    } @else {
+      <ul class="bg-card divide-y rounded-2xl border" aria-label="Rendas do mês">
+        @for (renda of lista; track renda.id) {
+          <li class="flex items-center gap-3 px-4 py-3">
+            <div class="min-w-0 flex-1">
+              <p class="truncate font-medium">{{ renda.descricao }}</p>
+              <p class="text-muted-foreground text-xs">
+                {{ rotuloTipo[renda.tipo] }}
+                @if (renda.tipo === 'fixa') {
+                  · todo mês desde {{ mesCurto(renda.mes_referencia) }}
+                  @if (renda.encerrada_em) {
+                    até {{ mesCurto(renda.encerrada_em) }}
+                  }
+                }
+              </p>
+            </div>
+            <span class="apprumo-dinheiro font-semibold">{{ renda.valor | dinheiro }}</span>
+            <a
+              hlmBtn
+              variant="ghost"
+              size="icon-sm"
+              [routerLink]="['/rendas', renda.id]"
+              [queryParams]="{ mes: mes() }"
+              [attr.aria-label]="'Editar ' + renda.descricao"
+            >
+              <ng-icon name="lucidePencil" />
+            </a>
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  }
+</div>

@@ -1,0 +1,185 @@
+<div class="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 md:p-6" [class.pb-28]="emEdicao()">
+  <header class="flex flex-col gap-1">
+    <h1 class="text-2xl font-bold">Aparência</h1>
+    <p class="text-muted-foreground text-sm">
+      O que você escolher aparece na hora em todo o app. Só fica valendo, neste e nos outros aparelhos,
+      quando você salvar.
+    </p>
+  </header>
+
+  <section class="flex flex-col gap-3" aria-labelledby="titulo-modo">
+    <h2 id="titulo-modo" class="font-semibold">Modo</h2>
+    <div class="grid grid-cols-3 gap-2">
+      @for (modo of modos; track modo.id) {
+        <button
+          type="button"
+          class="bg-card flex flex-col items-center gap-1 rounded-2xl border p-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+          [class.border-primary]="atual().modo === modo.id"
+          [class.ring-2]="atual().modo === modo.id"
+          [class.ring-primary]="atual().modo === modo.id"
+          [attr.aria-pressed]="atual().modo === modo.id"
+          (click)="escolherModo(modo.id)"
+        >
+          <ng-icon [name]="modo.icone" class="text-[length:--spacing(5)]" />
+          {{ modo.rotulo }}
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-3" aria-labelledby="titulo-paleta">
+    <div class="flex items-center justify-between gap-2">
+      <h2 id="titulo-paleta" class="font-semibold">Paleta</h2>
+      <button hlmBtn variant="ghost" size="sm" type="button" (click)="restaurarPadrao()">Voltar ao padrão</button>
+    </div>
+    <p class="text-muted-foreground text-sm">
+      Cada paleta mostra a cor principal, os tons que saem dela e as 7 cores dos gráficos.
+    </p>
+    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      @for (paleta of paletas; track paleta.id) {
+        <button
+          type="button"
+          [attr.data-paleta]="paleta.id"
+          class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+          [class.ring-2]="atual().paleta === paleta.id"
+          [class.ring-primary]="atual().paleta === paleta.id"
+          [attr.aria-pressed]="atual().paleta === paleta.id"
+          (click)="escolherPaleta(paleta.id)"
+        >
+          <span class="flex items-center justify-between font-medium">
+            {{ paleta.nome }}
+            @if (atual().paleta === paleta.id) {
+              <ng-icon name="lucideCheck" class="text-primary" />
+            }
+          </span>
+          <span class="flex gap-1" aria-hidden="true">
+            <span class="tom tom-forte"></span>
+            <span class="tom tom-primaria"></span>
+            <span class="tom tom-suave"></span>
+            <span class="tom tom-fundo"></span>
+          </span>
+          <span class="flex gap-1.5" aria-hidden="true">
+            @for (i of indicesGraficos; track i) {
+              <span class="ponto" [style.background]="'var(--apprumo-grafico-' + (i + 1) + ')'"></span>
+            }
+          </span>
+        </button>
+      }
+
+      <button
+        type="button"
+        class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+        [style.--apprumo-paleta-primaria]="corPersonalizada()"
+        [class.ring-2]="atual().paleta === 'personalizada'"
+        [class.ring-primary]="atual().paleta === 'personalizada'"
+        [attr.aria-pressed]="atual().paleta === 'personalizada'"
+        (click)="escolherPersonalizada()"
+      >
+        <span class="flex items-center justify-between font-medium">
+          Personalizada
+          @if (atual().paleta === 'personalizada') {
+            <ng-icon name="lucideCheck" class="text-primary" />
+          }
+        </span>
+        <span class="flex gap-1" aria-hidden="true">
+          <span class="tom tom-forte"></span>
+          <span class="tom tom-primaria"></span>
+          <span class="tom tom-suave"></span>
+          <span class="tom tom-fundo"></span>
+        </span>
+        <span class="flex gap-1.5" aria-hidden="true">
+          @for (cor of coresGraficos(); track $index) {
+            <span class="ponto" [style.background]="cor"></span>
+          }
+        </span>
+      </button>
+    </div>
+  </section>
+
+  @if (atual().paleta === 'personalizada') {
+    <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" aria-labelledby="titulo-personalizada">
+      <h2 id="titulo-personalizada" class="font-semibold">Sua paleta</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="text-sm font-medium" for="cor-principal">Cor principal</label>
+        <input
+          id="cor-principal"
+          type="color"
+          class="cor-entrada"
+          [value]="corPersonalizada()"
+          (input)="mudarCorPrimaria($any($event.target).value)"
+        />
+        <input
+          hlmInput
+          class="w-32 font-mono uppercase"
+          aria-label="Cor principal em hexadecimal"
+          maxlength="7"
+          [value]="corPersonalizada()"
+          (change)="mudarCorPrimaria($any($event.target).value)"
+        />
+      </div>
+      <p class="text-sm" [class.apprumo-ganho]="contrasteOk()" [class.apprumo-perda]="!contrasteOk()" role="status">
+        Contraste com o texto branco dos botões: {{ contrasteTexto() }}:1
+        @if (contrasteOk()) {
+          (boa leitura).
+        } @else {
+          (abaixo de 4,5:1, escolha um tom mais escuro para poder salvar).
+        }
+      </p>
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-medium">Cores dos gráficos</span>
+          <button hlmBtn variant="outline" size="sm" type="button" (click)="gerarGraficos()">
+            Gerar a partir da cor principal
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          @for (cor of coresGraficos(); track $index) {
+            <input
+              type="color"
+              class="cor-entrada"
+              [attr.aria-label]="'Cor ' + ($index + 1) + ' dos gráficos'"
+              [value]="cor"
+              (input)="mudarCorGrafico($index, $any($event.target).value)"
+            />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  <p class="text-muted-foreground text-xs">
+    Ganho, perda, atrasado e avisos mantêm as mesmas cores em qualquer paleta, para não mudar o
+    significado.
+  </p>
+</div>
+
+@if (emEdicao()) {
+  <div
+    class="bg-card fixed inset-x-0 bottom-[calc(var(--apprumo-altura-abas-celular)+env(safe-area-inset-bottom))] z-30 flex flex-wrap items-center justify-between gap-2 border-t p-3 shadow-lg md:sticky md:bottom-4 md:mx-auto md:mb-4 md:w-[calc(100%-3rem)] md:max-w-4xl md:rounded-2xl md:border"
+    role="status"
+  >
+    <span class="text-sm">Você está vendo a nova aparência. Ela ainda não foi salva.</span>
+    <span class="flex gap-2">
+      <button hlmBtn variant="outline" type="button" (click)="descartar()">Descartar mudanças</button>
+      <button hlmBtn type="button" [disabled]="salvando()" (click)="salvar()">Salvar aparência</button>
+    </span>
+  </div>
+}
+
+@if (avisoSaida()) {
+  <app-caixa-dialogo titulo="A nova aparência ainda não foi salva" (fechar)="responderSaida('continuar')">
+    <p class="text-muted-foreground text-sm">
+      Você está vendo a nova aparência, mas ela ainda não foi salva. Se sair agora, o app volta para
+      a aparência anterior.
+    </p>
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn type="button" [disabled]="salvando()" (click)="responderSaida('salvar')">Salvar e sair</button>
+      <button hlmBtn variant="outline" type="button" (click)="responderSaida('sair')">Sair sem salvar</button>
+      <button hlmBtn variant="ghost" type="button" (click)="responderSaida('continuar')">Continuar editando</button>
+    </div>
+  </app-caixa-dialogo>
+}

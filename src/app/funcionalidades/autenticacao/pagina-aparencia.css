@@ -1,0 +1,41 @@
+/* Amostras: cada cartão de paleta tem data-paleta, então estas variáveis são as daquela paleta. */
+.tom {
+  display: block;
+  height: 1.75rem;
+  flex: 1;
+  border-radius: 0.5rem;
+}
+
+.tom-forte {
+  background: color-mix(in srgb, var(--apprumo-paleta-primaria) 78%, black);
+}
+
+.tom-primaria {
+  background: var(--apprumo-paleta-primaria);
+}
+
+.tom-suave {
+  background: color-mix(in srgb, var(--apprumo-paleta-primaria) 14%, var(--apprumo-neutro-mistura));
+}
+
+.tom-fundo {
+  background: color-mix(in srgb, var(--apprumo-paleta-primaria) 5%, var(--apprumo-neutro-mistura));
+  box-shadow: inset 0 0 0 1px var(--apprumo-cor-borda);
+}
+
+.ponto {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+}
+
+.cor-entrada {
+  width: 2.75rem;
+  height: 2.25rem;
+  padding: 0.125rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--apprumo-cor-borda);
+  background: var(--apprumo-cor-superficie);
+  cursor: pointer;
+}

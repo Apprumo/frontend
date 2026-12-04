@@ -1,0 +1,97 @@
+<div class="mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex flex-col gap-1">
+    <h1 class="text-2xl font-bold">Categorias</h1>
+    <p class="text-muted-foreground text-sm">Servem só para classificar suas despesas. Não definem limite nem valor.</p>
+  </header>
+
+  <form [formRoot]="form" class="bg-card flex flex-col gap-2 rounded-2xl border p-4 sm:flex-row sm:items-start">
+    <hlm-field class="flex-1">
+      <label hlmFieldLabel for="nova-categoria">Nova categoria</label>
+      <input
+        hlmInput
+        #campoNome
+        id="nova-categoria"
+        placeholder="Ex.: Mercado, Casa, Transporte"
+        autocomplete="off"
+        [formField]="form.nome"
+      />
+      @for (erro of form.nome().errors(); track erro) {
+        <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+      }
+    </hlm-field>
+    <button hlmBtn type="submit" class="sm:mt-6" [disabled]="form().submitting()">Criar</button>
+  </form>
+  @if (erroEnvio(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  @if (categorias(); as lista) {
+    @if (erroLista(); as mensagem) {
+      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    } @else if (lista.length === 0) {
+      <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center">
+        Nenhuma categoria. Crie uma para lançar despesas.
+      </p>
+    } @else {
+      <ul class="bg-card divide-y rounded-2xl border" aria-label="Suas categorias">
+        @for (categoria of lista; track categoria.id) {
+          <li class="flex min-h-14 items-center gap-2 px-4 py-2">
+            @if (editando() === categoria.id) {
+              <form [formRoot]="formRenomear" class="flex flex-1 items-center gap-2">
+                <input
+                  hlmInput
+                  class="flex-1"
+                  [attr.aria-label]="'Novo nome de ' + categoria.nome"
+                  [formField]="formRenomear.nome"
+                />
+                <button hlmBtn size="icon-sm" type="submit" aria-label="Salvar nome">
+                  <ng-icon name="lucideCheck" />
+                </button>
+                <button hlmBtn variant="ghost" size="icon-sm" type="button" aria-label="Cancelar" (click)="editando.set(null)">
+                  <ng-icon name="lucideX" />
+                </button>
+              </form>
+            } @else {
+              <span class="flex-1 font-medium">{{ categoria.nome }}</span>
+              <button
+                hlmBtn
+                variant="ghost"
+                size="icon-sm"
+                type="button"
+                [attr.aria-label]="'Renomear ' + categoria.nome"
+                (click)="comecarRenomear(categoria)"
+              >
+                <ng-icon name="lucidePencil" />
+              </button>
+              <button
+                hlmBtn
+                variant="ghost"
+                size="icon-sm"
+                type="button"
+                [attr.aria-label]="'Excluir ' + categoria.nome"
+                (click)="pedirExclusao(categoria)"
+              >
+                <ng-icon name="lucideTrash2" />
+              </button>
+            }
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  }
+</div>
+
+@if (paraExcluir(); as categoria) {
+  <app-caixa-dialogo titulo="Excluir categoria" (fechar)="paraExcluir.set(null)">
+    <p class="text-sm">Excluir “{{ categoria.nome }}”? Categorias com despesas não podem ser excluídas.</p>
+    @if (erroExclusao(); as mensagem) {
+      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    }
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn variant="destructive" type="button" (click)="confirmarExclusao()">Excluir</button>
+      <button hlmBtn variant="ghost" type="button" (click)="paraExcluir.set(null)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}

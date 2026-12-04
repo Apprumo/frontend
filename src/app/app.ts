@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+
+import { ServicoTema } from './nucleo/servico-tema';
 
 @Component({
   selector: 'app-raiz',
@@ -7,4 +9,7 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  // Aplica a aparência (cache do aparelho) desde a primeira tela, inclusive entrar e cadastro.
+  private readonly tema = inject(ServicoTema);
+}

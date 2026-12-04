@@ -33,7 +33,7 @@ src/
     └── funcionalidades/
         ├── autenticacao/
         ├── inicio/
-        ├── financeiro/     # hoje .gitkeep — reserva de nome (despesas, rendas, categorias)
+        ├── financeiro/     # despesas, rendas, categorias e resumo do mês
         ├── cartoes/        # reserva de nome
         ├── objetivos/      # reserva de nome
         └── reservas/       # reserva de nome
@@ -41,9 +41,9 @@ src/
 
 ## O que vai em cada camada
 
-**`nucleo/`** — infraestrutura global: `ServicoAuth`, interceptor JWT, guardas, `ambiente.apiUrl`. Sem tela de fatia. Sem lógica de saldo.
+**`nucleo/`** — infraestrutura global: `ServicoAuth`, `ServicoTema` (aplica modo e paleta no `<html>`; sem HTTP), interceptor JWT, guardas, `ambiente.apiUrl`. Sem tela de fatia. Sem lógica de saldo.
 
-**`compartilhado/`** — reuso real entre fatias: layout autenticado, pipe `dinheiro`, Helm. Não jogue tela de despesa ou serviço de cartão aqui.
+**`compartilhado/`** — reuso real entre fatias: layout autenticado (web e celular), pipe `dinheiro`, seletor de mês, caixa de diálogo, Helm. Não jogue tela de despesa ou serviço de cartão aqui.
 
 **`funcionalidades/<fatia>/`** — uma fatia = um domínio. Página, serviço HTTP da fatia, spec. HTTP nunca na tela.
 
@@ -63,7 +63,7 @@ Pastas de fatia que só têm `.gitkeep` são **reserva de nome**. Não implement
 
 ## Rotas
 
-Rotas em português: `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/rendas`, `/categorias`, `/cartoes`.
+Rotas em português: `/boas-vindas`, `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/despesas/nova`, `/despesas/:id`, `/rendas`, `/rendas/nova`, `/rendas/:id`, `/categorias`, `/conta`, `/conta/aparencia`, `/cartoes` e `/objetivos` (em breve).
 
 Padrão atual: `loadComponent` lazy em `app.routes.ts`. Fatia **nova e grande** pode ter `funcionalidades/<fatia>/<fatia>.rotas.ts` e ser carregada de lá. Não espalhe todas as fatias num `loadChildren` genérico em inglês (`features/auth`).
 

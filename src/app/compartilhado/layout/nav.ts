@@ -6,11 +6,16 @@ import {
   lucideCreditCard,
   lucideHouse,
   lucideLogOut,
+  lucideMenu,
+  lucidePalette,
   lucidePiggyBank,
+  lucidePlus,
   lucideTags,
   lucideTarget,
   lucideUser,
+  lucideUsers,
   lucideWallet,
+  lucideX,
 } from '@ng-icons/lucide';
 
 export const iconesNav = provideIcons({
@@ -19,12 +24,17 @@ export const iconesNav = provideIcons({
   lucideBanknote,
   lucideTags,
   lucideUser,
+  lucideUsers,
   lucideCreditCard,
   lucideTarget,
   lucideCalendar,
   lucidePiggyBank,
   lucideChartLine,
   lucideLogOut,
+  lucideMenu,
+  lucidePalette,
+  lucidePlus,
+  lucideX,
 });
 
 export { NgIcon };
@@ -35,18 +45,50 @@ export type ItemNav = {
   rota?: string;
 };
 
+/** Módulos do menu (☰ no celular, barra lateral no computador). */
 export const itensNavMvp: ItemNav[] = [
   { rotulo: 'Início', rota: '/inicio', icone: 'lucideHouse' },
   { rotulo: 'Despesas', rota: '/despesas', icone: 'lucideWallet' },
   { rotulo: 'Rendas', rota: '/rendas', icone: 'lucideBanknote' },
   { rotulo: 'Categorias', rota: '/categorias', icone: 'lucideTags' },
-  { rotulo: 'Conta', rota: '/conta', icone: 'lucideUser' },
 ];
 
 export const itensNavFuturos: ItemNav[] = [
   { rotulo: 'Cartões', icone: 'lucideCreditCard' },
   { rotulo: 'Objetivos', icone: 'lucideTarget' },
+  { rotulo: 'Amigos', icone: 'lucideUsers' },
   { rotulo: 'Planejamentos', icone: 'lucideCalendar' },
   { rotulo: 'Reservas', icone: 'lucidePiggyBank' },
   { rotulo: 'Investimentos', icone: 'lucideChartLine' },
+];
+
+/** Abas de baixo no celular. O botão do meio (+) abre a folha de "novo". */
+export const abasCelular: ItemNav[] = [
+  { rotulo: 'Início', rota: '/inicio', icone: 'lucideHouse' },
+  { rotulo: 'Despesas', rota: '/despesas', icone: 'lucideWallet' },
+  { rotulo: 'Cartões', rota: '/cartoes', icone: 'lucideCreditCard' },
+  { rotulo: 'Objetivos', rota: '/objetivos', icone: 'lucideTarget' },
+];
+
+/** Atalhos da folha "+". */
+export const atalhosNovo: (ItemNav & { descricao: string; parametros?: Record<string, string> })[] = [
+  {
+    rotulo: 'Nova despesa',
+    descricao: 'À vista ou conta a pagar',
+    rota: '/despesas/nova',
+    icone: 'lucideWallet',
+  },
+  {
+    rotulo: 'Nova renda',
+    descricao: 'Fixa ou extra',
+    rota: '/rendas/nova',
+    icone: 'lucideBanknote',
+  },
+  {
+    rotulo: 'Nova categoria',
+    descricao: 'Para classificar despesas',
+    rota: '/categorias',
+    icone: 'lucideTags',
+    parametros: { nova: '1' },
+  },
 ];

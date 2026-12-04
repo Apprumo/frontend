@@ -1,16 +1,14 @@
-<header class="bg-background sticky top-0 z-50 flex h-(--header-height) shrink-0 items-center gap-2 border-b px-4">
-  <button hlmSidebarTrigger type="button" [srOnlyText]="'Abrir menu'"></button>
-  <span class="font-semibold">Apprumo</span>
-  <span class="text-muted-foreground ms-auto truncate text-sm">{{ nome() }}</span>
-</header>
-<hlm-sidebar-wrapper class="flex min-h-[calc(100svh-var(--header-height))]">
-  <hlm-sidebar sidebarContainerClass="top-(--header-height)! h-[calc(100svh-var(--header-height))]!">
+<hlm-sidebar-wrapper class="flex min-h-svh">
+  <hlm-sidebar>
     <div hlmSidebarHeader>
-      <span class="px-2 text-sm font-medium">Menu</span>
+      <a routerLink="/inicio" class="flex items-center gap-2 px-2 py-1 font-semibold text-foreground no-underline">
+        <span class="bg-primary text-primary-foreground flex size-7 items-center justify-center rounded-lg text-sm font-bold">A</span>
+        Apprumo
+      </a>
     </div>
     <div hlmSidebarContent>
       <div hlmSidebarGroup>
-        <div hlmSidebarGroupLabel>MVP</div>
+        <div hlmSidebarGroupLabel>Módulos</div>
         <div hlmSidebarGroupContent>
           <ul hlmSidebarMenu>
             @for (item of itensMvp; track item.rota) {
@@ -46,18 +44,155 @@
         </div>
       </div>
     </div>
-    <div hlmSidebarFooter>
-      <ul hlmSidebarMenu>
-        <li hlmSidebarMenuItem>
-          <button hlmSidebarMenuButton type="button" (click)="sair()">
-            <ng-icon name="lucideLogOut" />
-            <span>Sair</span>
-          </button>
-        </li>
-      </ul>
-    </div>
   </hlm-sidebar>
-  <main hlmSidebarInset>
-    <router-outlet />
+
+  <main hlmSidebarInset class="min-w-0">
+    <header
+      class="bg-background/95 sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b px-3 backdrop-blur md:px-4"
+    >
+      <button
+        hlmBtn
+        variant="ghost"
+        size="icon"
+        type="button"
+        aria-label="Abrir módulos"
+        (click)="barraLateral.toggleSidebar()"
+      >
+        <ng-icon name="lucideMenu" class="text-[length:--spacing(5)]" />
+      </button>
+      <a
+        routerLink="/inicio"
+        class="absolute left-1/2 -translate-x-1/2 font-semibold text-foreground no-underline md:hidden"
+      >
+        Apprumo
+      </a>
+      <button
+        type="button"
+        class="bg-primary text-primary-foreground ms-auto flex size-9 items-center justify-center rounded-full text-sm font-semibold focus-visible:ring-3 focus-visible:ring-ring/40 outline-none"
+        aria-haspopup="dialog"
+        [attr.aria-expanded]="perfilAberto()"
+        [attr.aria-label]="'Perfil e configurações' + (nome() ? ' de ' + nome() : '')"
+        (click)="abrirPerfil()"
+      >
+        @if (iniciais()) {
+          {{ iniciais() }}
+        } @else {
+          <ng-icon name="lucideUser" />
+        }
+      </button>
+    </header>
+
+    <div class="pb-[calc(var(--apprumo-altura-abas-celular)+env(safe-area-inset-bottom))] md:pb-0">
+      <router-outlet />
+    </div>
   </main>
 </hlm-sidebar-wrapper>
+
+<!-- Abas do celular -->
+<nav
+  class="bg-card fixed inset-x-0 bottom-0 z-40 grid h-(--apprumo-altura-abas-celular) grid-cols-5 border-t pb-[env(safe-area-inset-bottom)] md:hidden"
+  aria-label="Navegação principal"
+>
+  @for (aba of abas.slice(0, 2); track aba.rota) {
+    <a
+      [routerLink]="aba.rota"
+      routerLinkActive="text-primary font-semibold"
+      class="text-muted-foreground flex flex-col items-center justify-center gap-0.5 text-xs no-underline"
+    >
+      <ng-icon [name]="aba.icone" class="text-[length:--spacing(5)]" />
+      {{ aba.rotulo }}
+    </a>
+  }
+  <div class="flex items-center justify-center">
+    <button
+      type="button"
+      class="bg-primary text-primary-foreground -mt-6 flex size-14 items-center justify-center rounded-full shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+      aria-label="Novo lançamento"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="novoAberto()"
+      (click)="abrirNovo()"
+    >
+      <ng-icon name="lucidePlus" class="text-[length:--spacing(6)]" />
+    </button>
+  </div>
+  @for (aba of abas.slice(2); track aba.rota) {
+    <a
+      [routerLink]="aba.rota"
+      routerLinkActive="text-primary font-semibold"
+      class="text-muted-foreground flex flex-col items-center justify-center gap-0.5 text-xs no-underline"
+    >
+      <ng-icon [name]="aba.icone" class="text-[length:--spacing(5)]" />
+      {{ aba.rotulo }}
+    </a>
+  }
+</nav>
+
+<!-- Painel do perfil: configurações, sem os módulos -->
+@if (perfilAberto()) {
+  <div class="fixed inset-0 z-50 bg-(--apprumo-sobreposicao) md:bg-transparent" (click)="fecharPaineis()"></div>
+  <aside
+    role="dialog"
+    aria-modal="true"
+    aria-label="Perfil e configurações"
+    class="bg-card text-card-foreground fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col gap-1 p-4 shadow-xl md:inset-y-auto md:top-16 md:right-4 md:rounded-2xl md:border"
+  >
+    <div class="mb-2 flex items-center gap-3">
+      <span class="bg-primary text-primary-foreground flex size-11 items-center justify-center rounded-full font-semibold">
+        {{ iniciais() }}
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-semibold">{{ nome() }}</p>
+        <p class="text-muted-foreground truncate text-sm">{{ email() }}</p>
+      </div>
+      <button hlmBtn variant="ghost" size="icon-sm" type="button" aria-label="Fechar" (click)="fecharPaineis()">
+        <ng-icon name="lucideX" />
+      </button>
+    </div>
+    <p class="text-muted-foreground mt-2 px-3 text-xs font-medium tracking-wide uppercase">Personalização</p>
+    <a hlmBtn variant="ghost" class="justify-start" routerLink="/conta/aparencia">
+      <ng-icon name="lucidePalette" /> Aparência
+    </a>
+    <p class="text-muted-foreground mt-2 px-3 text-xs font-medium tracking-wide uppercase">Conta e segurança</p>
+    <a hlmBtn variant="ghost" class="justify-start" routerLink="/conta">
+      <ng-icon name="lucideUser" /> Dados da conta
+    </a>
+    <hr class="my-2" />
+    <button hlmBtn variant="ghost" class="text-destructive justify-start" type="button" (click)="sair()">
+      <ng-icon name="lucideLogOut" /> Sair
+    </button>
+  </aside>
+}
+
+<!-- Folha do + (celular) -->
+@if (novoAberto()) {
+  <div class="fixed inset-0 z-50 bg-(--apprumo-sobreposicao)" (click)="fecharPaineis()"></div>
+  <section
+    role="dialog"
+    aria-modal="true"
+    aria-label="Novo lançamento"
+    class="bg-card text-card-foreground fixed inset-x-0 bottom-0 z-50 rounded-t-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-xl"
+  >
+    <div class="bg-border mx-auto mb-3 h-1.5 w-10 rounded-full" aria-hidden="true"></div>
+    <h2 class="mb-2 text-lg font-semibold">O que você quer lançar?</h2>
+    <ul class="flex flex-col gap-1">
+      @for (atalho of atalhos; track atalho.rotulo) {
+        <li>
+          <a
+            [routerLink]="atalho.rota"
+            [queryParams]="atalho.parametros"
+            class="hover:bg-muted flex items-center gap-3 rounded-2xl p-3 text-foreground no-underline"
+          >
+            <span class="bg-secondary text-secondary-foreground flex size-10 items-center justify-center rounded-xl">
+              <ng-icon [name]="atalho.icone" />
+            </span>
+            <span class="flex flex-col">
+              <span class="font-medium">{{ atalho.rotulo }}</span>
+              <span class="text-muted-foreground text-sm">{{ atalho.descricao }}</span>
+            </span>
+          </a>
+        </li>
+      }
+    </ul>
+    <button hlmBtn variant="ghost" class="mt-2 w-full" type="button" (click)="fecharPaineis()">Cancelar</button>
+  </section>
+}

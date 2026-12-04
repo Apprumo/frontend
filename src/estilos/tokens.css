@@ -1,59 +1,91 @@
-/* Única fonte de cor, fonte e espaço.
-   Paleta azul oklch (Spartan + Apprumo). Telas usam var(--apprumo-*) ou classes semânticas. */
+/* Única fonte de cor, fonte e espaço do Apprumo.
+   Telas usam var(--apprumo-*) ou classes semânticas Spartan (bg-primary, text-muted-foreground).
+
+   Aparência (J22, regras_negocio §14):
+   - a paleta define só a primária e as 7 cores de gráfico (--apprumo-paleta-*, --apprumo-grafico-*);
+   - os tons (secundária, destaque, menu, anel de foco) saem da primária por color-mix, sempre
+     pela mesma regra, então qualquer paleta (inclusive a personalizada) fica consistente;
+   - .dark troca os neutros e mistura os tons da primária com o fundo escuro;
+   - a personalizada só sobrescreve --apprumo-paleta-primaria e --apprumo-grafico-* no <html>;
+   - sucesso, perigo e aviso não mudam com a paleta (só clareiam no escuro). */
 
 :root {
   color-scheme: light;
   --font-sans: var(--apprumo-fonte);
 
-  --background: oklch(0.985 0.008 250);
-  --foreground: oklch(0.22 0.04 255);
-  --card: oklch(1 0.004 250);
-  --card-foreground: oklch(0.22 0.04 255);
-  --popover: oklch(1 0.004 250);
-  --popover-foreground: oklch(0.22 0.04 255);
-  --primary: oklch(0.5 0.17 255);
-  --primary-foreground: oklch(0.98 0.01 250);
-  --secondary: oklch(0.94 0.03 250);
-  --secondary-foreground: oklch(0.28 0.05 255);
-  --muted: oklch(0.95 0.02 250);
-  --muted-foreground: oklch(0.5 0.04 255);
-  --accent: oklch(0.93 0.04 250);
-  --accent-foreground: oklch(0.28 0.05 255);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.9 0.025 250);
-  --input: oklch(0.9 0.025 250);
-  --ring: oklch(0.5 0.17 255);
-  --chart-1: oklch(0.65 0.14 250);
-  --chart-2: oklch(0.5 0.17 255);
-  --chart-3: oklch(0.42 0.12 255);
-  --chart-4: oklch(0.35 0.1 255);
-  --chart-5: oklch(0.28 0.08 255);
+  /* Paleta padrão: azul. */
+  --apprumo-paleta-primaria: #2358c4;
+  --apprumo-grafico-1: #1a4596;
+  --apprumo-grafico-2: #2358c4;
+  --apprumo-grafico-3: #5b8ee6;
+  --apprumo-grafico-4: #9dbbf0;
+  --apprumo-grafico-5: #2e9e78;
+  --apprumo-grafico-6: #d98a2b;
+  --apprumo-grafico-7: #8a94a6;
+
+  /* Neutros do modo claro. */
+  --apprumo-neutro-fundo: #f7f9fc;
+  --apprumo-neutro-superficie: #ffffff;
+  --apprumo-neutro-texto: #141c2b;
+  --apprumo-neutro-texto-suave: #5b6578;
+  --apprumo-neutro-borda: #d9e1ec;
+  --apprumo-neutro-menu: #f2f5fa;
+  /* Com o que os tons claros da primária se misturam: branco no claro, o fundo no escuro. */
+  --apprumo-neutro-mistura: #ffffff;
+  --apprumo-logo-1: #536775;
+  --apprumo-logo-2: #324450;
+
+  --background: var(--apprumo-neutro-fundo);
+  --foreground: var(--apprumo-neutro-texto);
+  --card: var(--apprumo-neutro-superficie);
+  --card-foreground: var(--apprumo-neutro-texto);
+  --popover: var(--apprumo-neutro-superficie);
+  --popover-foreground: var(--apprumo-neutro-texto);
+  --primary: var(--apprumo-paleta-primaria);
+  --primary-foreground: #ffffff;
+  --secondary: color-mix(in srgb, var(--apprumo-paleta-primaria) 10%, var(--apprumo-neutro-mistura));
+  --secondary-foreground: color-mix(in srgb, var(--apprumo-paleta-primaria) 55%, #000000);
+  --muted: color-mix(in srgb, var(--apprumo-paleta-primaria) 4%, var(--apprumo-neutro-fundo));
+  --muted-foreground: var(--apprumo-neutro-texto-suave);
+  --accent: color-mix(in srgb, var(--apprumo-paleta-primaria) 8%, var(--apprumo-neutro-mistura));
+  --accent-foreground: var(--secondary-foreground);
+  --destructive: #b4361f;
+  --border: var(--apprumo-neutro-borda);
+  --input: var(--apprumo-neutro-borda);
+  --ring: var(--apprumo-paleta-primaria);
+  --chart-1: var(--apprumo-grafico-1);
+  --chart-2: var(--apprumo-grafico-2);
+  --chart-3: var(--apprumo-grafico-3);
+  --chart-4: var(--apprumo-grafico-4);
+  --chart-5: var(--apprumo-grafico-5);
   --radius: 0.875rem;
-  --sidebar: oklch(0.97 0.015 250);
-  --sidebar-foreground: oklch(0.22 0.04 255);
-  --sidebar-primary: oklch(0.45 0.16 255);
-  --sidebar-primary-foreground: oklch(0.98 0.01 250);
-  --sidebar-accent: oklch(0.93 0.04 250);
-  --sidebar-accent-foreground: oklch(0.28 0.05 255);
-  --sidebar-border: oklch(0.9 0.025 250);
-  --sidebar-ring: oklch(0.5 0.17 255);
+  --sidebar: var(--apprumo-neutro-menu);
+  --sidebar-foreground: var(--apprumo-neutro-texto);
+  --sidebar-primary: var(--apprumo-paleta-primaria);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: color-mix(in srgb, var(--apprumo-paleta-primaria) 12%, var(--apprumo-neutro-mistura));
+  --sidebar-accent-foreground: var(--secondary-foreground);
+  --sidebar-border: var(--apprumo-neutro-borda);
+  --sidebar-ring: var(--apprumo-paleta-primaria);
 
   --apprumo-cor-fundo: var(--background);
   --apprumo-cor-superficie: var(--card);
   --apprumo-cor-texto: var(--foreground);
   --apprumo-cor-texto-suave: var(--muted-foreground);
   --apprumo-cor-primaria: var(--primary);
-  --apprumo-cor-primaria-hover: var(--sidebar-primary);
-  --apprumo-cor-primaria-fraca: var(--muted);
+  --apprumo-cor-primaria-forte: color-mix(in srgb, var(--apprumo-paleta-primaria) 78%, #000000);
+  --apprumo-cor-primaria-hover: var(--apprumo-cor-primaria-forte);
+  --apprumo-cor-primaria-fraca: var(--secondary);
   --apprumo-cor-acento: var(--sidebar-primary);
   --apprumo-cor-borda: var(--border);
-  --apprumo-cor-sucesso: oklch(0.55 0.14 155);
-  --apprumo-cor-perigo: var(--destructive);
-  --apprumo-cor-aviso: oklch(0.75 0.14 70);
+  --apprumo-cor-sucesso: #1f7a46;
+  --apprumo-cor-perigo: #b4361f;
+  --apprumo-cor-aviso: #b7791f;
   --apprumo-cor-sobre-primaria: var(--primary-foreground);
   --apprumo-cor-senha-fraca: var(--apprumo-cor-perigo);
   --apprumo-cor-senha-boa: var(--apprumo-cor-aviso);
   --apprumo-cor-senha-forte: var(--apprumo-cor-sucesso);
+  --apprumo-sobreposicao: rgb(15 23 38 / 45%);
 
   --apprumo-fonte: 'DM Sans', 'Segoe UI', sans-serif;
   --apprumo-fonte-tamanho-xs: 0.75rem;
@@ -75,44 +107,116 @@
   --apprumo-espaco-8: 2rem;
 
   --apprumo-raio: var(--radius);
-  --apprumo-sombra: 0 1px 3px oklch(0.22 0.04 255 / 10%);
+  /* Caixa de texto de várias linhas: arredondada, mas não pílula. */
+  --apprumo-raio-caixa: 0.75rem;
+  --apprumo-sombra: 0 1px 3px rgb(20 28 43 / 10%);
+  --apprumo-altura-abas-celular: 4.25rem;
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.2 0.03 255);
-  --foreground: oklch(0.97 0.01 250);
-  --card: oklch(0.26 0.035 255);
-  --card-foreground: oklch(0.97 0.01 250);
-  --popover: oklch(0.26 0.035 255);
-  --popover-foreground: oklch(0.97 0.01 250);
-  --primary: oklch(0.62 0.15 255);
-  --primary-foreground: oklch(0.18 0.04 255);
-  --secondary: oklch(0.32 0.04 255);
-  --secondary-foreground: oklch(0.97 0.01 250);
-  --muted: oklch(0.32 0.04 255);
-  --muted-foreground: oklch(0.72 0.04 250);
-  --accent: oklch(0.32 0.04 255);
-  --accent-foreground: oklch(0.97 0.01 250);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.62 0.15 255);
-  --chart-1: oklch(0.65 0.14 250);
-  --chart-2: oklch(0.5 0.17 255);
-  --chart-3: oklch(0.42 0.12 255);
-  --chart-4: oklch(0.35 0.1 255);
-  --chart-5: oklch(0.28 0.08 255);
-  --sidebar: oklch(0.24 0.035 255);
-  --sidebar-foreground: oklch(0.97 0.01 250);
-  --sidebar-primary: oklch(0.7 0.14 250);
-  --sidebar-primary-foreground: oklch(0.18 0.04 255);
-  --sidebar-accent: oklch(0.32 0.04 255);
-  --sidebar-accent-foreground: oklch(0.97 0.01 250);
-  --sidebar-border: oklch(1 0 0 / 12%);
-  --sidebar-ring: oklch(0.62 0.15 255);
+  --apprumo-neutro-fundo: #0f1726;
+  --apprumo-neutro-superficie: #1a2333;
+  --apprumo-neutro-texto: #f3f6fa;
+  --apprumo-neutro-texto-suave: #a3afc2;
+  --apprumo-neutro-borda: #2a3547;
+  --apprumo-neutro-menu: #141d2d;
+  --apprumo-neutro-mistura: #0f1726;
+  --apprumo-logo-1: #eaeff2;
+  --apprumo-logo-2: #465764;
+
+  --secondary: color-mix(in srgb, var(--apprumo-paleta-primaria) 22%, var(--apprumo-neutro-mistura));
+  --secondary-foreground: color-mix(in srgb, var(--apprumo-paleta-primaria) 35%, #ffffff);
+  --muted: color-mix(in srgb, var(--apprumo-paleta-primaria) 8%, var(--apprumo-neutro-superficie));
+  --accent: color-mix(in srgb, var(--apprumo-paleta-primaria) 18%, var(--apprumo-neutro-mistura));
+  --sidebar-accent: color-mix(in srgb, var(--apprumo-paleta-primaria) 28%, var(--apprumo-neutro-mistura));
+  --destructive: #f08a78;
+  --input: #3a4659;
+
+  --apprumo-cor-primaria-forte: color-mix(in srgb, var(--apprumo-paleta-primaria) 65%, #ffffff);
+  --apprumo-cor-sucesso: #4cc38a;
+  --apprumo-cor-perigo: #f08a78;
+  --apprumo-cor-aviso: #e6b062;
+  --apprumo-sobreposicao: rgb(0 0 0 / 55%);
+  --apprumo-sombra: 0 1px 3px rgb(0 0 0 / 40%);
+}
+
+/* Paletas prontas (lista fechada, regras_negocio §14.3). Também servem de amostra:
+   um elemento com data-paleta mostra a primária e os gráficos daquela paleta. */
+[data-paleta='azul'] {
+  --apprumo-paleta-primaria: #2358c4;
+  --apprumo-grafico-1: #1a4596;
+  --apprumo-grafico-2: #2358c4;
+  --apprumo-grafico-3: #5b8ee6;
+  --apprumo-grafico-4: #9dbbf0;
+  --apprumo-grafico-5: #2e9e78;
+  --apprumo-grafico-6: #d98a2b;
+  --apprumo-grafico-7: #8a94a6;
+}
+
+[data-paleta='ardosia'] {
+  --apprumo-paleta-primaria: #536775;
+  --apprumo-grafico-1: #324450;
+  --apprumo-grafico-2: #536775;
+  --apprumo-grafico-3: #7e93a1;
+  --apprumo-grafico-4: #b4c3cd;
+  --apprumo-grafico-5: #2e9e78;
+  --apprumo-grafico-6: #d98a2b;
+  --apprumo-grafico-7: #8a6fb0;
+}
+
+[data-paleta='verde'] {
+  --apprumo-paleta-primaria: #1e7a4e;
+  --apprumo-grafico-1: #145c3a;
+  --apprumo-grafico-2: #1e7a4e;
+  --apprumo-grafico-3: #3fb27a;
+  --apprumo-grafico-4: #8fd3b0;
+  --apprumo-grafico-5: #2358c4;
+  --apprumo-grafico-6: #d98a2b;
+  --apprumo-grafico-7: #8a94a6;
+}
+
+[data-paleta='roxo'] {
+  --apprumo-paleta-primaria: #6b46c1;
+  --apprumo-grafico-1: #4c2f91;
+  --apprumo-grafico-2: #6b46c1;
+  --apprumo-grafico-3: #9c7bea;
+  --apprumo-grafico-4: #c9b6f3;
+  --apprumo-grafico-5: #1f9ba8;
+  --apprumo-grafico-6: #e08a1e;
+  --apprumo-grafico-7: #8a94a6;
+}
+
+[data-paleta='laranja'] {
+  --apprumo-paleta-primaria: #b4530f;
+  --apprumo-grafico-1: #8a3e09;
+  --apprumo-grafico-2: #b4530f;
+  --apprumo-grafico-3: #f08a3c;
+  --apprumo-grafico-4: #f6be8f;
+  --apprumo-grafico-5: #2358c4;
+  --apprumo-grafico-6: #1f9ba8;
+  --apprumo-grafico-7: #8a94a6;
+}
+
+[data-paleta='grafite'] {
+  --apprumo-paleta-primaria: #374151;
+  --apprumo-grafico-1: #1f2937;
+  --apprumo-grafico-2: #374151;
+  --apprumo-grafico-3: #6b7280;
+  --apprumo-grafico-4: #a3aec0;
+  --apprumo-grafico-5: #2358c4;
+  --apprumo-grafico-6: #d98a2b;
+  --apprumo-grafico-7: #1f9ba8;
 }
 
 .apprumo-dinheiro {
   font-variant-numeric: tabular-nums;
+}
+
+.apprumo-ganho {
+  color: var(--apprumo-cor-sucesso);
+}
+
+.apprumo-perda {
+  color: var(--apprumo-cor-perigo);
 }

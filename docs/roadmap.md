@@ -4,9 +4,22 @@ Ordem alinhada ao backend. Não pular fatia sem pedido.
 
 1. Scaffold + tokens + harness + Spartan
 2. Autenticação (`/entrar`, `/cadastro`, `/recuperar`) — JWT contra a API
-3. Categorias (J6) — contrato parcial; fechar campos em `docs/api.md` antes da tela de verdade (despesa obriga categoria)
-4. Despesas e rendas (J7, J9) — lista e formulário, sem saldo local
-5. Cartões
-6. Objetivos e reservas (quando a API existir)
+3. Categorias (J6) — feito (`/categorias`)
+4. Despesas, rendas e resumo do mês (J7–J10) — feito (`/despesas`, `/rendas`, `/inicio`), sem saldo local
+4b. Casca web e celular — feito: barra lateral / ☰, painel do perfil, abas com +, boas-vindas
+5. Cartões e fatura do mês (J11–J14, J25)
+6. Objetivos, reserva, simulador e guardar todo mês (J15–J17, quando a API existir)
+7. Painel inicial personalizável (J21) e carteira (J18–J20)
+8. Amigos e despesas compartilhadas (J26, J27)
+9. Contas bancárias e importação de extrato (J28, J29)
 
-Fora do MVP: PWA, dark mode, outro kit UI, gráficos que recalculem saldo no cliente.
+Transversal (depois da autenticação; posição a confirmar):
+
+10. Instalar como app — J23 (PWA: manifest, ícones, service worker só com os arquivos do app)
+11. Aparência — J22 — feito (`/conta/aparencia`: modo, paletas, personalizada, prévia ao vivo e aviso ao sair)
+12. Sessão de 30 min por inatividade — ajuste em J4 (tokens em `localStorage`)
+13. Acesso rápido com biometria / senha do celular — J24, quando a API existir
+
+Referência visual de todas as telas: protótipo no canvas "Apprumo — apresentação do produto" (https://claude.ai/artifact/2ePHjuC2MBYcfvTJvSRGZy).
+
+Fora do MVP: outro kit UI, gráficos que recalculem saldo no cliente, uso com dados sem internet (backend `docs/regras_negocio.md` §15, futuro).

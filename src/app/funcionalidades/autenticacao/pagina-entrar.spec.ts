@@ -14,7 +14,7 @@ class PaginaVazia {}
 
 describe('PaginaEntrar', () => {
   beforeEach(async () => {
-    sessionStorage.clear();
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [PaginaEntrar],
       providers: [
@@ -27,7 +27,7 @@ describe('PaginaEntrar', () => {
   });
 
   afterEach(() => {
-    sessionStorage.clear();
+    localStorage.clear();
   });
 
   it('mostra o título Entrar e o link de recuperar senha', async () => {

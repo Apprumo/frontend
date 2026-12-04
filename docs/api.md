@@ -18,10 +18,17 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `POST /auth/refresh/` — body: `refresh`; 200: `access`, `refresh`
 - `POST /auth/sair/` — body: `refresh`; 204
 - `GET /auth/usuario/` — Bearer; 200: `id`, `nome`, `email`, `criado_em`
-- `GET`/`POST /despesas/`
-- `GET`/`POST /categorias/`
-- `GET`/`POST /rendas/`
-- `GET`/`POST /cartoes/`
+- `GET`/`PATCH /auth/usuario/aparencia/` — `modo`, `paleta`, `cor_primaria`, `cores_graficos` (`ServicoPreferencias`)
+- `GET`/`PATCH /auth/usuario/painel/` — `quadros`, `resumo`, `grafico_carteira` (ainda sem tela)
+- `GET`/`POST /categorias/`; `GET`/`PATCH`/`DELETE /categorias/{id}/` — `id`, `nome`, `criado_em` (`ServicoCategoria`)
+- `GET /despesas/?mes=AAAA-MM` — lista do mês com `categoria` {`id`, `nome`}, `data_no_mes`, `situacao` calculada (`ServicoDespesa`)
+- `POST /despesas/`; `GET`/`PATCH`/`DELETE /despesas/{id}/` — `descricao`, `observacao`, `valor`, `categoria` (id), `forma_pagamento` (`a_vista`, `conta_a_pagar`), `repeticao` (`variavel`, `fixa`), `data`, `encerrada_em`
+- `POST /despesas/{id}/pagar/`, `/desfazer-pagamento/`, `/encerrar/` — body: `mes`
+- `GET /rendas/?mes=AAAA-MM`; `POST /rendas/`; `GET`/`PATCH`/`DELETE /rendas/{id}/`; `POST /rendas/{id}/encerrar/` — `descricao`, `valor`, `tipo` (`fixa`, `extra`), `mes_referencia` (`AAAA-MM`), `encerrada_em` (`ServicoRenda`)
+- `GET /resumo-mes/?mes=AAAA-MM` — totais e saldos prontos, `gastos_por_categoria` (com `percentual`), `proximas_a_pagar` (`ServicoResumoMes`)
+- `GET`/`POST /cartoes/` — ainda não implementado no backend
+
+Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`) junto de `mensagem`; o serviço da fatia devolve só a lista.
 
 Campos em português (`valor`, `data_vencimento`). **`usuario` nunca vai no JSON deste cliente** — o backend usa `request.user`.
 

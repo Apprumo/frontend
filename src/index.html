@@ -4,15 +4,37 @@
     <meta charset="utf-8" />
     <title>Apprumo</title>
     <base href="/" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="marca/apprumo-avatar-modo-claro.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // Aplica a aparência guardada no aparelho antes do Angular subir, para não piscar o tema
+      // padrão. O ServicoTema confere e corrige logo em seguida com a da conta (J22).
+      (function () {
+        try {
+          var a = JSON.parse(localStorage.getItem('apprumo.aparencia') || 'null');
+          var raiz = document.documentElement;
+          var modo = a && a.modo ? a.modo : 'sistema';
+          var escuro =
+            modo === 'escuro' ||
+            (modo === 'sistema' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+          if (escuro) raiz.classList.add('dark');
+          if (a && a.paleta) raiz.setAttribute('data-paleta', a.paleta);
+          if (a && a.paleta === 'personalizada' && /^#[0-9a-fA-F]{6}$/.test(a.cor_primaria)) {
+            raiz.style.setProperty('--apprumo-paleta-primaria', a.cor_primaria);
+          }
+        } catch (e) {
+          /* sem armazenamento: fica a aparência padrão */
+        }
+      })();
+    </script>
   </head>
   <body>
     <app-raiz></app-raiz>

@@ -1,11 +1,18 @@
 import { Routes } from '@angular/router';
 
 import { LayoutApp } from './compartilhado/layout/layout';
+import { guardaAparenciaSalva } from './funcionalidades/autenticacao/guarda-aparencia';
 import { guardaAuth } from './nucleo/guarda-auth';
 import { guardaVisitante } from './nucleo/guarda-visitante';
 
 export const rotas: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'inicio' },
+  {
+    path: 'boas-vindas',
+    canActivate: [guardaVisitante],
+    loadComponent: () =>
+      import('./funcionalidades/autenticacao/pagina-boas-vindas').then((m) => m.PaginaBoasVindas),
+  },
   {
     path: 'entrar',
     canActivate: [guardaVisitante],
@@ -50,25 +57,68 @@ export const rotas: Routes = [
       {
         path: 'despesas',
         loadComponent: () =>
-          import('./funcionalidades/inicio/pagina-placeholder').then((m) => m.PaginaPlaceholder),
-        data: { titulo: 'Despesas' },
+          import('./funcionalidades/financeiro/pagina-despesas').then((m) => m.PaginaDespesas),
+      },
+      {
+        path: 'despesas/nova',
+        loadComponent: () =>
+          import('./funcionalidades/financeiro/pagina-despesa-formulario').then(
+            (m) => m.PaginaDespesaFormulario,
+          ),
+      },
+      {
+        path: 'despesas/:id',
+        loadComponent: () =>
+          import('./funcionalidades/financeiro/pagina-despesa-formulario').then(
+            (m) => m.PaginaDespesaFormulario,
+          ),
       },
       {
         path: 'rendas',
         loadComponent: () =>
-          import('./funcionalidades/inicio/pagina-placeholder').then((m) => m.PaginaPlaceholder),
-        data: { titulo: 'Rendas' },
+          import('./funcionalidades/financeiro/pagina-rendas').then((m) => m.PaginaRendas),
+      },
+      {
+        path: 'rendas/nova',
+        loadComponent: () =>
+          import('./funcionalidades/financeiro/pagina-renda-formulario').then(
+            (m) => m.PaginaRendaFormulario,
+          ),
+      },
+      {
+        path: 'rendas/:id',
+        loadComponent: () =>
+          import('./funcionalidades/financeiro/pagina-renda-formulario').then(
+            (m) => m.PaginaRendaFormulario,
+          ),
       },
       {
         path: 'categorias',
         loadComponent: () =>
+          import('./funcionalidades/financeiro/pagina-categorias').then((m) => m.PaginaCategorias),
+      },
+      {
+        path: 'cartoes',
+        loadComponent: () =>
           import('./funcionalidades/inicio/pagina-placeholder').then((m) => m.PaginaPlaceholder),
-        data: { titulo: 'Categorias' },
+        data: { titulo: 'Cartões' },
+      },
+      {
+        path: 'objetivos',
+        loadComponent: () =>
+          import('./funcionalidades/inicio/pagina-placeholder').then((m) => m.PaginaPlaceholder),
+        data: { titulo: 'Objetivos' },
       },
       {
         path: 'conta',
         loadComponent: () =>
           import('./funcionalidades/autenticacao/pagina-conta').then((m) => m.PaginaConta),
+      },
+      {
+        path: 'conta/aparencia',
+        canDeactivate: [guardaAparenciaSalva],
+        loadComponent: () =>
+          import('./funcionalidades/autenticacao/pagina-aparencia').then((m) => m.PaginaAparencia),
       },
     ],
   },

@@ -11,7 +11,7 @@ import { ServicoAuth } from './servico-auth';
 
 describe('interceptorJwt', () => {
   beforeEach(() => {
-    sessionStorage.clear();
+    localStorage.clear();
     TestBed.configureTestingModule({
       providers: [
         provideZonelessChangeDetection(),
@@ -23,7 +23,7 @@ describe('interceptorJwt', () => {
   });
 
   afterEach(() => {
-    sessionStorage.clear();
+    localStorage.clear();
   });
 
   it('nao limpa a sessao em 401 do login', () => {

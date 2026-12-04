@@ -21,5 +21,6 @@ color: var(--apprumo-cor-primaria);
 ```
 
 Helm em `compartilhado/ui/` é copiado da CLI — não reescrever paleta lá; mude os tokens.
-Nova cor de marca = `tokens.css` + OK do humano. Sem gradiente nem dark mode no MVP.
+Nova cor de marca ou nova paleta = `tokens.css` + OK do humano. Sem gradiente.
+Modo escuro e paletas só pela J22: `.dark` e `[data-paleta="..."]` em `tokens.css`. Cor personalizada do usuário só sobrescreve variáveis de token, nunca vira cor fixa em tela. Sucesso, perigo e aviso não mudam com o tema.
 Valores monetários: classe `apprumo-dinheiro` + pipe `dinheiro`.
