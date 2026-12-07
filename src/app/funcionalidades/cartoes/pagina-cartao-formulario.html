@@ -19,7 +19,7 @@
       <div class="grid gap-4 sm:grid-cols-2">
         <hlm-field>
           <label hlmFieldLabel for="final">Final do número <span class="text-muted-foreground font-normal">(opcional)</span></label>
-          <input hlmInput id="final" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" [formField]="form.final" />
+          <input hlmInput id="final" inputmode="numeric" autocomplete="off" placeholder="1234" [formField]="form.final" />
           @for (erro of form.final().errors(); track erro) {
             <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
           }
@@ -33,14 +33,14 @@
         </hlm-field>
         <hlm-field>
           <label hlmFieldLabel for="fechamento">Dia de fechamento</label>
-          <input hlmInput id="fechamento" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="5" [formField]="form.dia_fechamento" />
+          <input hlmInput id="fechamento" inputmode="numeric" autocomplete="off" placeholder="5" [formField]="form.dia_fechamento" />
           @for (erro of form.dia_fechamento().errors(); track erro) {
             <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
           }
         </hlm-field>
         <hlm-field>
           <label hlmFieldLabel for="vencimento">Dia de vencimento</label>
-          <input hlmInput id="vencimento" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="12" [formField]="form.dia_vencimento" />
+          <input hlmInput id="vencimento" inputmode="numeric" autocomplete="off" placeholder="12" [formField]="form.dia_vencimento" />
           @for (erro of form.dia_vencimento().errors(); track erro) {
             <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
           }
