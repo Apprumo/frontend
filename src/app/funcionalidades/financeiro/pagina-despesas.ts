@@ -20,7 +20,7 @@ import { DespesaDoMes, ServicoDespesa } from './despesas.service';
 import { ResumoMes, ServicoResumoMes } from './resumo-mes.service';
 import { CLASSE_SITUACAO, ROTULO_FORMA, ROTULO_SITUACAO } from './rotulos';
 
-type Filtro = 'todas' | 'a_pagar' | 'pagas';
+type Filtro = 'todas' | 'a_pagar' | 'pagas' | 'compartilhadas';
 
 /** J7/J8 — Despesas do mês, com marcar paga / tirar a marca. Totais vêm da API. */
 @Component({
@@ -40,10 +40,12 @@ export class PaginaDespesas {
   protected readonly rotuloSituacao = ROTULO_SITUACAO;
   protected readonly classeSituacao = CLASSE_SITUACAO;
   protected readonly diaEMes = diaEMes;
+  protected readonly etiqueta = etiquetaCompartilhamento;
   protected readonly filtros: { id: Filtro; rotulo: string }[] = [
     { id: 'todas', rotulo: 'Todas' },
     { id: 'a_pagar', rotulo: 'A pagar' },
     { id: 'pagas', rotulo: 'Pagas' },
+    { id: 'compartilhadas', rotulo: 'Compartilhadas' },
   ];
 
   protected readonly mes = signal(this.mesDaRota());
@@ -61,6 +63,9 @@ export class PaginaDespesas {
     }
     if (filtro === 'a_pagar') {
       return lista.filter((d) => d.situacao !== 'paga');
+    }
+    if (filtro === 'compartilhadas') {
+      return lista.filter((d) => d.compartilhamento !== null);
     }
     return lista;
   });

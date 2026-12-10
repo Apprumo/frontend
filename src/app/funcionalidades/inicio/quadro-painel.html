@@ -15,6 +15,9 @@
     @case ('faturas') {
       <a hlmBtn variant="ghost" size="sm" routerLink="/cartoes">Ver cartões</a>
     }
+    @case ('amigos') {
+      <a hlmBtn variant="ghost" size="sm" routerLink="/amigos">Ver amigos</a>
+    }
   }
 </div>
 
@@ -108,7 +111,7 @@
         @for (item of p.proximas; track item.id) {
           <li class="border-border relative ml-2 border-l pb-3 pl-4 last:pb-0">
             <span class="bg-primary absolute -left-[5px] top-1 size-2.5 rounded-full"></span>
-            <a class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-1 text-sm text-foreground no-underline" [routerLink]="item.tipo === 'fatura' ? ['/cartoes', item.id] : ['/despesas', item.id]">
+            <a class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-1 text-sm text-foreground no-underline" [routerLink]="item.tipo === 'fatura' ? ['/cartoes', item.id] : item.tipo === 'amigo' ? ['/amigos'] : ['/despesas', item.id]">
               <span class="min-w-0">
                 <span class="text-muted-foreground block text-xs">{{ diaEMes(item.data_no_mes) }}</span>
                 <span class="block truncate font-medium">{{ item.descricao }}</span>
@@ -124,7 +127,7 @@
       <ul class="flex flex-col divide-y">
         @for (item of p.proximas; track item.id) {
           <li>
-            <a class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-2 text-sm text-foreground no-underline" [routerLink]="item.tipo === 'fatura' ? ['/cartoes', item.id] : ['/despesas', item.id]">
+            <a class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-2 text-sm text-foreground no-underline" [routerLink]="item.tipo === 'fatura' ? ['/cartoes', item.id] : item.tipo === 'amigo' ? ['/amigos'] : ['/despesas', item.id]">
               <span class="min-w-0">
                 <span class="block truncate font-medium">{{ item.descricao }}</span>
                 <span class="text-xs" [class]="classeSituacao[item.situacao]">{{ rotuloSituacao[item.situacao] }} · {{ diaEMes(item.data_no_mes) }}</span>
@@ -207,7 +210,33 @@
   }
 
   @case ('amigos') {
-    <p class="text-muted-foreground text-sm">Os acertos com amigos aparecem aqui quando Amigos chegar.</p>
+    @if (p.amigos; as a) {
+      @if (a.amigos.length === 0) {
+        <p class="text-muted-foreground text-sm">Nenhum amigo ainda.</p>
+      } @else {
+        <ul class="flex flex-col divide-y">
+          @for (amigo of a.amigos; track amigo.id) {
+            <li>
+              <a routerLink="/amigos" class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-2 text-sm text-foreground no-underline">
+                <span class="truncate font-medium">{{ amigo.nome }}</span>
+                <span class="text-xs">
+                  @if (amigo.te_deve !== '0.00') {
+                    <span class="apprumo-ganho">te deve @if (valores()) {<span class="apprumo-dinheiro">{{ amigo.te_deve | dinheiro }}</span>}</span>
+                  } @else if (amigo.voce_deve !== '0.00') {
+                    <span class="apprumo-perda">você deve @if (valores()) {<span class="apprumo-dinheiro">{{ amigo.voce_deve | dinheiro }}</span>}</span>
+                  } @else {
+                    <span class="text-muted-foreground">em dia</span>
+                  }
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+      @if (a.resumo.para_responder > 0) {
+        <a hlmBtn size="sm" variant="outline" routerLink="/amigos">{{ a.resumo.para_responder }} para você reconhecer</a>
+      }
+    }
   }
 
   @default {

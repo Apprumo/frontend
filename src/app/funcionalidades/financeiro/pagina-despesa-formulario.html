@@ -9,6 +9,17 @@
   } @else {
     <div class="grid gap-5 lg:grid-cols-[1fr_18rem]">
       <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+        @if (original()?.compartilhamento; as c) {
+          <div class="flex flex-col gap-1 rounded-2xl border p-3 text-sm" role="status">
+            <span class="font-medium">Compartilhada · {{ rotuloDivisao[c.divisao] }} · sua parte {{ c.sua_parte | dinheiro }}</span>
+            @for (p of c.participantes; track p.amigo.id) {
+              <span [class.apprumo-ganho]="p.situacao === 'reconhecida'" [style.color]="p.situacao === 'aguardando' ? 'var(--apprumo-cor-aviso)' : null">
+                {{ p.amigo.nome }} {{ rotuloParticipacao[p.situacao] }}{{ p.respondido_em && p.situacao === 'reconhecida' ? ' em ' + p.respondido_em.slice(8, 10) + '/' + p.respondido_em.slice(5, 7) : '' }}
+              </span>
+            }
+            <span class="text-muted-foreground text-xs">Mudar valor, data ou divisão pede que os amigos reconheçam de novo.</span>
+          </div>
+        }
         <fieldset class="flex flex-col gap-2">
           <legend class="mb-2 text-sm font-medium">Forma de pagamento</legend>
           <div class="grid grid-cols-2 gap-2 md:grid-cols-4">
@@ -137,6 +148,13 @@
           </div>
         </fieldset>
 
+        <app-divisao-compartilhada
+          [valor]="modelo().valor"
+          [data]="modelo().data"
+          [formaPagamento]="modelo().forma_pagamento"
+          [(pedido)]="compartilhamento"
+        />
+
         @if (erroEnvio(); as mensagem) {
           <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
         }
@@ -228,6 +246,9 @@
   <app-caixa-dialogo titulo="Excluir despesa" (fechar)="confirmarExclusao.set(false)">
     <p class="text-sm">
       Excluir “{{ modelo().descricao }}”?
+      @if (original()?.compartilhamento) {
+        Ela sai também das despesas dos amigos.
+      }
       @if (modelo().repeticao === 'fixa') {
         Ela sai de todos os meses. Para só parar de repetir, use “Encerrar repetição”.
       }

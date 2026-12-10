@@ -30,7 +30,7 @@ export type ResumoMes = {
   }[];
   /** `tipo: 'fatura'` agrupa o que é do cartão; aí `id` é o do cartão. */
   proximas_a_pagar: {
-    tipo: 'despesa' | 'fatura';
+    tipo: 'despesa' | 'fatura' | 'amigo';
     id: string;
     descricao: string;
     valor: string;

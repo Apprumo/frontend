@@ -26,7 +26,7 @@ export type Painel = {
   resumo: NumerosResumo;
   categorias: { categoria: { id: string; nome: string }; total: string; percentual: string }[];
   proximas: {
-    tipo: 'despesa' | 'fatura';
+    tipo: 'despesa' | 'fatura' | 'amigo';
     id: string;
     descricao: string;
     valor: string;
@@ -53,7 +53,10 @@ export type Painel = {
     situacao: SituacaoFatura;
     data_vencimento: string;
   }[];
-  amigos: null;
+  amigos: {
+    resumo: { te_devem: string; voce_deve: string; aguardando: string; para_responder: number };
+    amigos: { id: string; nome: string; te_deve: string; voce_deve: string; aguardando: string }[];
+  } | null;
 };
 
 @Injectable({ providedIn: 'root' })

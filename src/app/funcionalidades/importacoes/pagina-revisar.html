@@ -1,0 +1,144 @@
+<div class="mx-auto flex w-full max-w-6xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex flex-col gap-1">
+    <h1 class="text-2xl font-bold">Revisar importação</h1>
+    <ol class="text-muted-foreground flex gap-3 text-sm" aria-label="Etapas">
+      <li>1 Enviar</li>
+      <li [class.text-foreground]="!resultado()" [class.font-medium]="!resultado()">2 Revisar e corrigir</li>
+      <li [class.text-foreground]="resultado()" [class.font-medium]="resultado()">3 Confirmar</li>
+    </ol>
+  </header>
+
+  @if (resultado(); as texto) {
+    <section class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center" role="status">
+      <p class="apprumo-ganho font-semibold">{{ texto }}</p>
+      <div class="flex flex-wrap justify-center gap-2">
+        <button hlmBtn type="button" (click)="irPara('/despesas')">Ver despesas</button>
+        <button hlmBtn variant="outline" type="button" (click)="irPara('/importar')">Importar outro</button>
+      </div>
+    </section>
+  } @else {
+    @if (erro(); as mensagem) {
+      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    }
+    @if (importacao(); as i) {
+      <p class="text-muted-foreground text-sm">
+        {{ i.conta?.nome ?? i.cartao?.nome }} · {{ diaEMes(i.periodo_inicio) }} a {{ diaEMes(i.periodo_fim) }} · {{ i.formato.toUpperCase() }}
+      </p>
+      @if (i.totais; as t) {
+        <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Totais">
+          <div class="bg-card rounded-2xl border p-4"><p class="text-muted-foreground text-xs">Selecionados</p><p class="text-lg font-semibold">{{ t.selecionados }}</p></div>
+          <div class="bg-card rounded-2xl border p-4"><p class="text-muted-foreground text-xs">Despesas (sua parte)</p><p class="apprumo-dinheiro text-lg font-semibold">{{ t.despesas | dinheiro }}</p></div>
+          <div class="bg-card rounded-2xl border p-4"><p class="text-muted-foreground text-xs">Entradas</p><p class="apprumo-dinheiro apprumo-ganho text-lg font-semibold">{{ t.entradas | dinheiro }}</p></div>
+          <div class="bg-card rounded-2xl border p-4"><p class="text-muted-foreground text-xs">A receber de amigos</p><p class="apprumo-dinheiro text-lg font-semibold">{{ t.a_receber | dinheiro }}</p></div>
+        </section>
+      }
+      <div class="flex flex-wrap gap-2">
+        <button hlmBtn size="sm" variant="outline" type="button" (click)="marcarTodas(true)">Marcar todos</button>
+        <button hlmBtn size="sm" variant="outline" type="button" (click)="marcarTodas(false)">Desmarcar todos</button>
+      </div>
+      <div class="bg-card overflow-x-auto rounded-2xl border">
+        <table class="w-full min-w-[46rem] text-sm">
+          <thead class="text-muted-foreground text-left text-xs">
+            <tr>
+              <th class="px-3 py-2 font-normal"><span class="sr-only">Importar</span></th>
+              <th class="px-3 py-2 font-normal">Data</th>
+              <th class="px-3 py-2 font-normal">Descrição</th>
+              <th class="px-3 py-2 text-right font-normal">Valor</th>
+              <th class="px-3 py-2 font-normal">Vai virar</th>
+              <th class="px-3 py-2 font-normal">Categoria</th>
+              <th class="px-3 py-2 font-normal">Situação</th>
+              <th class="px-3 py-2"><span class="sr-only">Ações</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y">
+            @for (linha of i.linhas ?? []; track linha.indice) {
+              <tr [class.opacity-60]="!linha.selecionada">
+                <td class="px-3 py-2">
+                  <input type="checkbox" class="accent-primary size-4" [checked]="linha.selecionada" [disabled]="linha.situacao === 'ja_lancado' || linha.situacao === 'fora'" [attr.aria-label]="'Importar ' + linha.descricao" (change)="alternarLinha(linha)" />
+                </td>
+                <td class="px-3 py-2 whitespace-nowrap">{{ diaEMes(linha.data) }}</td>
+                <td class="px-3 py-2">
+                  {{ linha.descricao }}
+                  @if (linha.compartilhamento) {
+                    <span class="bg-muted ml-1 rounded-md px-2 py-0.5 text-xs">compartilhada</span>
+                  }
+                  @if (errosLinhas()[linha.indice]; as e) {
+                    <span class="text-destructive block text-xs">{{ e }}</span>
+                  }
+                </td>
+                <td class="apprumo-dinheiro px-3 py-2 text-right">{{ linha.valor | dinheiro }}</td>
+                <td class="px-3 py-2">{{ rotuloVira[linha.vira] }}</td>
+                <td class="px-3 py-2">{{ linha.categoria ? (nomeCategoria().get(linha.categoria) ?? '—') : '—' }}</td>
+                <td class="px-3 py-2 text-xs">{{ rotuloSituacao[linha.situacao] }}</td>
+                <td class="px-3 py-2">
+                  @if (linha.situacao !== 'fora') {
+                    <button hlmBtn size="sm" variant="ghost" type="button" (click)="abrirCorrecao(linha)">Corrigir</button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
+        <button hlmBtn variant="ghost" type="button" (click)="descartar()">Descartar importação</button>
+        <button hlmBtn type="button" [disabled]="confirmando()" (click)="confirmar()">Confirmar importação</button>
+      </div>
+    } @else if (!erro()) {
+      <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+    }
+  }
+</div>
+
+@if (edicao(); as e) {
+  <app-caixa-dialogo titulo="Corrigir linha" (fechar)="edicao.set(null)">
+    <label class="flex flex-col gap-1 text-sm font-medium">Data <input hlmInput type="date" [value]="e.data" (input)="mudar('data', $any($event.target).value)" /></label>
+    <label class="flex flex-col gap-1 text-sm font-medium">Descrição <input hlmInput maxlength="120" [value]="e.descricao" (input)="mudar('descricao', $any($event.target).value)" /></label>
+    <label class="flex flex-col gap-1 text-sm font-medium">Valor (R$) <input hlmInput class="apprumo-dinheiro" inputmode="decimal" [value]="e.valor" (input)="mudar('valor', $any($event.target).value)" /></label>
+    <label class="flex flex-col gap-1 text-sm font-medium">
+      Vai virar
+      <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="mudar('vira', $any($event.target).value)">
+        @for (v of opcoesVira(); track v) {
+          <option [value]="v" [selected]="v === e.vira">{{ rotuloVira[v] }}</option>
+        }
+      </select>
+    </label>
+    @if (ehDespesa() || e.vira === 'estorno') {
+      <label class="flex flex-col gap-1 text-sm font-medium">
+        Categoria
+        <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="mudar('categoria', $any($event.target).value)">
+          <option value="" [selected]="!e.categoria">Escolha…</option>
+          @for (c of categorias(); track c.id) {
+            <option [value]="c.id" [selected]="c.id === e.categoria">{{ c.nome }}</option>
+          }
+        </select>
+      </label>
+    }
+    @if (e.vira === 'investimento') {
+      <label class="flex flex-col gap-1 text-sm font-medium">
+        Ativo da carteira
+        <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="mudar('investimento', $any($event.target).value)">
+          <option value="" [selected]="!e.investimento">Escolha…</option>
+          @for (a of ativos(); track a.id) {
+            <option [value]="a.id" [selected]="a.id === e.investimento">{{ a.nome }}</option>
+          }
+        </select>
+      </label>
+    }
+    @if (ehDespesa()) {
+      <app-divisao-compartilhada
+        [valor]="e.valor"
+        [data]="e.data"
+        [formaPagamento]="importacao()?.tipo === 'fatura' ? 'cartao' : 'a_vista'"
+        [(pedido)]="divisao"
+      />
+    }
+    @if (erroEdicao(); as mensagem) {
+      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    }
+    <div class="flex flex-col gap-2 sm:flex-row-reverse">
+      <button hlmBtn type="button" (click)="salvarCorrecao()">Salvar</button>
+      <button hlmBtn variant="ghost" type="button" (click)="edicao.set(null)">Cancelar</button>
+    </div>
+  </app-caixa-dialogo>
+}

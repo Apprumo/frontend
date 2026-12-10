@@ -52,7 +52,7 @@ describe('LayoutApp', () => {
     return { fixture, http };
   }
 
-  it('mostra os módulos prontos, os itens em breve desabilitados e as abas do celular', async () => {
+  it('mostra todos os módulos no menu e as abas do celular', async () => {
     const { fixture, http } = await criar();
     const texto = fixture.nativeElement.textContent as string;
     expect(texto).toContain('Início');
@@ -61,10 +61,11 @@ describe('LayoutApp', () => {
     expect(texto).toContain('Categorias');
     expect(texto).toContain('Objetivos');
     expect(texto).toContain('Investimentos');
-    const amigos = [...fixture.nativeElement.querySelectorAll('button')].find(
-      (el: HTMLButtonElement) => el.textContent?.includes('Amigos'),
+    const amigos = [...fixture.nativeElement.querySelectorAll('a')].find(
+      (el: HTMLAnchorElement) => el.getAttribute('href') === '/amigos',
     );
-    expect(amigos?.disabled).toBe(true);
+    expect(amigos).toBeTruthy();
+    expect(texto).not.toContain('Em breve');
     const cartoes = [...fixture.nativeElement.querySelectorAll('a')].find((el: HTMLAnchorElement) =>
       el.getAttribute('href') === '/cartoes',
     );

@@ -64,6 +64,9 @@
         <li class="flex items-center gap-3 px-4 py-3">
           <div class="min-w-0 flex-1">
             <p class="truncate font-medium">{{ despesa.descricao }}</p>
+            @if (despesa.compartilhamento; as c) {
+              <span class="bg-muted mt-0.5 inline-block rounded-md px-2 py-0.5 text-xs">{{ etiqueta(c) }}</span>
+            }
             @if (despesa.observacao) {
               <p class="text-muted-foreground truncate text-xs">{{ despesa.observacao }}</p>
             }
@@ -79,12 +82,26 @@
             </p>
           </div>
           <div class="flex flex-col items-end gap-0.5">
-            <span class="apprumo-dinheiro font-semibold">{{ despesa.valor | dinheiro }}</span>
+            @if (despesa.valor_cheio && despesa.valor_cheio !== despesa.valor && !despesa.de_amigo) {
+              <span class="apprumo-dinheiro font-semibold">{{ despesa.valor_cheio | dinheiro }}</span>
+              <span class="text-muted-foreground text-xs">
+                @if (despesa.valor === '0.00') {
+                  não entra no seu total
+                } @else {
+                  sua parte <span class="apprumo-dinheiro">{{ despesa.valor | dinheiro }}</span>
+                }
+              </span>
+            } @else {
+              <span class="apprumo-dinheiro font-semibold">{{ despesa.valor | dinheiro }}</span>
+            }
             <span class="text-xs font-medium" [class]="classeSituacao[despesa.situacao]">
               {{ rotuloSituacao[despesa.situacao] }}
             </span>
           </div>
           <div class="flex items-center gap-1">
+            @if (despesa.de_amigo) {
+              <a hlmBtn variant="ghost" size="sm" routerLink="/amigos" [attr.aria-label]="'Ver em Amigos: ' + despesa.descricao">Amigos</a>
+            } @else {
             @if (despesa.forma_pagamento === 'conta_a_pagar') {
               <button
                 hlmBtn
@@ -129,6 +146,7 @@
             >
               <ng-icon name="lucidePencil" />
             </a>
+            }
           </div>
         </li>
       }

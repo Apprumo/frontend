@@ -24,6 +24,9 @@ import { firstValueFrom } from 'rxjs';
 import { CaixaDialogo } from '../../compartilhado/caixa-dialogo';
 import { hojeIso, mesAtual, mesCurto, mesValido } from '../../compartilhado/mes';
 import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
+import { PedidoCompartilhamento } from '../amigos/amigos.service';
+import { DivisaoCompartilhada } from '../amigos/divisao-compartilhada';
+import { ROTULO_DIVISAO, ROTULO_PARTICIPACAO } from '../amigos/rotulos';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Cartao, ServicoCartao } from '../cartoes/cartoes.service';
 import { Categoria, ServicoCategoria } from './categorias.service';
@@ -45,6 +48,7 @@ const OPCAO_NOVA_CATEGORIA = '__nova__';
     HlmFieldImports,
     HlmInputImports,
     CaixaDialogo,
+    DivisaoCompartilhada,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-despesa-formulario.html',
@@ -75,6 +79,10 @@ export class PaginaDespesaFormulario {
   protected readonly categorias = signal<Categoria[]>([]);
   protected readonly cartoes = signal<Cartao[]>([]);
   protected readonly original = signal<Despesa | null>(null);
+  /** J27 — divisão com amigos; `null` = não compartilhada. */
+  protected readonly compartilhamento = signal<PedidoCompartilhamento | null>(null);
+  protected readonly rotuloDivisao = ROTULO_DIVISAO;
+  protected readonly rotuloParticipacao = ROTULO_PARTICIPACAO;
   /** Categorias, cartões e, na edição, a despesa: o formulário só aparece com tudo. */
   protected readonly pendentes = signal(this.id !== null ? 3 : 2);
   protected readonly simulacao = signal<SimulacaoParcelas | null>(null);
@@ -159,6 +167,11 @@ export class PaginaDespesaFormulario {
             this.erroEnvio.set('Informe de 2 a 48 parcelas.');
             return;
           }
+          const divisao = this.compartilhamento();
+          if (divisao && divisao.amigos.length === 0) {
+            this.erroEnvio.set('Escolha com quem dividir.');
+            return;
+          }
           const pedido: PedidoDespesa = {
             forma_pagamento: dados.forma_pagamento,
             descricao: dados.descricao.trim(),
@@ -170,6 +183,11 @@ export class PaginaDespesaFormulario {
             cartao: noCartao ? dados.cartao : null,
             numero_parcelas: parcelado ? Number(dados.numero_parcelas) : null,
           };
+          if (divisao) {
+            pedido.compartilhamento = divisao;
+          } else if (this.original()?.compartilhamento) {
+            pedido.compartilhamento = null;
+          }
           try {
             const salva = await firstValueFrom(
               this.id ? this.despesas.editar(this.id, pedido) : this.despesas.criar(pedido),
@@ -252,6 +270,17 @@ export class PaginaDespesaFormulario {
             numero_parcelas: despesa.numero_parcelas ? String(despesa.numero_parcelas) : '',
           });
           this.categoriaAnterior = despesa.categoria;
+          const c = despesa.compartilhamento;
+          if (c) {
+            this.compartilhamento.set({
+              divisao: c.divisao,
+              amigos: c.participantes.map((p) => p.amigo.id),
+              partes:
+                c.divisao === 'valor'
+                  ? Object.fromEntries(c.participantes.map((p) => [p.amigo.id, p.valor_parte]))
+                  : undefined,
+            });
+          }
           this.pendentes.update((n) => n - 1);
         },
         error: (erro) => {

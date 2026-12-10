@@ -3,6 +3,11 @@ import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
 
 import { ambiente } from '../../nucleo/ambiente';
+import {
+  FormaDivisao,
+  PedidoCompartilhamento,
+  SituacaoParticipacao,
+} from '../amigos/amigos.service';
 
 /** Espelha `/despesas/` (docs/api.md). Valores em string decimal; situação vem da API. */
 export type FormaPagamento = 'a_vista' | 'conta_a_pagar' | 'cartao' | 'parcelado';
@@ -25,6 +30,27 @@ export type DespesaDoMes = {
   valor_total: string;
   cartao: { id: string; nome: string } | null;
   parcela: { numero: number; total: number } | null;
+  /** Compartilhada: `valor` é a sua parte; `valor_cheio`, o do mês antes da divisão. */
+  valor_cheio: string | null;
+  compartilhamento: {
+    divisao: FormaDivisao;
+    lancado_por: string | null;
+    participantes: { nome: string; situacao: SituacaoParticipacao }[];
+  } | null;
+  /** Sua parte numa despesa lançada por um amigo (não abre em /despesas/:id). */
+  de_amigo: boolean;
+};
+
+export type CompartilhamentoDespesa = {
+  divisao: FormaDivisao;
+  sua_parte: string;
+  participantes: {
+    amigo: { id: string; nome: string; email: string };
+    valor_parte: string;
+    percentual: string | null;
+    situacao: SituacaoParticipacao;
+    respondido_em: string | null;
+  }[];
 };
 
 export type Despesa = {
@@ -40,6 +66,7 @@ export type Despesa = {
   numero_parcelas: number | null;
   encerrada_em: string | null;
   criado_em: string;
+  compartilhamento: CompartilhamentoDespesa | null;
 };
 
 export type PedidoDespesa = Pick<
@@ -53,7 +80,7 @@ export type PedidoDespesa = Pick<
   | 'data'
   | 'cartao'
   | 'numero_parcelas'
->;
+> & { compartilhamento?: PedidoCompartilhamento | null };
 
 @Injectable({ providedIn: 'root' })
 export class ServicoDespesa {

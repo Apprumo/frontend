@@ -184,6 +184,36 @@ export const rotas: Routes = [
           ),
       },
       {
+        path: 'amigos',
+        loadComponent: () =>
+          import('./funcionalidades/amigos/pagina-amigos').then((m) => m.PaginaAmigos),
+      },
+      {
+        path: 'contas',
+        loadComponent: () =>
+          import('./funcionalidades/contas/pagina-contas').then((m) => m.PaginaContas),
+      },
+      {
+        path: 'contas/nova',
+        loadComponent: () =>
+          import('./funcionalidades/contas/pagina-conta-formulario').then((m) => m.PaginaContaFormulario),
+      },
+      {
+        path: 'contas/:id/editar',
+        loadComponent: () =>
+          import('./funcionalidades/contas/pagina-conta-formulario').then((m) => m.PaginaContaFormulario),
+      },
+      {
+        path: 'importar',
+        loadComponent: () =>
+          import('./funcionalidades/importacoes/pagina-importar').then((m) => m.PaginaImportar),
+      },
+      {
+        path: 'importar/revisar/:id',
+        loadComponent: () =>
+          import('./funcionalidades/importacoes/pagina-revisar').then((m) => m.PaginaRevisar),
+      },
+      {
         path: 'conta',
         loadComponent: () =>
           import('./funcionalidades/autenticacao/pagina-conta').then((m) => m.PaginaConta),

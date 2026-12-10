@@ -5,6 +5,7 @@ import {
   lucideChartLine,
   lucideCreditCard,
   lucideHouse,
+  lucideLandmark,
   lucideLogOut,
   lucideMenu,
   lucidePalette,
@@ -12,6 +13,7 @@ import {
   lucidePlus,
   lucideTags,
   lucideTarget,
+  lucideUpload,
   lucideUser,
   lucideUsers,
   lucideWallet,
@@ -20,6 +22,8 @@ import {
 
 export const iconesNav = provideIcons({
   lucideHouse,
+  lucideLandmark,
+  lucideUpload,
   lucideWallet,
   lucideBanknote,
   lucideTags,
@@ -54,11 +58,13 @@ export const itensNavMvp: ItemNav[] = [
   { rotulo: 'Cartões', rota: '/cartoes', icone: 'lucideCreditCard' },
   { rotulo: 'Objetivos', rota: '/objetivos', icone: 'lucideTarget' },
   { rotulo: 'Investimentos', rota: '/investimentos', icone: 'lucideChartLine' },
+  { rotulo: 'Amigos', rota: '/amigos', icone: 'lucideUsers' },
+  { rotulo: 'Contas bancárias', rota: '/contas', icone: 'lucideLandmark' },
+  { rotulo: 'Importar extrato', rota: '/importar', icone: 'lucideUpload' },
 ];
 
-export const itensNavFuturos: ItemNav[] = [
-  { rotulo: 'Amigos', icone: 'lucideUsers' },
-];
+/** Módulos que ainda não existem (nenhum depois da Fase 5). */
+export const itensNavFuturos: ItemNav[] = [];
 
 /** Abas de baixo no celular. O botão do meio (+) abre a folha de "novo". */
 export const abasCelular: ItemNav[] = [
@@ -100,5 +106,11 @@ export const atalhosNovo: (ItemNav & { descricao: string; parametros?: Record<st
     descricao: 'Um ativo da sua carteira',
     rota: '/investimentos/novo',
     icone: 'lucideChartLine',
+  },
+  {
+    rotulo: 'Importar extrato',
+    descricao: 'OFX ou CSV do banco ou da fatura',
+    rota: '/importar',
+    icone: 'lucideUpload',
   },
 ];

@@ -1,0 +1,280 @@
+<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+  <header class="flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold">Amigos</h1>
+    <button hlmBtn type="button" (click)="abrir('convite')"><ng-icon name="lucideUserPlus" /> Adicionar amigo</button>
+  </header>
+
+  @if (lista(); as l) {
+    <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resumo">
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Amigos te devem</p>
+        <p class="apprumo-dinheiro apprumo-ganho text-lg font-semibold">{{ l.resumo.te_devem | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Aguardando reconhecer</p>
+        <p class="apprumo-dinheiro text-lg font-semibold">{{ l.resumo.aguardando | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Você deve</p>
+        <p class="apprumo-dinheiro apprumo-perda text-lg font-semibold">{{ l.resumo.voce_deve | dinheiro }}</p>
+      </div>
+      <div class="bg-card rounded-2xl border p-4">
+        <p class="text-muted-foreground text-xs">Para você responder</p>
+        <p class="text-lg font-semibold">{{ l.resumo.para_responder }}</p>
+      </div>
+    </section>
+
+    @if (l.convites_recebidos.length > 0) {
+      <section class="bg-card flex flex-col gap-2 rounded-2xl border p-4" aria-labelledby="titulo-convites">
+        <h2 id="titulo-convites" class="font-semibold">Convites para você</h2>
+        @for (c of l.convites_recebidos; track c.id) {
+          <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <span><strong>{{ c.nome }}</strong> <span class="text-muted-foreground">({{ c.email }})</span> quer dividir despesas com você.</span>
+            <span class="flex gap-2">
+              <button hlmBtn size="sm" type="button" (click)="responderConvite(c.id, 'aceitar')">Aceitar</button>
+              <button hlmBtn size="sm" variant="ghost" type="button" (click)="responderConvite(c.id, 'recusar')">Recusar</button>
+            </span>
+          </div>
+        }
+      </section>
+    }
+  }
+
+  @if (aviso(); as texto) {
+    <p class="apprumo-ganho text-sm" role="status">{{ texto }}</p>
+  }
+  @if (erro(); as mensagem) {
+    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+  }
+
+  <div class="flex gap-2 overflow-x-auto" role="tablist" aria-label="Seções de amigos">
+    @for (opcao of abas; track opcao.id) {
+      <button hlmBtn size="sm" type="button" role="tab" class="shrink-0" [variant]="aba() === opcao.id ? 'default' : 'outline'" [attr.aria-selected]="aba() === opcao.id" (click)="aba.set(opcao.id)">
+        {{ opcao.rotulo }}
+        @if (opcao.id === 'reconhecer' && recebidos().length > 0) {
+          ({{ recebidos().length }})
+        }
+      </button>
+    }
+  </div>
+
+  @switch (aba()) {
+    @case ('saldos') {
+      @if (lista(); as l) {
+        <div class="grid gap-4 md:grid-cols-[18rem_1fr]">
+          <div class="flex flex-col gap-3">
+            @if (l.amigos.length === 0) {
+              <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center text-sm">
+                Nenhum amigo ainda. Convide pelo e-mail da conta dele no Apprumo.
+              </p>
+            } @else {
+              <ul class="bg-card divide-y rounded-2xl border" aria-label="Seus amigos">
+                @for (a of l.amigos; track a.id) {
+                  <li>
+                    <button type="button" class="hover:bg-muted flex w-full flex-col items-start gap-0.5 px-4 py-3 text-left text-sm" [class.bg-muted]="escolhido() === a.id" [attr.aria-pressed]="escolhido() === a.id" (click)="escolher(a.id)">
+                      <span class="font-medium">{{ a.nome }}</span>
+                      <span class="text-xs">
+                        @if (a.te_deve !== '0.00') {
+                          <span class="apprumo-ganho">te deve <span class="apprumo-dinheiro">{{ a.te_deve | dinheiro }}</span></span>
+                        }
+                        @if (a.voce_deve !== '0.00') {
+                          <span class="apprumo-perda"> você deve <span class="apprumo-dinheiro">{{ a.voce_deve | dinheiro }}</span></span>
+                        }
+                        @if (a.te_deve === '0.00' && a.voce_deve === '0.00') {
+                          <span class="text-muted-foreground">em dia</span>
+                        }
+                      </span>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+            @if (l.convites_enviados.length > 0) {
+              <section class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm" aria-labelledby="titulo-enviados">
+                <h2 id="titulo-enviados" class="font-semibold">Convites enviados</h2>
+                @for (c of l.convites_enviados; track c.id) {
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="truncate">{{ c.email }}</span>
+                    <button hlmBtn size="sm" variant="ghost" type="button" (click)="responderConvite(c.id, 'cancelar')">Cancelar</button>
+                  </div>
+                }
+              </section>
+            }
+          </div>
+
+          @if (amigoEscolhido(); as amigo) {
+            <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" [attr.aria-label]="'Despesas com ' + amigo.nome">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <h2 class="font-semibold">{{ amigo.nome }}</h2>
+                  <p class="text-muted-foreground text-xs">{{ amigo.email }}</p>
+                </div>
+                <div class="flex gap-2">
+                  <button hlmBtn size="sm" type="button" [disabled]="amigo.te_deve === '0.00'" (click)="abrir('acerto')">Registrar acerto</button>
+                  <button hlmBtn size="sm" variant="ghost" type="button" (click)="abrir('remover')">Remover</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-sm">
+                <div><p class="text-muted-foreground text-xs">Te deve</p><p class="apprumo-dinheiro apprumo-ganho font-semibold">{{ amigo.te_deve | dinheiro }}</p></div>
+                <div><p class="text-muted-foreground text-xs">Aguardando</p><p class="apprumo-dinheiro font-semibold">{{ amigo.aguardando | dinheiro }}</p></div>
+                <div><p class="text-muted-foreground text-xs">Você deve</p><p class="apprumo-dinheiro apprumo-perda font-semibold">{{ amigo.voce_deve | dinheiro }}</p></div>
+              </div>
+              @if (detalhe(); as d) {
+                @if (d.despesas.length === 0) {
+                  <p class="text-muted-foreground text-sm">Nada dividido ainda.</p>
+                } @else {
+                  <ul class="flex flex-col divide-y text-sm" aria-label="Despesas divididas">
+                    @for (item of d.despesas; track item.id) {
+                      <li>
+                        @if (item.quem_lancou === 'voce') {
+                          <a [routerLink]="['/despesas', item.id]" class="hover:bg-muted -mx-2 flex items-center justify-between gap-2 rounded-xl px-2 py-2 text-foreground no-underline">
+                            <span class="min-w-0">
+                              <span class="block truncate font-medium">{{ item.descricao }}</span>
+                              <span class="text-muted-foreground text-xs">{{ diaEMes(item.data) }} · você lançou · {{ rotuloDivisao[item.divisao] }} · {{ rotuloParticipacao[item.situacao] }}</span>
+                            </span>
+                            <span class="apprumo-dinheiro text-right">{{ item.parte | dinheiro }}<span class="text-muted-foreground block text-xs">de {{ item.valor_total | dinheiro }}</span></span>
+                          </a>
+                        } @else {
+                          <div class="flex items-center justify-between gap-2 py-2">
+                            <span class="min-w-0">
+                              <span class="block truncate font-medium">{{ item.descricao }}</span>
+                              <span class="text-muted-foreground text-xs">{{ diaEMes(item.data) }} · {{ amigo.nome.split(' ')[0] }} lançou · {{ rotuloDivisao[item.divisao] }} · {{ rotuloParticipacao[item.situacao] }}</span>
+                            </span>
+                            <span class="apprumo-dinheiro text-right">{{ item.parte | dinheiro }}<span class="text-muted-foreground block text-xs">de {{ item.valor_total | dinheiro }}</span></span>
+                          </div>
+                        }
+                      </li>
+                    }
+                  </ul>
+                }
+                @if (d.acertos.length > 0) {
+                  <div class="flex flex-col gap-1 text-sm">
+                    <h3 class="font-medium">Acertos</h3>
+                    @for (a of d.acertos; track a.id) {
+                      <p class="text-muted-foreground">{{ diaEMes(a.data) }} · {{ a.quem_recebeu === 'voce' ? 'você recebeu' : 'você pagou' }} <span class="apprumo-dinheiro">{{ a.valor | dinheiro }}</span></p>
+                    }
+                  </div>
+                }
+              } @else {
+                <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+              }
+            </section>
+          } @else if (l.amigos.length > 0) {
+            <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center text-sm">Escolha um amigo para ver o que vocês dividiram.</p>
+          }
+        </div>
+      } @else if (!erro()) {
+        <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+      }
+    }
+
+    @case ('reconhecer') {
+      @if (recebidos().length === 0) {
+        <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center text-sm">Nenhum pedido para reconhecer.</p>
+      } @else {
+        <ul class="flex flex-col gap-3" aria-label="Pedidos para reconhecer">
+          @for (p of recebidos(); track p.id) {
+            <li class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-sm">
+              <p><strong>{{ p.de.nome }}</strong> dividiu “{{ p.despesa.descricao }}” com você ({{ diaEMes(p.despesa.data) }}).</p>
+              <p class="text-muted-foreground">
+                Total <span class="apprumo-dinheiro">{{ p.despesa.valor | dinheiro }}</span> · {{ rotuloDivisao[p.divisao] }}
+                @if (p.percentual) {
+                  · você paga {{ p.percentual }}%
+                }
+              </p>
+              <p>Sua parte: <strong class="apprumo-dinheiro">{{ p.sua_parte | dinheiro }}</strong></p>
+              <p class="text-muted-foreground text-xs">Ao reconhecer, sua parte entra nas suas despesas como a pagar a {{ p.de.nome.split(' ')[0] }}, no mês da despesa.</p>
+              <label class="flex max-w-xs flex-col gap-1 font-medium">
+                Categoria da sua parte
+                <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="mudarCategoria(p.id, $any($event.target).value)">
+                  <option value="" [selected]="!categoriaEscolhida()[p.id]">Escolha…</option>
+                  @for (c of categorias(); track c.id) {
+                    <option [value]="c.id" [selected]="c.id === categoriaEscolhida()[p.id]">{{ c.nome }}</option>
+                  }
+                </select>
+              </label>
+              <div class="flex flex-wrap gap-2">
+                <button hlmBtn size="sm" type="button" (click)="reconhecer(p)">Reconheço esta despesa</button>
+                <button hlmBtn size="sm" variant="ghost" type="button" (click)="naoReconhecer(p)">Não reconheço</button>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+    }
+
+    @case ('aguardando') {
+      @if (enviados().length === 0) {
+        <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center text-sm">Nada aguardando resposta.</p>
+      } @else {
+        <ul class="bg-card divide-y rounded-2xl border text-sm" aria-label="Aguardando os amigos">
+          @for (p of enviados(); track p.id) {
+            <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+              <span class="min-w-0">
+                <span class="block truncate font-medium">{{ p.despesa.descricao }}</span>
+                <span class="text-muted-foreground text-xs">
+                  {{ p.para.nome }} · parte <span class="apprumo-dinheiro">{{ p.parte | dinheiro }}</span>
+                  @if (p.lembrete_enviado_em) {
+                    · lembrado em {{ diaEMes(p.lembrete_enviado_em.slice(0, 10)) }}
+                  }
+                </span>
+              </span>
+              <button hlmBtn size="sm" variant="outline" type="button" (click)="lembrar(p)">Lembrar</button>
+            </li>
+          }
+        </ul>
+      }
+    }
+  }
+</div>
+
+@switch (modal()) {
+  @case ('convite') {
+    <app-caixa-dialogo titulo="Adicionar amigo" (fechar)="modal.set(null)">
+      <p class="text-muted-foreground text-sm">
+        Informe o e-mail da conta do amigo no Apprumo. Ele recebe um convite e precisa aceitar. Por privacidade, a resposta
+        é sempre “convite enviado”, tenha ou não conta com esse e-mail. Amigos veem um do outro só nome, e-mail e o que dividiram.
+      </p>
+      <input hlmInput type="email" autocomplete="off" aria-label="E-mail do amigo" placeholder="amigo@exemplo.com" [value]="email()" (input)="email.set($any($event.target).value)" />
+      @if (erroModal(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+      <div class="flex flex-col gap-2 sm:flex-row-reverse">
+        <button hlmBtn type="button" (click)="convidar()">Enviar convite</button>
+        <button hlmBtn variant="ghost" type="button" (click)="modal.set(null)">Cancelar</button>
+      </div>
+    </app-caixa-dialogo>
+  }
+  @case ('acerto') {
+    <app-caixa-dialogo titulo="Registrar acerto" (fechar)="modal.set(null)">
+      <p class="text-muted-foreground text-sm">Quanto {{ amigoEscolhido()?.nome }} te pagou. O acerto abate o que ele deve e não entra como renda.</p>
+      <label class="flex flex-col gap-1 text-sm font-medium">
+        Valor (R$)
+        <input hlmInput class="apprumo-dinheiro" inputmode="decimal" [value]="valorAcerto()" (input)="valorAcerto.set($any($event.target).value)" />
+      </label>
+      <label class="flex flex-col gap-1 text-sm font-medium">
+        Data
+        <input hlmInput type="date" [max]="hoje" [value]="dataAcerto()" (input)="dataAcerto.set($any($event.target).value)" />
+      </label>
+      @if (erroModal(); as mensagem) {
+        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      }
+      <div class="flex flex-col gap-2 sm:flex-row-reverse">
+        <button hlmBtn type="button" (click)="acertar()">Registrar</button>
+        <button hlmBtn variant="ghost" type="button" (click)="modal.set(null)">Cancelar</button>
+      </div>
+    </app-caixa-dialogo>
+  }
+  @case ('remover') {
+    <app-caixa-dialogo titulo="Remover amigo" (fechar)="modal.set(null)">
+      <p class="text-sm">
+        As despesas já reconhecidas continuam com cada um. O que aguardava resposta volta inteiro para quem lançou. Valores
+        ainda não acertados ficam no histórico dos dois.
+      </p>
+      <div class="flex flex-col gap-2 sm:flex-row-reverse">
+        <button hlmBtn variant="destructive" type="button" (click)="remover()">Remover</button>
+        <button hlmBtn variant="ghost" type="button" (click)="modal.set(null)">Cancelar</button>
+      </div>
+    </app-caixa-dialogo>
+  }
+}

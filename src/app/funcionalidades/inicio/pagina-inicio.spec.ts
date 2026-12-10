@@ -22,7 +22,7 @@ function painel(resumo: Record<string, unknown> = {}) {
       saldo_atual: '4999.90',
       saldo_previsto: '4949.65',
       faturas: '0.00',
-      amigos: null,
+      amigos: '0.00',
       ...resumo,
     },
     categorias: [
@@ -39,7 +39,10 @@ function painel(resumo: Record<string, unknown> = {}) {
       distribuicao: { tipo: [], ativo: [], instituicao: [] },
     },
     faturas: [],
-    amigos: null,
+    amigos: {
+      resumo: { te_devem: '0.00', voce_deve: '0.00', aguardando: '0.00', para_responder: 0 },
+      amigos: [],
+    },
   };
 }
 

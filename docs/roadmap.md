@@ -10,8 +10,8 @@ Ordem alinhada ao backend. Não pular fatia sem pedido.
 5. Cartões e fatura do mês (J11–J14, J25) — feito (`/cartoes`, `/cartoes/:id`, despesa no cartão e parcelado, `/despesas/:id/parcelas`)
 6. Objetivos, reserva, simulador e guardar todo mês (J15–J17) — feito (`/objetivos` com abas, `/objetivos/novo`, `/objetivos/reserva`, `/objetivos/:id`, `/objetivos/:id/editar`)
 7. Painel inicial personalizável (J21) e carteira (J18–J20) — feito (`/inicio` com personalizar, `/investimentos`, `/investimentos/novo`, `/investimentos/:id`, `/investimentos/:id/editar`)
-8. Amigos e despesas compartilhadas (J26, J27)
-9. Contas bancárias e importação de extrato (J28, J29)
+8. Amigos e despesas compartilhadas (J26, J27) — feito (`/amigos`, compartilhar no formulário de despesa, etiqueta e filtro na lista)
+9. Contas bancárias e importação de extrato (J28, J29) — feito (`/contas`, `/contas/nova`, `/contas/:id/editar`, `/importar`, `/importar/revisar/:id`)
 
 Transversal (depois da autenticação; posição a confirmar):
 

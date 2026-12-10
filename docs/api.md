@@ -36,8 +36,13 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `GET /investimentos/?status=`; `POST /investimentos/`; `GET`/`PATCH`/`DELETE /investimentos/{id}/`; `POST …/aportes/`, `…/resgates/`, `…/atualizacoes/`, `…/encerrar/` — resultado, rentabilidade e `historico` prontos (`ServicoInvestimento`)
 - `GET /investimentos/demonstrativo/` — totais e distribuição por tipo, ativo e instituição (o gráfico só desenha os percentuais)
 - `GET /painel/?mes=AAAA-MM` — números de todos os quadros do início (`ServicoPainel`); o layout vem da preferência do painel
+- `GET /amigos/`; `POST /amigos/convites/` (resposta sempre igual); `POST …/convites/{id}/aceitar|recusar|cancelar/`; `POST /amigos/{id}/remover/`; `GET /amigos/{id}/despesas/`; `POST /amigos/{id}/acertos/` (`ServicoAmigos`)
+- `GET /compartilhadas/recebidas/`, `/enviadas/`; `POST /compartilhadas/{id}/reconhecer/` (`categoria`), `/nao-reconhecer/`, `/lembrar/`
+- Despesa compartilhada: `compartilhamento` (`divisao`, `amigos`, `partes`) no body de `POST`/`PATCH /despesas/`; partes antes de salvar em `POST /despesas/simular-divisao/` (componente `DivisaoCompartilhada`). Na lista: `valor` é a sua parte, `valor_cheio`, `compartilhamento` e `de_amigo`
+- `GET`/`POST /contas-bancarias/`; `GET`/`PATCH`/`DELETE /contas-bancarias/{id}/`; `GET /importacoes/bancos/` (`ServicoContas`)
+- `POST /importacoes/` (multipart); `GET`/`DELETE /importacoes/{id}/`; `PATCH /importacoes/{id}/linhas/{indice}/`; `POST …/marcar/`, `…/confirmar/`; `GET /importacoes/` (histórico) (`ServicoImportacoes`)
 
-Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`, `objetivos`, `investimentos`) junto de `mensagem`; o serviço da fatia devolve só a lista.
+Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`, `objetivos`, `investimentos`, `amigos`, `contas`, `importacoes`, `pedidos`) junto de `mensagem`; o serviço da fatia devolve só a lista.
 
 Campos em português (`valor`, `data_vencimento`). **`usuario` nunca vai no JSON deste cliente** — o backend usa `request.user`.
 

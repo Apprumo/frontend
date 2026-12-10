@@ -37,7 +37,10 @@ src/
         ├── financeiro/     # despesas, rendas, categorias e resumo do mês
         ├── cartoes/        # cartões, fatura do mês e limite
         ├── objetivos/      # objetivos, reserva de emergência, simulador e guardar todo mês
-        └── investimentos/  # carteira, ativo, movimentações e gráfico da carteira
+        ├── investimentos/  # carteira, ativo, movimentações e gráfico da carteira
+        ├── amigos/         # amigos, convites, reconhecer, acertos e DivisaoCompartilhada
+        ├── contas/         # contas bancárias
+        └── importacoes/    # enviar, revisar e confirmar extrato ou fatura
 ```
 
 ## O que vai em cada camada
@@ -64,7 +67,7 @@ Pastas de fatia que só têm `.gitkeep` são **reserva de nome**. Não implement
 
 ## Rotas
 
-Rotas em português: `/boas-vindas`, `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/despesas/nova`, `/despesas/:id`, `/rendas`, `/rendas/nova`, `/rendas/:id`, `/categorias`, `/cartoes`, `/cartoes/novo`, `/cartoes/:id`, `/cartoes/:id/editar`, `/despesas/:id/parcelas`, `/objetivos` (abas `?aba=simulador`, `?aba=guardar`), `/objetivos/novo`, `/objetivos/reserva`, `/objetivos/:id`, `/objetivos/:id/editar`, `/investimentos`, `/investimentos/novo`, `/investimentos/:id`, `/investimentos/:id/editar`, `/conta` e `/conta/aparencia`.
+Rotas em português: `/boas-vindas`, `/entrar`, `/cadastro`, `/recuperar`, `/recuperar/enviado`, `/recuperar/nova`, `/inicio`, `/despesas`, `/despesas/nova`, `/despesas/:id`, `/rendas`, `/rendas/nova`, `/rendas/:id`, `/categorias`, `/cartoes`, `/cartoes/novo`, `/cartoes/:id`, `/cartoes/:id/editar`, `/despesas/:id/parcelas`, `/objetivos` (abas `?aba=simulador`, `?aba=guardar`), `/objetivos/novo`, `/objetivos/reserva`, `/objetivos/:id`, `/objetivos/:id/editar`, `/investimentos`, `/investimentos/novo`, `/investimentos/:id`, `/investimentos/:id/editar`, `/amigos`, `/contas`, `/contas/nova`, `/contas/:id/editar`, `/importar`, `/importar/revisar/:id`, `/conta` e `/conta/aparencia`.
 
 Padrão atual: `loadComponent` lazy em `app.routes.ts`. Fatia **nova e grande** pode ter `funcionalidades/<fatia>/<fatia>.rotas.ts` e ser carregada de lá. Não espalhe todas as fatias num `loadChildren` genérico em inglês (`features/auth`).
 
@@ -79,6 +82,9 @@ Padrão atual: `loadComponent` lazy em `app.routes.ts`. Fatia **nova e grande** 
 | `cartoes/` | lista/fatura | Calcular limite localmente além do que a API devolver |
 | `objetivos/` | lista em abas, detalhe com guardar/resgatar, formulário, reserva | Calcular média, alvo da reserva ou saldo; tratar guardado como despesa |
 | `investimentos/` | carteira (demonstrativo + gráfico), ativo, formulário | Calcular resultado, rentabilidade ou distribuição |
+| `amigos/` | `/amigos` (saldos, para reconhecer, aguardando), divisão no formulário de despesa | Dividir valores; mostrar renda de outro participante |
+| `contas/` | `/contas`, formulário | Pedir senha do banco |
+| `importacoes/` | `/importar`, `/importar/revisar/:id` | Ler o arquivo no cliente; classificar linhas |
 
 Uma pasta de funcionalidade = uma fatia. Sem “god module”. Componentes standalone; estado com signals; formulários com signal forms; HTTP em `Servico*` da fatia.
 
