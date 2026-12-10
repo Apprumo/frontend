@@ -15,6 +15,7 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { diaEMes, mesAtual, mesValido, nomeDoMes } from '../../compartilhado/mes';
 import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { SeletorMes } from '../../compartilhado/seletor-mes';
+import { etiquetaCompartilhamento } from '../amigos/rotulos';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { DespesaDoMes, ServicoDespesa } from './despesas.service';
 import { ResumoMes, ServicoResumoMes } from './resumo-mes.service';
