@@ -37,6 +37,7 @@ export class PaginaObjetivoFormulario {
     data_alvo: '',
     descricao: '',
     status: 'ativo' as 'ativo' | 'pausado',
+    ja_guardado: '',
   });
 
   readonly form = form(
@@ -48,6 +49,7 @@ export class PaginaObjetivoFormulario {
       pattern(caminho.valor_alvo, PADRAO_VALOR, { message: 'Use só números, ex.: 8000,00.' });
       required(caminho.data_alvo, { message: 'Informe o mês alvo.' });
       pattern(caminho.data_alvo, MES, { message: 'Escolha um mês.' });
+      pattern(caminho.ja_guardado, PADRAO_VALOR, { message: 'Use só números, ex.: 4000,00.' });
       maxLength(caminho.descricao, 255, { message: 'Use até 255 caracteres.' });
     },
     {
@@ -68,6 +70,9 @@ export class PaginaObjetivoFormulario {
             pedido.status = dados.status;
           } else {
             pedido.tipo = 'objetivo';
+            if (dados.ja_guardado.trim()) {
+              pedido.ja_guardado = valorParaApi(dados.ja_guardado);
+            }
           }
           try {
             const salvo = await firstValueFrom(
@@ -96,6 +101,7 @@ export class PaginaObjetivoFormulario {
             data_alvo: objetivo.data_alvo ?? '',
             descricao: objetivo.descricao,
             status: objetivo.status === 'pausado' ? 'pausado' : 'ativo',
+            ja_guardado: '',
           });
           this.carregando.set(false);
         },

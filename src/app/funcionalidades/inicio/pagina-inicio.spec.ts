@@ -23,6 +23,7 @@ function painel(resumo: Record<string, unknown> = {}) {
       saldo_previsto: '4949.65',
       faturas: '0.00',
       amigos: '0.00',
+      vale: { rendas: '0.00', despesas: '0.00', saldo: '0.00' },
       ...resumo,
     },
     categorias: [

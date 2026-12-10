@@ -45,6 +45,7 @@ describe('PaginaRendas', () => {
           descricao: 'Salário',
           valor: '5000.00',
           tipo: 'fixa',
+          no_vale: false,
           mes_referencia: '2099-01',
           encerrada_em: null,
           criado_em: '2099-01-01T00:00:00Z',

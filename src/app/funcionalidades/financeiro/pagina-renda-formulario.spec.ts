@@ -36,6 +36,7 @@ describe('PaginaRendaFormulario', () => {
       descricao: 'Freela',
       valor: '800',
       tipo: 'extra',
+      no_vale: false,
       mes_referencia: '2099-05',
     });
     await fixture.whenStable();

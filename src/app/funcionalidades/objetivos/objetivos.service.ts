@@ -35,7 +35,7 @@ export type Movimentacao = {
   tipo: 'aporte' | 'resgate';
   valor: string;
   data: string;
-  origem: 'manual' | 'guardar_todo_mes' | 'exclusao';
+  origem: 'manual' | 'guardar_todo_mes' | 'exclusao' | 'saldo_inicial';
 };
 
 export type ObjetivoComHistorico = Objetivo & { mensagem: string; historico: Movimentacao[] };
@@ -50,6 +50,8 @@ export type PedidoObjetivo = {
   valor_fixo_reserva?: string | null;
   descricao?: string;
   status?: 'ativo' | 'pausado';
+  /** Só na criação: quanto já estava guardado antes do app. Não sai do saldo do mês. */
+  ja_guardado?: string;
 };
 
 export type Simulacao = {
@@ -112,8 +114,10 @@ export class ServicoObjetivo {
     return this.http.delete<{ mensagem: string }>(`${this.url}${id}/`);
   }
 
-  aportar(id: string, valor: string) {
-    return this.http.post<ObjetivoComHistorico>(`${this.url}${id}/aportes/`, { valor });
+  /** `tiraDoSaldo = false`: dinheiro que já estava guardado antes; não sai do saldo do mês. */
+  aportar(id: string, valor: string, tiraDoSaldo = true) {
+    const corpo = tiraDoSaldo ? { valor } : { valor, tira_do_saldo: false };
+    return this.http.post<ObjetivoComHistorico>(`${this.url}${id}/aportes/`, corpo);
   }
 
   resgatar(id: string, valor: string) {

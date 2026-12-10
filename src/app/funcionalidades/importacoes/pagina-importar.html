@@ -1,6 +1,6 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-col gap-1">
-    <h1 class="text-2xl font-bold">Importar extrato</h1>
+    <h1 class="text-2xl font-bold">Importar</h1>
     <ol class="text-muted-foreground flex gap-3 text-sm" aria-label="Etapas">
       <li class="text-foreground font-medium">1 Enviar</li>
       <li>2 Revisar e corrigir</li>
@@ -15,9 +15,20 @@
         <div class="flex flex-wrap gap-2">
           <button hlmBtn size="sm" type="button" [variant]="tipo() === 'conta' ? 'default' : 'outline'" [attr.aria-pressed]="tipo() === 'conta'" (click)="mudarTipo('conta')">Extrato da conta</button>
           <button hlmBtn size="sm" type="button" [variant]="tipo() === 'fatura' ? 'default' : 'outline'" [attr.aria-pressed]="tipo() === 'fatura'" (click)="mudarTipo('fatura')">Fatura do cartão</button>
+          <button hlmBtn size="sm" type="button" [variant]="tipo() === 'planilha' ? 'default' : 'outline'" [attr.aria-pressed]="tipo() === 'planilha'" (click)="mudarTipo('planilha')">Planilha (Excel)</button>
         </div>
       </fieldset>
 
+      @if (tipo() === 'planilha') {
+        <div class="bg-muted flex flex-col gap-1 rounded-2xl p-3 text-sm">
+          <p>Envie o .xlsx com as suas finanças. Todas as abas são lidas.</p>
+          <p class="text-muted-foreground text-xs">
+            Cada aba precisa de colunas de <strong>data</strong>, <strong>descrição</strong> e <strong>valor</strong>.
+            Se tiver colunas de <strong>categoria</strong>, <strong>tipo</strong> (entrada/saída) ou <strong>forma</strong>
+            (ex.: “vale”), elas ajudam na classificação. Categorias que não existem são criadas ao confirmar.
+          </p>
+        </div>
+      } @else {
       <label class="flex flex-col gap-1 text-sm font-medium">
         {{ tipo() === 'conta' ? 'Conta' : 'Cartão' }}
         <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="origem.set($any($event.target).value)">
@@ -47,14 +58,20 @@
           }
         </p>
       }
+      }
 
       <fieldset class="flex flex-col gap-2">
         <legend class="mb-1 text-sm font-medium">Período</legend>
         <div class="flex flex-wrap gap-2">
+          @if (tipo() === 'planilha') {
+            <button hlmBtn size="sm" type="button" [variant]="modoPeriodo() === 'tudo' ? 'default' : 'outline'" (click)="modoPeriodo.set('tudo')">Todas as datas</button>
+          }
           <button hlmBtn size="sm" type="button" [variant]="modoPeriodo() === 'mes' ? 'default' : 'outline'" (click)="modoPeriodo.set('mes')">Mês inteiro</button>
           <button hlmBtn size="sm" type="button" [variant]="modoPeriodo() === 'datas' ? 'default' : 'outline'" (click)="modoPeriodo.set('datas')">Datas exatas</button>
         </div>
-        @if (modoPeriodo() === 'mes') {
+        @if (modoPeriodo() === 'tudo') {
+          <p class="text-muted-foreground text-xs">Importa tudo o que estiver na planilha.</p>
+        } @else if (modoPeriodo() === 'mes') {
           <input hlmInput type="month" class="max-w-xs" aria-label="Mês" [value]="mes()" (input)="mes.set($any($event.target).value)" />
         } @else {
           <div class="flex flex-wrap gap-2">
@@ -72,15 +89,15 @@
         (drop)="soltar($event)"
       >
         <span class="font-medium">{{ arquivo()?.name ?? 'Arraste o arquivo aqui ou clique para escolher' }}</span>
-        <span class="text-muted-foreground text-xs">OFX ou CSV, até 10 MB</span>
-        <input type="file" class="sr-only" accept=".ofx,.qfx,.csv,.txt,.pdf" (change)="escolherArquivo($any($event.target).files)" />
+        <span class="text-muted-foreground text-xs">{{ tipo() === 'planilha' ? 'Planilha .xlsx ou CSV' : 'OFX ou CSV' }}, até 10 MB</span>
+        <input type="file" class="sr-only" [attr.accept]="tipo() === 'planilha' ? '.xlsx,.csv' : '.ofx,.qfx,.csv,.txt,.pdf'" (change)="escolherArquivo($any($event.target).files)" />
       </label>
 
       @if (erro(); as mensagem) {
         <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
       }
       <div class="flex justify-end">
-        <button hlmBtn type="button" [disabled]="enviando()" (click)="enviar()">Ler extrato e revisar</button>
+        <button hlmBtn type="button" [disabled]="enviando()" (click)="enviar()">{{ tipo() === 'planilha' ? 'Ler planilha e revisar' : 'Ler extrato e revisar' }}</button>
       </div>
     </section>
 
@@ -89,6 +106,7 @@
       <p class="text-muted-foreground">Exporte o extrato no app do banco. O Apprumo lê o arquivo, sugere o que cada linha vira e descarta o arquivo.</p>
       <p class="text-muted-foreground">Na revisão tudo vem marcado; desmarque o que não quiser e corrija o que precisar.</p>
       <p class="text-muted-foreground">O que já foi lançado não é criado de novo: contas a pagar e parcelas são conciliadas.</p>
+      <p class="text-muted-foreground">Planilha: entradas viram renda extra e saídas viram despesa à vista do dia, com a categoria da planilha. Vale vira “no vale”.</p>
     </aside>
   </div>
 
@@ -98,7 +116,7 @@
       <ul class="bg-card divide-y rounded-2xl border text-sm">
         @for (i of historico(); track i.id) {
           <li class="flex flex-wrap justify-between gap-2 px-4 py-3">
-            <span>{{ i.conta?.nome ?? i.cartao?.nome }} · {{ diaEMes(i.periodo_inicio) }} a {{ diaEMes(i.periodo_fim) }}</span>
+            <span>{{ i.conta?.nome ?? i.cartao?.nome ?? 'Planilha' }} · {{ diaEMes(i.periodo_inicio) }} a {{ diaEMes(i.periodo_fim) }}</span>
             <span class="text-muted-foreground">{{ i.quantidade }} lançamento(s) · {{ diaEMes((i.confirmada_em ?? i.criado_em).slice(0, 10)) }}</span>
           </li>
         }

@@ -41,6 +41,7 @@ export class PaginaRendaFormulario {
     descricao: '',
     valor: '',
     tipo: 'fixa' as TipoRenda,
+    no_vale: false,
     mes_referencia: this.mesDaRota(),
   });
 
@@ -65,6 +66,7 @@ export class PaginaRendaFormulario {
             descricao: dados.descricao.trim(),
             valor: valorParaApi(dados.valor),
             tipo: dados.tipo,
+            no_vale: dados.no_vale,
             mes_referencia: dados.mes_referencia,
           };
           try {
@@ -89,6 +91,7 @@ export class PaginaRendaFormulario {
             descricao: renda.descricao,
             valor: valorParaCampo(renda.valor),
             tipo: renda.tipo,
+            no_vale: renda.no_vale,
             mes_referencia: renda.mes_referencia,
           });
           this.carregando.set(false);

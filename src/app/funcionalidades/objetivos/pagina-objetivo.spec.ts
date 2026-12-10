@@ -85,4 +85,27 @@ describe('PaginaObjetivo', () => {
     await fixture.whenStable();
     expect(fixture.nativeElement.textContent).toContain('Guardado em 10/05');
   });
+
+  it('guarda dinheiro de antes sem tirar do saldo do mês', async () => {
+    const { fixture, http } = await criar();
+    const campo = fixture.nativeElement.querySelector('#valor-guardar') as HTMLInputElement;
+    campo.value = '4000';
+    campo.dispatchEvent(new Event('input'));
+    const marca = fixture.nativeElement.querySelector('#ja-guardado') as HTMLInputElement;
+    marca.checked = true;
+    marca.dispatchEvent(new Event('change'));
+    const botao = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (b: HTMLButtonElement) => b.textContent?.trim() === 'Guardar',
+    ) as HTMLButtonElement;
+    botao.click();
+    const pedido = http.expectOne(`${URL}aportes/`);
+    expect(pedido.request.body).toEqual({ valor: '4000', tira_do_saldo: false });
+    pedido.flush(
+      objetivo('4000.00', [
+        { id: 'm1', tipo: 'aporte', valor: '4000.00', data: '2099-05-10', origem: 'saldo_inicial' },
+      ]),
+    );
+    await fixture.whenStable();
+    expect(fixture.nativeElement.textContent).toContain('já guardado antes');
+  });
 });

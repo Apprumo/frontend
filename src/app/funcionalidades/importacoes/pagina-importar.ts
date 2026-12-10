@@ -16,7 +16,7 @@ function ultimoDiaDo(mes: string): string {
   return `${mes}-${String(dia).padStart(2, '0')}`;
 }
 
-/** J29, etapa 1 — Enviar o extrato ou a fatura. O arquivo é lido e descartado. */
+/** J29, etapa 1 — Enviar o extrato, a fatura ou a planilha do Excel. O arquivo é lido e descartado. */
 @Component({
   selector: 'app-pagina-importar',
   imports: [RouterLink, HlmButtonImports, HlmInputImports],
@@ -34,7 +34,8 @@ export class PaginaImportar {
   protected readonly formatos = textoFormatos;
   readonly tipo = signal<TipoImportacao>('conta');
   readonly origem = signal(this.rota.snapshot.queryParamMap.get('conta') ?? '');
-  readonly modoPeriodo = signal<'mes' | 'datas'>('mes');
+  /** `tudo`: só na planilha — importa todas as datas do arquivo. */
+  readonly modoPeriodo = signal<'mes' | 'datas' | 'tudo'>('mes');
   readonly mes = signal(mesAtual());
   readonly inicio = signal('');
   readonly fim = signal('');
@@ -62,6 +63,11 @@ export class PaginaImportar {
   protected mudarTipo(tipo: TipoImportacao): void {
     this.tipo.set(tipo);
     this.origem.set('');
+    if (tipo === 'planilha') {
+      this.modoPeriodo.set('tudo');
+    } else if (this.modoPeriodo() === 'tudo') {
+      this.modoPeriodo.set('mes');
+    }
   }
 
   protected escolherArquivo(lista: FileList | null): void {
@@ -77,13 +83,16 @@ export class PaginaImportar {
   async enviar(): Promise<void> {
     this.erro.set(null);
     const arquivo = this.arquivo();
-    if (!this.origem()) {
+    if (this.tipo() !== 'planilha' && !this.origem()) {
       this.erro.set(this.tipo() === 'conta' ? 'Escolha a conta.' : 'Escolha o cartão.');
       return;
     }
     let inicio = this.inicio();
     let fim = this.fim();
-    if (this.modoPeriodo() === 'mes') {
+    if (this.modoPeriodo() === 'tudo') {
+      inicio = '';
+      fim = '';
+    } else if (this.modoPeriodo() === 'mes') {
       if (!mesValido(this.mes())) {
         this.erro.set('Escolha o mês.');
         return;
@@ -91,12 +100,12 @@ export class PaginaImportar {
       inicio = `${this.mes()}-01`;
       fim = ultimoDiaDo(this.mes());
     }
-    if (!inicio || !fim) {
+    if (this.modoPeriodo() !== 'tudo' && (!inicio || !fim)) {
       this.erro.set('Informe o período.');
       return;
     }
     if (!arquivo) {
-      this.erro.set('Escolha o arquivo do extrato.');
+      this.erro.set(this.tipo() === 'planilha' ? 'Escolha a planilha.' : 'Escolha o arquivo do extrato.');
       return;
     }
     this.enviando.set(true);

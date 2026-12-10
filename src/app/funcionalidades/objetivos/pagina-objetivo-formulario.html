@@ -33,6 +33,17 @@
         </hlm-field>
       </div>
 
+      @if (!id) {
+        <hlm-field>
+          <label hlmFieldLabel for="ja-guardado">Já tenho guardado (R$) <span class="text-muted-foreground font-normal">(opcional)</span></label>
+          <input hlmInput id="ja-guardado" inputmode="decimal" autocomplete="off" placeholder="0,00" class="apprumo-dinheiro" [formField]="form.ja_guardado" />
+          <p class="text-muted-foreground text-xs">Dinheiro de antes do app. Entra no objetivo sem sair do saldo deste mês.</p>
+          @for (erro of form.ja_guardado().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+      }
+
       @if (media(); as m) {
         <p class="bg-muted rounded-2xl p-3 text-sm" role="status">
           @if (m.valor) {

@@ -18,6 +18,7 @@ const ORIGEM: Record<string, string> = {
   manual: '',
   guardar_todo_mes: 'guardar todo mês',
   exclusao: 'exclusão',
+  saldo_inicial: 'já guardado antes',
 };
 
 /** J15 — Detalhe do objetivo: guardar, resgatar, histórico. Números vêm da API. */
@@ -44,6 +45,7 @@ export class PaginaObjetivo {
   protected readonly erro = signal<string | null>(null);
   protected readonly erroValor = signal<string | null>(null);
   protected readonly valor = signal('');
+  protected readonly jaGuardado = signal(false);
   protected readonly resgateAberto = signal(false);
   protected readonly valorResgate = signal('');
   protected readonly erroResgate = signal<string | null>(null);
@@ -70,8 +72,9 @@ export class PaginaObjetivo {
     this.erroValor.set(null);
     this.ocupado.set(true);
     try {
-      this.objetivo.set(await firstValueFrom(this.api.aportar(this.id, valorParaApi(texto))));
+      this.objetivo.set(await firstValueFrom(this.api.aportar(this.id, valorParaApi(texto), !this.jaGuardado())));
       this.valor.set('');
+      this.jaGuardado.set(false);
     } catch (erro) {
       this.erroValor.set(mensagemDaApi(erro, 'Não foi possível guardar.'));
     } finally {

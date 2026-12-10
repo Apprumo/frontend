@@ -28,6 +28,16 @@
         <p class="apprumo-dinheiro apprumo-perda text-lg font-semibold">{{ totais.despesas_atrasadas | dinheiro }}</p>
       </div>
     </section>
+    @if (totais.vale; as vale) {
+      @if (vale.rendas !== '0.00' || vale.despesas !== '0.00') {
+        <p class="text-muted-foreground text-sm" aria-label="Saldo do vale">
+          No vale: gasto <span class="apprumo-dinheiro font-medium">{{ vale.despesas | dinheiro }}</span>
+          de <span class="apprumo-dinheiro font-medium">{{ vale.rendas | dinheiro }}</span>
+          · sobra <span class="apprumo-dinheiro font-medium">{{ vale.saldo | dinheiro }}</span>.
+          Esses gastos não entram no total acima.
+        </p>
+      }
+    }
   }
 
   <div class="flex gap-2 overflow-x-auto" role="group" aria-label="Filtrar despesas">

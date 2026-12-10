@@ -20,6 +20,7 @@ const RESUMO = {
   saldo_atual: '-50.00',
   saldo_previsto: '-200.00',
   comprometido: '150.00',
+  vale: { rendas: '0.00', despesas: '0.00', saldo: '0.00' },
   quantidade_despesas: 2,
   quantidade_rendas: 0,
   gastos_por_categoria: [],

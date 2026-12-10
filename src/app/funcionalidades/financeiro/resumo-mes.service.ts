@@ -21,6 +21,8 @@ export type ResumoMes = {
   saldo_atual: string;
   saldo_previsto: string;
   comprometido: string;
+  /** Vale alimentação/refeição: fica fora do saldo da conta. */
+  vale: { rendas: string; despesas: string; saldo: string };
   quantidade_despesas: number;
   quantidade_rendas: number;
   gastos_por_categoria: {

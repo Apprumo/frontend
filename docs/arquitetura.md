@@ -40,7 +40,7 @@ src/
         ├── investimentos/  # carteira, ativo, movimentações e gráfico da carteira
         ├── amigos/         # amigos, convites, reconhecer, acertos e DivisaoCompartilhada
         ├── contas/         # contas bancárias
-        └── importacoes/    # enviar, revisar e confirmar extrato ou fatura
+        └── importacoes/    # enviar, revisar e confirmar extrato, fatura ou planilha .xlsx
 ```
 
 ## O que vai em cada camada
@@ -84,7 +84,7 @@ Padrão atual: `loadComponent` lazy em `app.routes.ts`. Fatia **nova e grande** 
 | `investimentos/` | carteira (demonstrativo + gráfico), ativo, formulário | Calcular resultado, rentabilidade ou distribuição |
 | `amigos/` | `/amigos` (saldos, para reconhecer, aguardando), divisão no formulário de despesa | Dividir valores; mostrar renda de outro participante |
 | `contas/` | `/contas`, formulário | Pedir senha do banco |
-| `importacoes/` | `/importar`, `/importar/revisar/:id` | Ler o arquivo no cliente; classificar linhas |
+| `importacoes/` | `/importar`, `/importar/revisar/:id` | Ler o arquivo (nem a planilha) no cliente; classificar linhas |
 
 Uma pasta de funcionalidade = uma fatia. Sem “god module”. Componentes standalone; estado com signals; formulários com signal forms; HTTP em `Servico*` da fatia.
 

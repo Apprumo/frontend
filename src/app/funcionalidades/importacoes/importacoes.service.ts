@@ -5,9 +5,11 @@ import { ambiente } from '../../nucleo/ambiente';
 import { PedidoCompartilhamento } from '../amigos/amigos.service';
 
 /** Espelha `/importacoes/` (docs/api.md). Classificação e totais vêm da API. */
-export type TipoImportacao = 'conta' | 'fatura';
+export type TipoImportacao = 'conta' | 'fatura' | 'planilha';
 export type Vira =
   | 'despesa'
+  | 'despesa_vale'
+  | 'renda_vale'
   | 'concilia_despesa'
   | 'renda'
   | 'concilia_renda'
@@ -29,6 +31,8 @@ export type LinhaImportada = {
   situacao: SituacaoLinha;
   selecionada: boolean;
   categoria: string | null;
+  /** Planilha: categoria escrita no arquivo que ainda não existe; é criada ao confirmar. */
+  categoria_nome: string | null;
   investimento: string | null;
   compartilhamento: PedidoCompartilhamento | null;
 };
@@ -51,7 +55,7 @@ export type Importacao = {
 };
 
 export type CorrecaoLinha = Partial<
-  Pick<LinhaImportada, 'data' | 'descricao' | 'valor' | 'vira' | 'categoria' | 'investimento' | 'selecionada' | 'compartilhamento'>
+  Pick<LinhaImportada, 'data' | 'descricao' | 'valor' | 'vira' | 'categoria' | 'categoria_nome' | 'investimento' | 'selecionada' | 'compartilhamento'>
 >;
 
 @Injectable({ providedIn: 'root' })
@@ -65,16 +69,24 @@ export class ServicoImportacoes {
 
   enviar(dados: {
     tipo: TipoImportacao;
+    /** Conta ou cartão; a planilha não tem. */
     origem: string;
+    /** Na planilha, vazio = todas as datas do arquivo. */
     periodoInicio: string;
     periodoFim: string;
     arquivo: File;
   }) {
     const corpo = new FormData();
     corpo.append('tipo', dados.tipo);
-    corpo.append(dados.tipo === 'conta' ? 'conta' : 'cartao', dados.origem);
-    corpo.append('periodo_inicio', dados.periodoInicio);
-    corpo.append('periodo_fim', dados.periodoFim);
+    if (dados.tipo !== 'planilha') {
+      corpo.append(dados.tipo === 'conta' ? 'conta' : 'cartao', dados.origem);
+    }
+    if (dados.periodoInicio) {
+      corpo.append('periodo_inicio', dados.periodoInicio);
+    }
+    if (dados.periodoFim) {
+      corpo.append('periodo_fim', dados.periodoFim);
+    }
     corpo.append('arquivo', dados.arquivo);
     return this.http.post<Importacao>(this.url, corpo);
   }
@@ -105,6 +117,8 @@ export class ServicoImportacoes {
 
 export const ROTULO_VIRA: Record<Vira, string> = {
   despesa: 'Despesa à vista',
+  despesa_vale: 'Despesa no vale',
+  renda_vale: 'Renda no vale',
   concilia_despesa: 'Paga a conta lançada',
   renda: 'Renda extra',
   concilia_renda: 'Renda já lançada',
@@ -131,4 +145,5 @@ export const ROTULO_SITUACAO_LINHA: Record<SituacaoLinha, string> = {
 export const OPCOES_VIRA: Record<TipoImportacao, Vira[]> = {
   conta: ['despesa', 'renda', 'investimento', 'ignorar'],
   fatura: ['compra', 'estorno', 'pagamento_fatura', 'ignorar'],
+  planilha: ['despesa', 'despesa_vale', 'renda', 'renda_vale', 'ignorar'],
 };

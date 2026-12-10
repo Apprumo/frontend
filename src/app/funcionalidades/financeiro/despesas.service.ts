@@ -10,7 +10,7 @@ import {
 } from '../amigos/amigos.service';
 
 /** Espelha `/despesas/` (docs/api.md). Valores em string decimal; situação vem da API. */
-export type FormaPagamento = 'a_vista' | 'conta_a_pagar' | 'cartao' | 'parcelado';
+export type FormaPagamento = 'a_vista' | 'conta_a_pagar' | 'cartao' | 'parcelado' | 'vale';
 export type Repeticao = 'variavel' | 'fixa';
 export type SituacaoDespesa = 'paga' | 'a_pagar' | 'atrasada';
 

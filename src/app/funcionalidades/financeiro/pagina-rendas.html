@@ -14,6 +14,17 @@
       <span class="text-muted-foreground text-sm">Rendas em {{ nomeMes() }}</span>
       <span class="apprumo-dinheiro apprumo-ganho text-xl font-semibold">{{ totais.total_rendas | dinheiro }}</span>
     </section>
+    @if (totais.vale; as vale) {
+      @if (vale.rendas !== '0.00' || vale.despesas !== '0.00') {
+        <section class="bg-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border p-4 text-sm" aria-label="Saldo do vale">
+          <span class="text-muted-foreground">Vale alimentação/refeição (fora do saldo da conta)</span>
+          <span>
+            Recebido <span class="apprumo-dinheiro font-semibold">{{ vale.rendas | dinheiro }}</span>
+            · sobra <span class="apprumo-dinheiro font-semibold">{{ vale.saldo | dinheiro }}</span>
+          </span>
+        </section>
+      }
+    }
   }
 
   @if (erro(); as mensagem) {
@@ -34,6 +45,9 @@
               <p class="truncate font-medium">{{ renda.descricao }}</p>
               <p class="text-muted-foreground text-xs">
                 {{ rotuloTipo[renda.tipo] }}
+                @if (renda.no_vale) {
+                  · vale
+                }
                 @if (renda.tipo === 'fixa') {
                   · todo mês desde {{ mesCurto(renda.mes_referencia) }}
                   @if (renda.encerrada_em) {

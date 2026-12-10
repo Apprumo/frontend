@@ -23,7 +23,8 @@ export type NumerosResumo = {
 export type Painel = {
   mensagem: string;
   mes: string;
-  resumo: NumerosResumo;
+  /** `vale` fica fora dos quadrinhos: é o saldo separado do vale alimentação/refeição. */
+  resumo: NumerosResumo & { vale?: { rendas: string; despesas: string; saldo: string } };
   categorias: { categoria: { id: string; nome: string }; total: string; percentual: string }[];
   proximas: {
     tipo: 'despesa' | 'fatura' | 'amigo';

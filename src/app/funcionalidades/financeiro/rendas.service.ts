@@ -12,12 +12,14 @@ export type Renda = {
   descricao: string;
   valor: string;
   tipo: TipoRenda;
+  /** Vale alimentação/refeição: soma no saldo do vale, não no da conta. */
+  no_vale: boolean;
   mes_referencia: string;
   encerrada_em: string | null;
   criado_em: string;
 };
 
-export type PedidoRenda = Pick<Renda, 'descricao' | 'valor' | 'tipo' | 'mes_referencia'>;
+export type PedidoRenda = Pick<Renda, 'descricao' | 'valor' | 'tipo' | 'no_vale' | 'mes_referencia'>;
 
 @Injectable({ providedIn: 'root' })
 export class ServicoRenda {

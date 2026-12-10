@@ -70,6 +70,7 @@ export class PaginaDespesaFormulario {
     { id: 'conta_a_pagar', rotulo: 'Conta a pagar', ajuda: 'Boleto ou conta com vencimento.' },
     { id: 'cartao', rotulo: 'No cartão', ajuda: 'Crédito, uma vez. Entra na fatura.' },
     { id: 'parcelado', rotulo: 'Parcelado', ajuda: 'No cartão, de 2 a 48 parcelas.' },
+    { id: 'vale', rotulo: 'No vale', ajuda: 'Vale alimentação/refeição. Não sai da conta.' },
   ];
   protected readonly repeticoes: { id: Repeticao; rotulo: string }[] = [
     { id: 'variavel', rotulo: 'Só desta vez' },
@@ -111,7 +112,7 @@ export class PaginaDespesaFormulario {
   protected readonly parcelado = computed(() => this.modelo().forma_pagamento === 'parcelado');
   protected readonly rotuloData = computed(() => {
     const forma = this.modelo().forma_pagamento;
-    if (forma === 'a_vista') {
+    if (forma === 'a_vista' || forma === 'vale') {
       return 'Data do pagamento';
     }
     return forma === 'conta_a_pagar' ? 'Vencimento' : 'Data da compra';
@@ -126,6 +127,7 @@ export class PaginaDespesaFormulario {
         'Entra na fatura do cartão: compra até o dia do fechamento vai na fatura do mês; depois, na seguinte. É paga junto com a fatura.',
       parcelado:
         'Cada parcela entra na fatura do mês dela, a partir da fatura da compra. As parcelas são pagas uma a uma.',
+      vale: 'Entra como paga e sai do saldo do vale, não do saldo da conta. A reserva de emergência conta este gasto se ele for fixo.',
     };
     const vez =
       forma_pagamento === 'parcelado'

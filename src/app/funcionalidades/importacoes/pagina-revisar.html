@@ -22,7 +22,7 @@
     }
     @if (importacao(); as i) {
       <p class="text-muted-foreground text-sm">
-        {{ i.conta?.nome ?? i.cartao?.nome }} · {{ diaEMes(i.periodo_inicio) }} a {{ diaEMes(i.periodo_fim) }} · {{ i.formato.toUpperCase() }}
+        {{ i.conta?.nome ?? i.cartao?.nome ?? 'Planilha' }} · {{ diaEMes(i.periodo_inicio) }} a {{ diaEMes(i.periodo_fim) }} · {{ i.formato.toUpperCase() }}
       </p>
       @if (i.totais; as t) {
         <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Totais">
@@ -68,7 +68,15 @@
                 </td>
                 <td class="apprumo-dinheiro px-3 py-2 text-right">{{ linha.valor | dinheiro }}</td>
                 <td class="px-3 py-2">{{ rotuloVira[linha.vira] }}</td>
-                <td class="px-3 py-2">{{ linha.categoria ? (nomeCategoria().get(linha.categoria) ?? '—') : '—' }}</td>
+                <td class="px-3 py-2">
+                  @if (linha.categoria) {
+                    {{ nomeCategoria().get(linha.categoria) ?? '—' }}
+                  } @else if (linha.categoria_nome) {
+                    Nova: {{ linha.categoria_nome }}
+                  } @else {
+                    —
+                  }
+                </td>
                 <td class="px-3 py-2 text-xs">{{ rotuloSituacao[linha.situacao] }}</td>
                 <td class="px-3 py-2">
                   @if (linha.situacao !== 'fora') {
@@ -103,11 +111,15 @@
         }
       </select>
     </label>
-    @if (ehDespesa() || e.vira === 'estorno') {
+    @if (precisaCategoria() || e.vira === 'estorno') {
       <label class="flex flex-col gap-1 text-sm font-medium">
         Categoria
-        <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="mudar('categoria', $any($event.target).value)">
-          <option value="" [selected]="!e.categoria">Escolha…</option>
+        <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="escolherCategoria($any($event.target).value)">
+          @if (e.categoria_nome) {
+            <option [value]="nova" [selected]="!e.categoria">Nova: {{ e.categoria_nome }}</option>
+          } @else {
+            <option value="" [selected]="!e.categoria">Escolha…</option>
+          }
           @for (c of categorias(); track c.id) {
             <option [value]="c.id" [selected]="c.id === e.categoria">{{ c.nome }}</option>
           }

@@ -86,6 +86,15 @@
               }
             }
           </section>
+        @if (p.resumo.vale; as vale) {
+          @if (vale.rendas !== '0.00' || vale.despesas !== '0.00') {
+            <p class="text-muted-foreground text-sm">
+              Vale alimentação/refeição: gasto <span class="apprumo-dinheiro font-medium">{{ vale.despesas | dinheiro }}</span>
+              de <span class="apprumo-dinheiro font-medium">{{ vale.rendas | dinheiro }}</span>
+              · sobra <span class="apprumo-dinheiro font-medium">{{ vale.saldo | dinheiro }}</span>
+            </p>
+          }
+        }
         }
         @if (abasCelular().length > 0) {
           <div class="flex gap-2 overflow-x-auto" role="tablist" aria-label="Quadros do início">

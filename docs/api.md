@@ -22,15 +22,15 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `GET`/`PATCH /auth/usuario/painel/` — `quadros`, `resumo`, `grafico_carteira` (`ServicoPreferencias.obterPainel`/`salvarPainel`; o PATCH manda só o que mudou)
 - `GET`/`POST /categorias/`; `GET`/`PATCH`/`DELETE /categorias/{id}/` — `id`, `nome`, `criado_em` (`ServicoCategoria`)
 - `GET /despesas/?mes=AAAA-MM` — lista do mês com `categoria` {`id`, `nome`}, `data_no_mes`, `situacao` calculada (`ServicoDespesa`)
-- `POST /despesas/`; `GET`/`PATCH`/`DELETE /despesas/{id}/` — `descricao`, `observacao`, `valor`, `categoria` (id), `forma_pagamento` (`a_vista`, `conta_a_pagar`), `repeticao` (`variavel`, `fixa`), `data`, `encerrada_em`
+- `POST /despesas/`; `GET`/`PATCH`/`DELETE /despesas/{id}/` — `descricao`, `observacao`, `valor`, `categoria` (id), `forma_pagamento` (`a_vista`, `conta_a_pagar`, `cartao`, `parcelado`, `vale` — vale alimentação/refeição, já nasce paga), `repeticao` (`variavel`, `fixa`), `data`, `encerrada_em`
 - `POST /despesas/{id}/pagar/`, `/desfazer-pagamento/`, `/encerrar/` — body: `mes`
-- `GET /rendas/?mes=AAAA-MM`; `POST /rendas/`; `GET`/`PATCH`/`DELETE /rendas/{id}/`; `POST /rendas/{id}/encerrar/` — `descricao`, `valor`, `tipo` (`fixa`, `extra`), `mes_referencia` (`AAAA-MM`), `encerrada_em` (`ServicoRenda`)
-- `GET /resumo-mes/?mes=AAAA-MM` — totais e saldos prontos, `gastos_por_categoria` (com `percentual`), `proximas_a_pagar` com `tipo` `despesa` ou `fatura` (`ServicoResumoMes`)
+- `GET /rendas/?mes=AAAA-MM`; `POST /rendas/`; `GET`/`PATCH`/`DELETE /rendas/{id}/`; `POST /rendas/{id}/encerrar/` — `descricao`, `valor`, `tipo` (`fixa`, `extra`), `no_vale`, `mes_referencia` (`AAAA-MM`), `encerrada_em` (`ServicoRenda`)
+- `GET /resumo-mes/?mes=AAAA-MM` — totais e saldos prontos, `gastos_por_categoria` (com `percentual`), `proximas_a_pagar` com `tipo` `despesa` ou `fatura`, `vale` {`rendas`, `despesas`, `saldo`} fora dos saldos da conta (`ServicoResumoMes`)
 - `GET`/`POST /cartoes/`; `GET`/`PATCH`/`DELETE /cartoes/{id}/` — com `comprometido`, `limite_disponivel`, `fatura_atual` calculados (`ServicoCartao`)
 - `GET /cartoes/{id}/faturas/{AAAA-MM}/`; `POST …/pagar/`, `…/desfazer-pagamento/` — situação, total, sua parte, lançamentos
 - Despesa no cartão: `forma_pagamento` `cartao`/`parcelado` com `cartao` e `numero_parcelas`; na lista do mês, `cartao`, `parcela`, `valor` (do mês) e `valor_total`
 - `GET /despesas/{id}/parcelas/`; `POST …/parcelas/pagar-proxima/`, `…/parcelas/desfazer-ultima/`; `POST /parcelamentos/simular/` (`ServicoParcelamento`)
-- `GET`/`POST /objetivos/`; `GET`/`PATCH`/`DELETE /objetivos/{id}/`; `POST …/aportes/`, `…/resgates/` — guardado, falta, progresso, média, previsão e `historico` vêm prontos (`ServicoObjetivo`)
+- `GET`/`POST /objetivos/`; `GET`/`PATCH`/`DELETE /objetivos/{id}/`; `POST …/aportes/`, `…/resgates/` — guardado, falta, progresso, média, previsão e `historico` vêm prontos (`ServicoObjetivo`). Criar aceita `ja_guardado`; o aporte aceita `tira_do_saldo: false` (dinheiro de antes do app, origem `saldo_inicial`)
 - `GET /objetivos/media/`, `GET /objetivos/reserva/alvo/` — prévias do formulário e da reserva (a conta é da API)
 - `POST /objetivos/simular/`; `GET`/`PATCH /objetivos/guardar-todo-mes/`; `GET`/`POST /objetivos/guardar-todo-mes/confirmacoes/`
 - `GET /investimentos/?status=`; `POST /investimentos/`; `GET`/`PATCH`/`DELETE /investimentos/{id}/`; `POST …/aportes/`, `…/resgates/`, `…/atualizacoes/`, `…/encerrar/` — resultado, rentabilidade e `historico` prontos (`ServicoInvestimento`)
@@ -40,7 +40,7 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `GET /compartilhadas/recebidas/`, `/enviadas/`; `POST /compartilhadas/{id}/reconhecer/` (`categoria`), `/nao-reconhecer/`, `/lembrar/`
 - Despesa compartilhada: `compartilhamento` (`divisao`, `amigos`, `partes`) no body de `POST`/`PATCH /despesas/`; partes antes de salvar em `POST /despesas/simular-divisao/` (componente `DivisaoCompartilhada`). Na lista: `valor` é a sua parte, `valor_cheio`, `compartilhamento` e `de_amigo`
 - `GET`/`POST /contas-bancarias/`; `GET`/`PATCH`/`DELETE /contas-bancarias/{id}/`; `GET /importacoes/bancos/` (`ServicoContas`)
-- `POST /importacoes/` (multipart); `GET`/`DELETE /importacoes/{id}/`; `PATCH /importacoes/{id}/linhas/{indice}/`; `POST …/marcar/`, `…/confirmar/`; `GET /importacoes/` (histórico) (`ServicoImportacoes`)
+- `POST /importacoes/` (multipart; `tipo` `conta`, `fatura` ou `planilha` — a planilha .xlsx não manda conta/cartão e o período é opcional; linhas podem trazer `categoria_nome`, categoria nova criada ao confirmar); `GET`/`DELETE /importacoes/{id}/`; `PATCH /importacoes/{id}/linhas/{indice}/`; `POST …/marcar/`, `…/confirmar/`; `GET /importacoes/` (histórico) (`ServicoImportacoes`)
 
 Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`, `objetivos`, `investimentos`, `amigos`, `contas`, `importacoes`, `pedidos`) junto de `mensagem`; o serviço da fatia devolve só a lista.
 

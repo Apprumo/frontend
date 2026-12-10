@@ -83,6 +83,19 @@
         <button hlmBtn type="button" [disabled]="ocupado()" (click)="guardar()">Guardar</button>
         <button hlmBtn variant="outline" type="button" (click)="resgateAberto.set(true)">Resgatar dinheiro</button>
       </div>
+      <label class="flex items-start gap-2 text-sm" for="ja-guardado">
+        <input
+          id="ja-guardado"
+          type="checkbox"
+          class="mt-0.5 size-4"
+          [checked]="jaGuardado()"
+          (change)="jaGuardado.set($any($event.target).checked)"
+        />
+        <span>
+          Já estava guardado antes
+          <span class="text-muted-foreground block text-xs">Dinheiro de antes do app: entra no objetivo sem sair do saldo deste mês.</span>
+        </span>
+      </label>
       @if (erroValor(); as mensagem) {
         <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
       }

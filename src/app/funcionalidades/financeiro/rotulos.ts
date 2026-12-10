@@ -6,6 +6,7 @@ export const ROTULO_FORMA: Record<FormaPagamento, string> = {
   conta_a_pagar: 'Conta a pagar',
   cartao: 'No cartão',
   parcelado: 'Parcelado',
+  vale: 'No vale',
 };
 
 export const FORMAS_NO_CARTAO: FormaPagamento[] = ['cartao', 'parcelado'];

@@ -30,8 +30,12 @@ type Edicao = {
   valor: string;
   vira: Vira;
   categoria: string;
+  /** Categoria nova vinda da planilha (criada ao confirmar). */
+  categoria_nome: string;
   investimento: string;
 };
+
+const NOVA = '__nova__';
 
 /** J29, etapas 2 e 3 — Revisar, corrigir e confirmar. Totais vêm da API. */
 @Component({
@@ -77,10 +81,15 @@ export class PaginaRevisar {
     const atual = e ? i.linhas?.[e.indice]?.vira : undefined;
     return atual && !base.includes(atual) ? [atual, ...base] : base;
   });
+  protected readonly nova = NOVA;
+  /** Dividir com amigos: só despesa à vista e compra no cartão. */
   protected readonly ehDespesa = computed(() => {
     const vira = this.edicao()?.vira;
     return vira === 'despesa' || vira === 'compra';
   });
+  protected readonly precisaCategoria = computed(
+    () => this.ehDespesa() || this.edicao()?.vira === 'despesa_vale',
+  );
 
   constructor() {
     this.api.obter(this.id).subscribe({
@@ -124,9 +133,15 @@ export class PaginaRevisar {
       valor: valorParaCampo(linha.valor),
       vira: linha.vira,
       categoria: linha.categoria ?? '',
+      categoria_nome: linha.categoria_nome ?? '',
       investimento: linha.investimento ?? '',
     });
     this.divisao.set(linha.compartilhamento);
+  }
+
+  protected escolherCategoria(valor: string): void {
+    // "Nova: X" mantém a categoria da planilha; escolher uma existente a substitui ao salvar.
+    this.mudar('categoria', valor === NOVA ? '' : valor);
   }
 
   protected mudar<K extends keyof Edicao>(campo: K, valor: Edicao[K]): void {
@@ -155,6 +170,7 @@ export class PaginaRevisar {
           valor: valorParaApi(e.valor),
           vira: e.vira,
           categoria: e.categoria || null,
+          categoria_nome: e.categoria ? null : e.categoria_nome || null,
           investimento: e.investimento || null,
           compartilhamento: this.ehDespesa() ? divisao : null,
           selecionada: true,

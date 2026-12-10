@@ -46,6 +46,15 @@
         </div>
       }
     </div>
+    @if (p.resumo.vale; as vale) {
+      @if (vale.rendas !== '0.00' || vale.despesas !== '0.00') {
+        <p class="text-muted-foreground mt-3 text-sm">
+          Vale alimentação/refeição: gasto <span class="apprumo-dinheiro font-medium">{{ vale.despesas | dinheiro }}</span>
+          de <span class="apprumo-dinheiro font-medium">{{ vale.rendas | dinheiro }}</span>
+          · sobra <span class="apprumo-dinheiro font-medium">{{ vale.saldo | dinheiro }}</span>
+        </p>
+      }
+    }
   }
 
   @case ('seis_meses') {

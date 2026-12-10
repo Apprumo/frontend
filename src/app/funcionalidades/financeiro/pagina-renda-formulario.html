@@ -52,6 +52,16 @@
         </hlm-field>
       </div>
 
+      <label class="flex items-start gap-3 rounded-2xl border p-3 text-sm" for="no-vale">
+        <input id="no-vale" type="checkbox" class="mt-0.5 size-4" [formField]="form.no_vale" />
+        <span class="flex flex-col gap-1">
+          <span class="font-medium">É vale alimentação ou refeição</span>
+          <span class="text-muted-foreground text-xs">
+            Entra no saldo do vale, separado do saldo da conta. Use “No vale” nas despesas pagas com ele.
+          </span>
+        </span>
+      </label>
+
       @if (erroEnvio(); as mensagem) {
         <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
       }

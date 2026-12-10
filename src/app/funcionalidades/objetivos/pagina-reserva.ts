@@ -32,6 +32,7 @@ export class PaginaReserva {
   readonly meses = signal('');
   readonly valorFixo = signal('');
   readonly dataAlvo = signal('');
+  readonly jaGuardado = signal('');
 
   constructor() {
     this.api.listar().subscribe({
@@ -106,6 +107,14 @@ export class PaginaReserva {
       pedido.valor_fixo_reserva = this.valorFixoValido();
     }
     const id = this.idExistente();
+    const jaGuardado = this.jaGuardado().trim();
+    if (!id && jaGuardado) {
+      if (!PADRAO_VALOR.test(jaGuardado)) {
+        this.erro.set('Valor já guardado inválido. Use só números, ex.: 4000,00.');
+        return;
+      }
+      pedido.ja_guardado = valorParaApi(jaGuardado);
+    }
     try {
       const salvo = await firstValueFrom(
         id ? this.api.editar(id, pedido) : this.api.criar({ ...pedido, tipo: 'reserva_emergencia' }),
