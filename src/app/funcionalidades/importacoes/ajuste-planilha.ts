@@ -93,6 +93,11 @@ export class AjustePlanilha {
     }));
   }
 
+  /** Coluna escolhida num campo de coluna (o template percorre os campos pelo nome). */
+  protected valorColuna(bloco: BlocoPlanilha, campo: string): string | null {
+    return bloco[campo as CampoColuna];
+  }
+
   protected escolherAba(nome: string): void {
     this.mapeamento.update((m) => ({ ...m, aba_exemplo: nome }));
   }

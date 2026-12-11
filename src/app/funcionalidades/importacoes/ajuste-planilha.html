@@ -42,7 +42,7 @@
           (change)="escolherAba($any($event.target).value)"
         >
           @for (aba of p.abas; track aba.nome) {
-            <option [value]="aba.nome" [selected]="aba.nome === abaExemplo()?.nome">{{ aba.nome }}</option>
+            <option [value]="aba.nome" [selected]="aba.nome === abaExemplo().nome">{{ aba.nome }}</option>
           }
         </select>
       </label>
@@ -126,9 +126,9 @@
                 class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
                 (change)="mudarColuna(i, $any(campo), $any($event.target).value)"
               >
-                <option value="" [selected]="!bloco[$any(campo)]">Escolha…</option>
+                <option value="" [selected]="!valorColuna(bloco, campo)">Escolha…</option>
                 @for (c of colunas; track c.letra) {
-                  <option [value]="c.letra" [selected]="c.letra === bloco[$any(campo)]">{{ c.rotulo }}</option>
+                  <option [value]="c.letra" [selected]="c.letra === valorColuna(bloco, campo)">{{ c.rotulo }}</option>
                 }
               </select>
             </label>
@@ -206,9 +206,9 @@
               class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
               (change)="mudarColuna(i, $any(campo), $any($event.target).value)"
             >
-              <option value="" [selected]="!bloco[$any(campo)]">Nenhuma</option>
+              <option value="" [selected]="!valorColuna(bloco, campo)">Nenhuma</option>
               @for (c of colunas; track c.letra) {
-                <option [value]="c.letra" [selected]="c.letra === bloco[$any(campo)]">{{ c.rotulo }}</option>
+                <option [value]="c.letra" [selected]="c.letra === valorColuna(bloco, campo)">{{ c.rotulo }}</option>
               }
             </select>
           </label>
