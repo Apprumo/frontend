@@ -58,6 +58,72 @@ export type CorrecaoLinha = Partial<
   Pick<LinhaImportada, 'data' | 'descricao' | 'valor' | 'vira' | 'categoria' | 'categoria_nome' | 'investimento' | 'selecionada' | 'compartilhamento'>
 >;
 
+/** Como ler um bloco de linhas da aba (backend: `services/mapeamento.py`). Colunas em letra. */
+export type TipoBloco = 'saida' | 'entrada' | 'sinal' | 'coluna' | 'colunas_separadas';
+export type DataBloco = 'coluna' | 'aba' | 'fixa';
+
+export type BlocoPlanilha = {
+  linha_cabecalho: number;
+  coluna_descricao: string;
+  tipo: TipoBloco;
+  coluna_valor: string | null;
+  coluna_entrada: string | null;
+  coluna_saida: string | null;
+  coluna_tipo: string | null;
+  data: DataBloco;
+  coluna_data: string | null;
+  mes_fixo: string | null;
+  coluna_categoria: string | null;
+  coluna_forma: string | null;
+  coluna_parcela: string | null;
+  parar_em: string;
+  marcar: boolean;
+  so_abas_parecidas: boolean;
+  /** Preenchido pela API a partir da aba de exemplo. */
+  cabecalhos?: Record<string, string>;
+};
+
+export type MapeamentoPlanilha = {
+  aba_exemplo: string;
+  ignorar_abas: string[];
+  ano: number | null;
+  blocos: BlocoPlanilha[];
+};
+
+export type ModeloPlanilha = {
+  id: string;
+  nome: string;
+  mapeamento: MapeamentoPlanilha;
+  criado_em: string;
+  atualizado_em: string | null;
+};
+
+export type ResultadoPlanilha = {
+  quantidade: number;
+  marcadas: number;
+  exemplos: {
+    aba: string | null;
+    data: string;
+    descricao: string;
+    valor: string;
+    entrada: boolean;
+    marcar: boolean;
+  }[];
+};
+
+/** `usando`: como o arquivo seria lido — sozinho, por um modelo salvo ou pelo ajuste enviado. */
+export type PreviaPlanilha = {
+  mensagem: string;
+  abas: { nome: string; mes: number | null; total_linhas: number; linhas: string[][] }[];
+  ano: number | null;
+  sugestao: MapeamentoPlanilha;
+  modelo: ModeloPlanilha | null;
+  automatico: { quantidade: number; marcadas: number };
+  usando: 'automatico' | 'modelo' | 'ajuste';
+  mapeamento: MapeamentoPlanilha | null;
+  resultado: ResultadoPlanilha;
+};
+
 @Injectable({ providedIn: 'root' })
 export class ServicoImportacoes {
   private readonly http = inject(HttpClient);
@@ -75,6 +141,9 @@ export class ServicoImportacoes {
     periodoInicio: string;
     periodoFim: string;
     arquivo: File;
+    /** Só na planilha: como ler e, se quiser, salvar como modelo. */
+    mapeamento?: MapeamentoPlanilha | null;
+    nomeModelo?: string;
   }) {
     const corpo = new FormData();
     corpo.append('tipo', dados.tipo);
@@ -88,7 +157,35 @@ export class ServicoImportacoes {
       corpo.append('periodo_fim', dados.periodoFim);
     }
     corpo.append('arquivo', dados.arquivo);
+    if (dados.mapeamento) {
+      corpo.append('mapeamento', JSON.stringify(dados.mapeamento));
+      if (dados.nomeModelo) {
+        corpo.append('salvar_modelo', 'true');
+        corpo.append('nome_modelo', dados.nomeModelo);
+      }
+    }
     return this.http.post<Importacao>(this.url, corpo);
+  }
+
+  /** Abas, sugestão de colunas e quantos lançamentos saem. Não salva nada. */
+  previaPlanilha(arquivo: File, mapeamento?: MapeamentoPlanilha | null, semModelo = false) {
+    const corpo = new FormData();
+    corpo.append('arquivo', arquivo);
+    if (semModelo) {
+      corpo.append('sem_modelo', 'true');
+    }
+    if (mapeamento) {
+      corpo.append('mapeamento', JSON.stringify(mapeamento));
+    }
+    return this.http.post<PreviaPlanilha>(`${this.url}previa-planilha/`, corpo);
+  }
+
+  modelos() {
+    return this.http.get<{ mensagem: string; modelos: ModeloPlanilha[] }>(`${this.url}modelos/`);
+  }
+
+  excluirModelo(id: string) {
+    return this.http.delete<{ mensagem: string }>(`${this.url}modelos/${id}/`);
   }
 
   obter(id: string) {

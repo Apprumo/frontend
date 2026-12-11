@@ -1,0 +1,263 @@
+@let m = mapeamento();
+@let p = previa();
+<div class="flex flex-col gap-4">
+  <section class="flex flex-col gap-2" aria-labelledby="titulo-abas">
+    <h3 id="titulo-abas" class="text-sm font-medium">Abas para ler</h3>
+    <div class="flex flex-wrap gap-x-4 gap-y-1">
+      @for (aba of p.abas; track aba.nome) {
+        <label class="flex items-center gap-2 text-sm">
+          <input
+            type="checkbox"
+            class="size-4"
+            [checked]="!m.ignorar_abas.includes(aba.nome)"
+            (change)="alternarAba(aba.nome, $any($event.target).checked)"
+          />
+          {{ aba.nome }}
+        </label>
+      }
+    </div>
+    @if (usaMesDaAba()) {
+      <label class="flex max-w-xs flex-col gap-1 text-xs">
+        Ano das abas sem ano no nome
+        <input
+          hlmInput
+          type="number"
+          min="2000"
+          max="2100"
+          placeholder="Ex.: 2025"
+          [value]="m.ano ?? ''"
+          (change)="mudarAno($any($event.target).value)"
+        />
+      </label>
+    }
+  </section>
+
+  <section class="flex flex-col gap-2" aria-labelledby="titulo-previa">
+    <div class="flex flex-wrap items-end justify-between gap-2">
+      <h3 id="titulo-previa" class="text-sm font-medium">Começo da aba</h3>
+      <label class="flex items-center gap-2 text-xs">
+        Aba de exemplo
+        <select
+          class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+          (change)="escolherAba($any($event.target).value)"
+        >
+          @for (aba of p.abas; track aba.nome) {
+            <option [value]="aba.nome" [selected]="aba.nome === abaExemplo()?.nome">{{ aba.nome }}</option>
+          }
+        </select>
+      </label>
+    </div>
+    @if (abaExemplo(); as aba) {
+      <div class="max-h-80 overflow-auto rounded-2xl border">
+        <table class="w-full text-xs">
+          <thead class="bg-muted sticky top-0">
+            <tr>
+              <th class="px-2 py-1 text-left font-medium">#</th>
+              @for (letra of letras; track letra) {
+                <th class="px-2 py-1 text-left font-medium">{{ letra }}</th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (linha of aba.linhas; track $index) {
+              <tr class="border-t" [class.bg-secondary]="linhasCabecalho().has($index + 1)">
+                <td class="text-muted-foreground px-2 py-1">{{ $index + 1 }}</td>
+                @for (celula of linha; track $index) {
+                  <td class="max-w-40 truncate px-2 py-1" [title]="celula">{{ celula }}</td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted-foreground text-xs">
+        Linha destacada = cabeçalho de um bloco. Mostrando até 30 linhas de {{ aba.total_linhas }}.
+      </p>
+    }
+  </section>
+
+  @for (bloco of m.blocos; track $index; let i = $index) {
+    @let colunas = opcoesColunas(bloco);
+    <fieldset class="flex flex-col gap-3 rounded-2xl border p-3">
+      <legend class="px-1 text-sm font-medium">Bloco {{ i + 1 }}</legend>
+
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-xs">
+          Linha do cabeçalho
+          <input
+            hlmInput
+            type="number"
+            min="0"
+            [attr.aria-label]="'Linha do cabeçalho do bloco ' + (i + 1)"
+            [value]="bloco.linha_cabecalho"
+            (change)="mudarLinha(i, $any($event.target).value)"
+          />
+          <span class="text-muted-foreground">Os lançamentos começam na linha de baixo. 0 = sem cabeçalho.</span>
+        </label>
+        <label class="flex flex-col gap-1 text-xs">
+          Coluna da descrição
+          <select
+            class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+            (change)="mudarColuna(i, 'coluna_descricao', $any($event.target).value)"
+          >
+            @for (c of colunas; track c.letra) {
+              <option [value]="c.letra" [selected]="c.letra === bloco.coluna_descricao">{{ c.rotulo }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-1 text-xs sm:col-span-2">
+          O que é cada linha
+          <select
+            class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+            (change)="mudar(i, 'tipo', $any($event.target).value)"
+          >
+            @for (o of opcoesTipo; track o.id) {
+              <option [value]="o.id" [selected]="o.id === bloco.tipo">{{ o.rotulo }}</option>
+            }
+          </select>
+        </label>
+
+        @if (bloco.tipo === 'colunas_separadas') {
+          @for (campo of ['coluna_entrada', 'coluna_saida']; track campo) {
+            <label class="flex flex-col gap-1 text-xs">
+              {{ campo === 'coluna_entrada' ? 'Coluna de entrada' : 'Coluna de saída' }}
+              <select
+                class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+                (change)="mudarColuna(i, $any(campo), $any($event.target).value)"
+              >
+                <option value="" [selected]="!bloco[$any(campo)]">Escolha…</option>
+                @for (c of colunas; track c.letra) {
+                  <option [value]="c.letra" [selected]="c.letra === bloco[$any(campo)]">{{ c.rotulo }}</option>
+                }
+              </select>
+            </label>
+          }
+        } @else {
+          <label class="flex flex-col gap-1 text-xs">
+            Coluna do valor
+            <select
+              class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+              (change)="mudarColuna(i, 'coluna_valor', $any($event.target).value)"
+            >
+              <option value="" [selected]="!bloco.coluna_valor">Escolha…</option>
+              @for (c of colunas; track c.letra) {
+                <option [value]="c.letra" [selected]="c.letra === bloco.coluna_valor">{{ c.rotulo }}</option>
+              }
+            </select>
+          </label>
+          @if (bloco.tipo === 'coluna') {
+            <label class="flex flex-col gap-1 text-xs">
+              Coluna que diz entrada ou saída
+              <select
+                class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+                (change)="mudarColuna(i, 'coluna_tipo', $any($event.target).value)"
+              >
+                <option value="" [selected]="!bloco.coluna_tipo">Escolha…</option>
+                @for (c of colunas; track c.letra) {
+                  <option [value]="c.letra" [selected]="c.letra === bloco.coluna_tipo">{{ c.rotulo }}</option>
+                }
+              </select>
+            </label>
+          }
+        }
+
+        <label class="flex flex-col gap-1 text-xs">
+          De onde vem a data
+          <select
+            class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+            (change)="mudar(i, 'data', $any($event.target).value)"
+          >
+            @for (o of opcoesData; track o.id) {
+              <option [value]="o.id" [selected]="o.id === bloco.data">{{ o.rotulo }}</option>
+            }
+          </select>
+        </label>
+        @if (bloco.data === 'coluna') {
+          <label class="flex flex-col gap-1 text-xs">
+            Coluna da data
+            <select
+              class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+              (change)="mudarColuna(i, 'coluna_data', $any($event.target).value)"
+            >
+              <option value="" [selected]="!bloco.coluna_data">Escolha…</option>
+              @for (c of colunas; track c.letra) {
+                <option [value]="c.letra" [selected]="c.letra === bloco.coluna_data">{{ c.rotulo }}</option>
+              }
+            </select>
+          </label>
+        } @else if (bloco.data === 'fixa') {
+          <label class="flex flex-col gap-1 text-xs">
+            Mês
+            <input
+              hlmInput
+              type="month"
+              [value]="bloco.mes_fixo ?? ''"
+              (change)="mudar(i, 'mes_fixo', $any($event.target).value || null)"
+            />
+          </label>
+        }
+
+        @for (campo of ['coluna_categoria', 'coluna_forma', 'coluna_parcela']; track campo) {
+          <label class="flex flex-col gap-1 text-xs">
+            {{ campo === 'coluna_categoria' ? 'Coluna da categoria' : campo === 'coluna_forma' ? 'Coluna da forma (ex.: vale)' : 'Coluna da parcela (ex.: 5/10)' }}
+            <span class="text-muted-foreground">(opcional)</span>
+            <select
+              class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm"
+              (change)="mudarColuna(i, $any(campo), $any($event.target).value)"
+            >
+              <option value="" [selected]="!bloco[$any(campo)]">Nenhuma</option>
+              @for (c of colunas; track c.letra) {
+                <option [value]="c.letra" [selected]="c.letra === bloco[$any(campo)]">{{ c.rotulo }}</option>
+              }
+            </select>
+          </label>
+        }
+
+        <label class="flex flex-col gap-1 text-xs">
+          Parar de ler na linha que começa com
+          <input
+            hlmInput
+            placeholder="Ex.: Total (vazio = até o fim)"
+            [value]="bloco.parar_em"
+            (change)="mudar(i, 'parar_em', $any($event.target).value)"
+          />
+        </label>
+      </div>
+
+      <div class="flex flex-col gap-1 text-sm">
+        <label class="flex items-center gap-2">
+          <input
+            type="checkbox"
+            class="size-4"
+            [checked]="bloco.so_abas_parecidas"
+            (change)="mudar(i, 'so_abas_parecidas', $any($event.target).checked)"
+          />
+          Só nas abas com o mesmo cabeçalho da aba de exemplo
+        </label>
+        <label class="flex items-center gap-2">
+          <input
+            type="checkbox"
+            class="size-4"
+            [checked]="bloco.marcar"
+            (change)="mudar(i, 'marcar', $any($event.target).checked)"
+          />
+          Vem marcado na revisão
+        </label>
+      </div>
+
+      @if (m.blocos.length > 1) {
+        <div class="flex justify-end">
+          <button hlmBtn size="sm" variant="ghost" type="button" (click)="removerBloco(i)">Remover bloco</button>
+        </div>
+      }
+    </fieldset>
+  }
+
+  <div class="flex flex-wrap justify-between gap-2">
+    <button hlmBtn size="sm" variant="outline" type="button" (click)="adicionarBloco()">
+      Adicionar bloco (ex.: ganhos ao lado)
+    </button>
+    <button hlmBtn size="sm" type="button" [disabled]="ocupado()" (click)="verResultado.emit()">Ver resultado</button>
+  </div>
+</div>

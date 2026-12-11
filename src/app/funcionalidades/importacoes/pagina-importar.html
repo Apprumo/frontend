@@ -26,7 +26,11 @@
             Cada aba precisa de colunas de <strong>data</strong>, <strong>descrição</strong> e <strong>valor</strong>.
             Se tiver colunas de <strong>categoria</strong>, <strong>tipo</strong> (entrada/saída) ou <strong>forma</strong>
             (ex.: “vale”), elas ajudam na classificação. Categorias que não existem são criadas ao confirmar.
+            Também vale uma aba por mês (“Janeiro”, “Fevereiro 2026”) com blocos “Despesa” e “Ganhos”:
+            os lançamentos entram no dia 1 do mês, e o ano sai do nome da aba ou do arquivo.
+            Se o seu jeito for outro, depois de escolher o arquivo é só mostrar as colunas em “Ajustar colunas”.
           </p>
+          <a class="text-xs font-medium underline" href="/planilha-exemplo-apprumo.xlsx" download>Baixar planilha de exemplo</a>
         </div>
       } @else {
       <label class="flex flex-col gap-1 text-sm font-medium">
@@ -93,6 +97,107 @@
         <input type="file" class="sr-only" [attr.accept]="tipo() === 'planilha' ? '.xlsx,.csv' : '.ofx,.qfx,.csv,.txt,.pdf'" (change)="escolherArquivo($any($event.target).files)" />
       </label>
 
+      @if (tipo() === 'planilha') {
+        @if (lendoPrevia()) {
+          <p class="text-muted-foreground text-sm" role="status">Lendo a planilha…</p>
+        }
+        @if (previa(); as p) {
+          <section class="flex flex-col gap-3 rounded-2xl border p-3" aria-label="Como a planilha vai ser lida">
+            <p class="text-sm">
+              @if (p.usando === 'modelo') {
+                Reconhecemos pelo seu modelo “{{ p.modelo?.nome }}”:
+              } @else if (p.usando === 'ajuste') {
+                Com o seu ajuste:
+              } @else if (p.resultado.quantidade > 0) {
+                Lemos sozinhos:
+              } @else {
+                Não reconhecemos o jeito desta planilha. Mostre abaixo como ler: a linha do cabeçalho e as colunas.
+              }
+              @if (p.resultado.quantidade > 0) {
+                <strong>{{ p.resultado.quantidade }}</strong> lançamento(s), {{ p.resultado.marcadas }} já marcado(s) para importar.
+              } @else if (p.usando !== 'automatico') {
+                nenhum lançamento. Confira a linha do cabeçalho e as colunas.
+              }
+            </p>
+            @if (resultadoDesatualizado()) {
+              <p class="text-muted-foreground text-xs" role="status">Você mudou o ajuste: clique em “Ver resultado” para conferir.</p>
+            }
+
+            @if (p.resultado.exemplos.length > 0) {
+              <div class="max-h-72 overflow-auto rounded-2xl border">
+                <table class="w-full text-xs">
+                  <caption class="sr-only">Primeiros lançamentos lidos</caption>
+                  <thead class="bg-muted sticky top-0">
+                    <tr>
+                      <th class="px-2 py-1 text-left font-medium">Data</th>
+                      <th class="px-2 py-1 text-left font-medium">Descrição</th>
+                      <th class="px-2 py-1 text-left font-medium">Aba</th>
+                      <th class="px-2 py-1 text-left font-medium">Vira</th>
+                      <th class="px-2 py-1 text-right font-medium">Valor</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (l of p.resultado.exemplos; track $index) {
+                      <tr class="border-t" [class.text-muted-foreground]="!l.marcar">
+                        <td class="px-2 py-1">{{ dataCurta(l.data) }}</td>
+                        <td class="px-2 py-1">{{ l.descricao }}</td>
+                        <td class="px-2 py-1">{{ l.aba ?? '—' }}</td>
+                        <td class="px-2 py-1">{{ l.entrada ? 'Renda' : 'Despesa' }}{{ l.marcar ? '' : ' (desmarcado)' }}</td>
+                        <td class="apprumo-dinheiro px-2 py-1 text-right">{{ l.valor | dinheiro }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              @if (p.resultado.quantidade > p.resultado.exemplos.length) {
+                <p class="text-muted-foreground text-xs">Mostrando os {{ p.resultado.exemplos.length }} primeiros. Na revisão você vê e corrige todos.</p>
+              }
+            }
+
+            @if (ajustando()) {
+              @if (ajuste(); as a) {
+                <app-ajuste-planilha
+                  [previa]="p"
+                  [mapeamento]="a"
+                  (mapeamentoChange)="ajuste.set($event)"
+                  [ocupado]="lendoPrevia()"
+                  (verResultado)="verResultado()"
+                />
+              }
+              <div class="flex flex-col gap-2 text-sm">
+                <label class="flex items-center gap-2">
+                  <input type="checkbox" class="size-4" [checked]="salvarModelo()" (change)="salvarModelo.set($any($event.target).checked)" />
+                  Salvar como modelo para as próximas planilhas iguais
+                </label>
+                @if (salvarModelo()) {
+                  <input
+                    hlmInput
+                    class="max-w-xs"
+                    maxlength="60"
+                    aria-label="Nome do modelo"
+                    placeholder="Ex.: Minha planilha da casa"
+                    [value]="nomeModelo()"
+                    (input)="nomeModelo.set($any($event.target).value)"
+                  />
+                }
+              </div>
+              @if (p.automatico.quantidade > 0) {
+                <div>
+                  <button hlmBtn size="sm" variant="ghost" type="button" (click)="lerSozinho()">Voltar para a leitura automática</button>
+                </div>
+              }
+            } @else {
+              <div class="flex flex-wrap gap-2">
+                <button hlmBtn size="sm" variant="outline" type="button" (click)="abrirAjuste()">Ajustar colunas</button>
+                @if (p.usando === 'modelo') {
+                  <button hlmBtn size="sm" variant="ghost" type="button" (click)="lerSozinho()">Não usar o modelo</button>
+                }
+              </div>
+            }
+          </section>
+        }
+      }
+
       @if (erro(); as mensagem) {
         <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
       }
@@ -107,6 +212,20 @@
       <p class="text-muted-foreground">Na revisão tudo vem marcado; desmarque o que não quiser e corrija o que precisar.</p>
       <p class="text-muted-foreground">O que já foi lançado não é criado de novo: contas a pagar e parcelas são conciliadas.</p>
       <p class="text-muted-foreground">Planilha: entradas viram renda extra e saídas viram despesa à vista do dia, com a categoria da planilha. Vale vira “no vale”.</p>
+      @if (modelos().length > 0) {
+        <h2 class="mt-2 font-semibold">Seus modelos de planilha</h2>
+        <ul class="flex flex-col gap-1" aria-label="Modelos de planilha">
+          @for (m of modelos(); track m.id) {
+            <li class="flex items-center justify-between gap-2">
+              <span class="truncate">{{ m.nome }}</span>
+              <button hlmBtn size="sm" variant="ghost" type="button" [attr.aria-label]="'Excluir modelo ' + m.nome" (click)="excluirModelo(m)">
+                Excluir
+              </button>
+            </li>
+          }
+        </ul>
+        <p class="text-muted-foreground text-xs">Quando o cabeçalho da planilha bate com um modelo, ele é usado sozinho.</p>
+      }
     </aside>
   </div>
 
