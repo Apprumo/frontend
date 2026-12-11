@@ -15,12 +15,22 @@ export type Vira =
   | 'concilia_renda'
   | 'pagar_fatura'
   | 'investimento'
+  | 'aporte_objetivo'
+  | 'resgate_objetivo'
   | 'compra'
   | 'concilia_parcela'
   | 'estorno'
   | 'pagamento_fatura'
   | 'ignorar';
-export type SituacaoLinha = 'novo' | 'ja_lancado' | 'concilia' | 'paga_fatura' | 'carteira' | 'estorno' | 'fora';
+export type SituacaoLinha =
+  | 'novo'
+  | 'ja_lancado'
+  | 'concilia'
+  | 'paga_fatura'
+  | 'carteira'
+  | 'objetivo'
+  | 'estorno'
+  | 'fora';
 
 export type LinhaImportada = {
   indice: number;
@@ -34,7 +44,13 @@ export type LinhaImportada = {
   /** Planilha: categoria escrita no arquivo que ainda não existe; é criada ao confirmar. */
   categoria_nome: string | null;
   investimento: string | null;
+  /** Caixinha (objetivo) de um aporte/resgate de RDB identificado no extrato. */
+  objetivo: string | null;
   compartilhamento: PedidoCompartilhamento | null;
+  /** Nome curto para a tabela (ex.: Pix). Nulo = usa a descrição completa. */
+  nome: string | null;
+  /** Compra parcelada identificada na fatura, ainda não lançada. */
+  parcela: { numero: number; total: number } | null;
 };
 
 export type Importacao = {
@@ -55,7 +71,7 @@ export type Importacao = {
 };
 
 export type CorrecaoLinha = Partial<
-  Pick<LinhaImportada, 'data' | 'descricao' | 'valor' | 'vira' | 'categoria' | 'categoria_nome' | 'investimento' | 'selecionada' | 'compartilhamento'>
+  Pick<LinhaImportada, 'data' | 'descricao' | 'valor' | 'vira' | 'categoria' | 'categoria_nome' | 'investimento' | 'objetivo' | 'selecionada' | 'compartilhamento'>
 >;
 
 /** Como ler um bloco de linhas da aba (backend: `services/mapeamento.py`). Colunas em letra. */
@@ -217,10 +233,13 @@ export const ROTULO_VIRA: Record<Vira, string> = {
   despesa_vale: 'Despesa no vale',
   renda_vale: 'Renda no vale',
   concilia_despesa: 'Paga a conta lançada',
-  renda: 'Renda extra',
+  // Renomeado de "Renda extra": nem toda entrada aqui é trabalho ou serviço prestado.
+  renda: 'Outras entradas',
   concilia_renda: 'Renda já lançada',
   pagar_fatura: 'Paga a fatura',
   investimento: 'Aporte na carteira',
+  aporte_objetivo: 'Aporte na caixinha (RDB)',
+  resgate_objetivo: 'Resgate da caixinha (RDB)',
   compra: 'Compra no cartão',
   concilia_parcela: 'Parcela já lançada',
   estorno: 'Estorno (abate a fatura)',
@@ -234,13 +253,14 @@ export const ROTULO_SITUACAO_LINHA: Record<SituacaoLinha, string> = {
   concilia: 'Já lançado · concilia',
   paga_fatura: 'Paga a fatura',
   carteira: 'Vai para a carteira',
+  objetivo: 'Vai para a caixinha',
   estorno: 'Estorno',
   fora: 'Fora da importação',
 };
 
 /** O que dá para escolher no "Corrigir" (a API recusa o resto). */
 export const OPCOES_VIRA: Record<TipoImportacao, Vira[]> = {
-  conta: ['despesa', 'renda', 'investimento', 'ignorar'],
+  conta: ['despesa', 'renda', 'investimento', 'aporte_objetivo', 'resgate_objetivo', 'ignorar'],
   fatura: ['compra', 'estorno', 'pagamento_fatura', 'ignorar'],
   planilha: ['despesa', 'despesa_vale', 'renda', 'renda_vale', 'ignorar'],
 };

@@ -35,7 +35,7 @@ export type Movimentacao = {
   tipo: 'aporte' | 'resgate';
   valor: string;
   data: string;
-  origem: 'manual' | 'guardar_todo_mes' | 'exclusao' | 'saldo_inicial';
+  origem: 'manual' | 'guardar_todo_mes' | 'exclusao' | 'saldo_inicial' | 'importacao';
 };
 
 export type ObjetivoComHistorico = Objetivo & { mensagem: string; historico: Movimentacao[] };

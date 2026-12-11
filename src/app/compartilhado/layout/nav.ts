@@ -60,7 +60,8 @@ export const itensNavMvp: ItemNav[] = [
   { rotulo: 'Investimentos', rota: '/investimentos', icone: 'lucideChartLine' },
   { rotulo: 'Amigos', rota: '/amigos', icone: 'lucideUsers' },
   { rotulo: 'Contas bancárias', rota: '/contas', icone: 'lucideLandmark' },
-  { rotulo: 'Importar extrato', rota: '/importar', icone: 'lucideUpload' },
+  // Renomeado de "Importar extrato": a tela também importa fatura e planilha.
+  { rotulo: 'Importar movimentações', rota: '/importar', icone: 'lucideUpload' },
 ];
 
 /** Módulos que ainda não existem (nenhum depois da Fase 5). */
@@ -108,8 +109,8 @@ export const atalhosNovo: (ItemNav & { descricao: string; parametros?: Record<st
     icone: 'lucideChartLine',
   },
   {
-    rotulo: 'Importar extrato',
-    descricao: 'OFX ou CSV do banco ou da fatura',
+    rotulo: 'Importar movimentações',
+    descricao: 'Extrato, fatura ou planilha',
     rota: '/importar',
     icone: 'lucideUpload',
   },

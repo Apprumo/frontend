@@ -13,6 +13,7 @@ import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Categoria, ServicoCategoria } from '../financeiro/categorias.service';
 import { PADRAO_VALOR, valorParaApi, valorParaCampo } from '../financeiro/rotulos';
 import { Ativo, ServicoInvestimento } from '../investimentos/investimentos.service';
+import { Objetivo, ServicoObjetivo } from '../objetivos/objetivos.service';
 import {
   Importacao,
   LinhaImportada,
@@ -33,6 +34,8 @@ type Edicao = {
   /** Categoria nova vinda da planilha (criada ao confirmar). */
   categoria_nome: string;
   investimento: string;
+  /** Caixinha (objetivo) de um aporte/resgate de RDB. */
+  objetivo: string;
 };
 
 const NOVA = '__nova__';
@@ -48,6 +51,7 @@ export class PaginaRevisar {
   private readonly api = inject(ServicoImportacoes);
   private readonly categoriasApi = inject(ServicoCategoria);
   private readonly investimentosApi = inject(ServicoInvestimento);
+  private readonly objetivosApi = inject(ServicoObjetivo);
   private readonly rota = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -59,6 +63,7 @@ export class PaginaRevisar {
   protected readonly importacao = signal<Importacao | null>(null);
   protected readonly categorias = signal<Categoria[]>([]);
   protected readonly ativos = signal<Ativo[]>([]);
+  protected readonly objetivos = signal<Objetivo[]>([]);
   protected readonly erro = signal<string | null>(null);
   protected readonly errosLinhas = signal<Record<string, string>>({});
   protected readonly resultado = signal<string | null>(null);
@@ -90,6 +95,11 @@ export class PaginaRevisar {
   protected readonly precisaCategoria = computed(
     () => this.ehDespesa() || this.edicao()?.vira === 'despesa_vale',
   );
+  /** RDB identificado no extrato: pede qual caixinha recebe o aporte/resgate. */
+  protected readonly ehObjetivo = computed(() => {
+    const vira = this.edicao()?.vira;
+    return vira === 'aporte_objetivo' || vira === 'resgate_objetivo';
+  });
 
   constructor() {
     this.api.obter(this.id).subscribe({
@@ -99,6 +109,10 @@ export class PaginaRevisar {
     this.categoriasApi.listar().subscribe({ next: (l) => this.categorias.set(l), error: () => undefined });
     this.investimentosApi.listar().subscribe({
       next: (r) => this.ativos.set(r.investimentos),
+      error: () => undefined,
+    });
+    this.objetivosApi.listar().subscribe({
+      next: (r) => this.objetivos.set(r.objetivos),
       error: () => undefined,
     });
   }
@@ -124,6 +138,28 @@ export class PaginaRevisar {
     void this.atualizar(firstValueFrom(this.api.marcarTodas(this.id, selecionada)));
   }
 
+  /** Trocar a categoria direto na linha da tabela, sem abrir "Corrigir". */
+  protected mudarCategoriaLinha(linha: LinhaImportada, categoriaId: string): void {
+    void this.atualizar(
+      firstValueFrom(
+        this.api.corrigir(this.id, linha.indice, {
+          categoria: categoriaId || null,
+          categoria_nome: categoriaId ? null : linha.categoria_nome,
+        }),
+      ),
+    );
+  }
+
+  /** Se a linha precisa de categoria (despesa/compra/estorno/vale) para ser importada. */
+  protected precisaCategoriaLinha(linha: LinhaImportada): boolean {
+    return (
+      linha.vira === 'despesa' ||
+      linha.vira === 'compra' ||
+      linha.vira === 'estorno' ||
+      linha.vira === 'despesa_vale'
+    );
+  }
+
   protected abrirCorrecao(linha: LinhaImportada): void {
     this.erroEdicao.set(null);
     this.edicao.set({
@@ -135,6 +171,7 @@ export class PaginaRevisar {
       categoria: linha.categoria ?? '',
       categoria_nome: linha.categoria_nome ?? '',
       investimento: linha.investimento ?? '',
+      objetivo: linha.objetivo ?? '',
     });
     this.divisao.set(linha.compartilhamento);
   }
@@ -172,6 +209,7 @@ export class PaginaRevisar {
           categoria: e.categoria || null,
           categoria_nome: e.categoria ? null : e.categoria_nome || null,
           investimento: e.investimento || null,
+          objetivo: e.objetivo || null,
           compartilhamento: this.ehDespesa() ? divisao : null,
           selecionada: true,
         }),

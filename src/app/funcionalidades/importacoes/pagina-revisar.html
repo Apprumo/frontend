@@ -54,11 +54,14 @@
             @for (linha of i.linhas ?? []; track linha.indice) {
               <tr [class.opacity-60]="!linha.selecionada">
                 <td class="px-3 py-2">
-                  <input type="checkbox" class="accent-primary size-4" [checked]="linha.selecionada" [disabled]="linha.situacao === 'ja_lancado' || linha.situacao === 'fora'" [attr.aria-label]="'Importar ' + linha.descricao" (change)="alternarLinha(linha)" />
+                  <input type="checkbox" class="accent-primary size-4" [checked]="linha.selecionada" [disabled]="linha.situacao === 'ja_lancado' || linha.situacao === 'fora' || linha.situacao === 'paga_fatura'" [attr.aria-label]="'Importar ' + (linha.nome ?? linha.descricao)" (change)="alternarLinha(linha)" />
                 </td>
                 <td class="px-3 py-2 whitespace-nowrap">{{ diaEMes(linha.data) }}</td>
-                <td class="px-3 py-2">
-                  {{ linha.descricao }}
+                <td class="px-3 py-2" [title]="linha.nome ? linha.descricao : ''">
+                  {{ linha.nome ?? linha.descricao }}
+                  @if (linha.parcela; as p) {
+                    <span class="bg-muted ml-1 rounded-md px-2 py-0.5 text-xs">parcela {{ p.numero }}/{{ p.total }}</span>
+                  }
                   @if (linha.compartilhamento) {
                     <span class="bg-muted ml-1 rounded-md px-2 py-0.5 text-xs">compartilhada</span>
                   }
@@ -69,10 +72,23 @@
                 <td class="apprumo-dinheiro px-3 py-2 text-right">{{ linha.valor | dinheiro }}</td>
                 <td class="px-3 py-2">{{ rotuloVira[linha.vira] }}</td>
                 <td class="px-3 py-2">
-                  @if (linha.categoria) {
+                  @if (precisaCategoriaLinha(linha) && linha.situacao !== 'fora' && linha.situacao !== 'ja_lancado') {
+                    <select
+                      class="bg-input/50 h-8 rounded-2xl border border-transparent px-2 text-xs"
+                      [attr.aria-label]="'Categoria de ' + (linha.nome ?? linha.descricao)"
+                      (change)="mudarCategoriaLinha(linha, $any($event.target).value)"
+                    >
+                      @if (linha.categoria_nome) {
+                        <option value="" [selected]="!linha.categoria">Nova: {{ linha.categoria_nome }}</option>
+                      } @else {
+                        <option value="" [selected]="!linha.categoria">Escolha…</option>
+                      }
+                      @for (c of categorias(); track c.id) {
+                        <option [value]="c.id" [selected]="c.id === linha.categoria">{{ c.nome }}</option>
+                      }
+                    </select>
+                  } @else if (linha.categoria) {
                     {{ nomeCategoria().get(linha.categoria) ?? '—' }}
-                  } @else if (linha.categoria_nome) {
-                    Nova: {{ linha.categoria_nome }}
                   } @else {
                     —
                   }
@@ -80,7 +96,7 @@
                 <td class="px-3 py-2 text-xs">{{ rotuloSituacao[linha.situacao] }}</td>
                 <td class="px-3 py-2">
                   @if (linha.situacao !== 'fora') {
-                    <button hlmBtn size="sm" variant="ghost" type="button" (click)="abrirCorrecao(linha)">Corrigir</button>
+                    <button hlmBtn size="sm" variant="outline" type="button" (click)="abrirCorrecao(linha)">Corrigir</button>
                   }
                 </td>
               </tr>
@@ -135,6 +151,20 @@
             <option [value]="a.id" [selected]="a.id === e.investimento">{{ a.nome }}</option>
           }
         </select>
+      </label>
+    }
+    @if (ehObjetivo()) {
+      <label class="flex flex-col gap-1 text-sm font-medium">
+        Caixinha (objetivo)
+        <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="mudar('objetivo', $any($event.target).value)">
+          <option value="" [selected]="!e.objetivo">Escolha…</option>
+          @for (o of objetivos(); track o.id) {
+            <option [value]="o.id" [selected]="o.id === e.objetivo">{{ o.nome }}</option>
+          }
+        </select>
+        @if (objetivos().length === 0) {
+          <span class="text-muted-foreground text-xs">Nenhuma caixinha cadastrada ainda em Objetivos.</span>
+        }
       </label>
     }
     @if (ehDespesa()) {

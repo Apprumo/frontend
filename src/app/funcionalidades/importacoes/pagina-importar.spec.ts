@@ -148,7 +148,7 @@ describe('PaginaImportar — planilha', () => {
     const nome = fixture.nativeElement.querySelector('input[aria-label="Nome do modelo"]') as HTMLInputElement;
     nome.value = 'Minhas contas';
     nome.dispatchEvent(new Event('input'));
-    botao(fixture, 'Ler planilha e revisar').click();
+    botao(fixture, 'Ler e revisar').click();
     const pedido = http.expectOne(`${API}/importacoes/`);
     const corpo = pedido.request.body as FormData;
     expect(corpo.get('tipo')).toBe('planilha');
