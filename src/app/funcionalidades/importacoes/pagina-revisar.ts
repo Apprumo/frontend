@@ -10,6 +10,7 @@ import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { PedidoCompartilhamento } from '../amigos/amigos.service';
 import { DivisaoCompartilhada } from '../amigos/divisao-compartilhada';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
+import { Cartao, ServicoCartao } from '../cartoes/cartoes.service';
 import { Categoria, ServicoCategoria } from '../financeiro/categorias.service';
 import { PADRAO_VALOR, valorParaApi, valorParaCampo } from '../financeiro/rotulos';
 import { Ativo, ServicoInvestimento } from '../investimentos/investimentos.service';
@@ -36,6 +37,10 @@ type Edicao = {
   investimento: string;
   /** Caixinha (objetivo) de um aporte/resgate de RDB. */
   objetivo: string;
+  /** Cartão da compra, só na planilha (fatura já tem o cartão da importação). */
+  cartao: string;
+  /** Quantidade de parcelas de uma compra no cartão. */
+  numeroParcelas: string;
 };
 
 const NOVA = '__nova__';
@@ -52,6 +57,7 @@ export class PaginaRevisar {
   private readonly categoriasApi = inject(ServicoCategoria);
   private readonly investimentosApi = inject(ServicoInvestimento);
   private readonly objetivosApi = inject(ServicoObjetivo);
+  private readonly cartoesApi = inject(ServicoCartao);
   private readonly rota = inject(ActivatedRoute);
   private readonly router = inject(Router);
 
@@ -64,6 +70,7 @@ export class PaginaRevisar {
   protected readonly categorias = signal<Categoria[]>([]);
   protected readonly ativos = signal<Ativo[]>([]);
   protected readonly objetivos = signal<Objetivo[]>([]);
+  protected readonly cartoes = signal<Cartao[]>([]);
   protected readonly erro = signal<string | null>(null);
   protected readonly errosLinhas = signal<Record<string, string>>({});
   protected readonly resultado = signal<string | null>(null);
@@ -100,6 +107,11 @@ export class PaginaRevisar {
     const vira = this.edicao()?.vira;
     return vira === 'aporte_objetivo' || vira === 'resgate_objetivo';
   });
+  /** Compra no cartão: pede quantas parcelas e, na planilha, qual cartão. */
+  protected readonly ehCompra = computed(() => this.edicao()?.vira === 'compra');
+  protected readonly ehCompraDaPlanilha = computed(
+    () => this.ehCompra() && this.importacao()?.tipo === 'planilha',
+  );
 
   constructor() {
     this.api.obter(this.id).subscribe({
@@ -115,6 +127,7 @@ export class PaginaRevisar {
       next: (r) => this.objetivos.set(r.objetivos),
       error: () => undefined,
     });
+    this.cartoesApi.listar().subscribe({ next: (l) => this.cartoes.set(l), error: () => undefined });
   }
 
   private async atualizar(pedido: Promise<Importacao>): Promise<boolean> {
@@ -172,6 +185,8 @@ export class PaginaRevisar {
       categoria_nome: linha.categoria_nome ?? '',
       investimento: linha.investimento ?? '',
       objetivo: linha.objetivo ?? '',
+      cartao: linha.cartao ?? '',
+      numeroParcelas: linha.numero_parcelas ? String(linha.numero_parcelas) : (linha.parcela?.total ? String(linha.parcela.total) : ''),
     });
     this.divisao.set(linha.compartilhamento);
   }
@@ -194,6 +209,11 @@ export class PaginaRevisar {
       this.erroEdicao.set('Informe o valor, ex.: 49,90.');
       return;
     }
+    const parcelas = e.numeroParcelas ? Number(e.numeroParcelas) : null;
+    if (parcelas !== null && (parcelas < 2 || parcelas > 48)) {
+      this.erroEdicao.set('O número de parcelas vai de 2 a 48 (1 parcela é "No cartão", sem parcelar).');
+      return;
+    }
     const divisao = this.divisao();
     if (divisao && divisao.amigos.length === 0) {
       this.erroEdicao.set('Escolha com quem dividir.');
@@ -210,6 +230,8 @@ export class PaginaRevisar {
           categoria_nome: e.categoria ? null : e.categoria_nome || null,
           investimento: e.investimento || null,
           objetivo: e.objetivo || null,
+          cartao: e.cartao || null,
+          numero_parcelas: e.numeroParcelas ? Number(e.numeroParcelas) : null,
           compartilhamento: this.ehDespesa() ? divisao : null,
           selecionada: true,
         }),

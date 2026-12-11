@@ -49,8 +49,12 @@ export type LinhaImportada = {
   compartilhamento: PedidoCompartilhamento | null;
   /** Nome curto para a tabela (ex.: Pix). Nulo = usa a descrição completa. */
   nome: string | null;
-  /** Compra parcelada identificada na fatura, ainda não lançada. */
+  /** Compra parcelada identificada na fatura ou na planilha, ainda não lançada. */
   parcela: { numero: number; total: number } | null;
+  /** Cartão escolhido ao corrigir uma linha da planilha para "Compra no cartão". */
+  cartao: string | null;
+  /** Quantidade de parcelas ao corrigir uma compra para parcelada. */
+  numero_parcelas: number | null;
 };
 
 export type Importacao = {
@@ -71,7 +75,21 @@ export type Importacao = {
 };
 
 export type CorrecaoLinha = Partial<
-  Pick<LinhaImportada, 'data' | 'descricao' | 'valor' | 'vira' | 'categoria' | 'categoria_nome' | 'investimento' | 'objetivo' | 'selecionada' | 'compartilhamento'>
+  Pick<
+    LinhaImportada,
+    | 'data'
+    | 'descricao'
+    | 'valor'
+    | 'vira'
+    | 'categoria'
+    | 'categoria_nome'
+    | 'investimento'
+    | 'objetivo'
+    | 'cartao'
+    | 'numero_parcelas'
+    | 'selecionada'
+    | 'compartilhamento'
+  >
 >;
 
 /** Como ler um bloco de linhas da aba (backend: `services/mapeamento.py`). Colunas em letra. */
@@ -262,5 +280,5 @@ export const ROTULO_SITUACAO_LINHA: Record<SituacaoLinha, string> = {
 export const OPCOES_VIRA: Record<TipoImportacao, Vira[]> = {
   conta: ['despesa', 'renda', 'investimento', 'aporte_objetivo', 'resgate_objetivo', 'ignorar'],
   fatura: ['compra', 'estorno', 'pagamento_fatura', 'ignorar'],
-  planilha: ['despesa', 'despesa_vale', 'renda', 'renda_vale', 'ignorar'],
+  planilha: ['despesa', 'despesa_vale', 'renda', 'renda_vale', 'compra', 'ignorar'],
 };

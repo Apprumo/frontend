@@ -2,9 +2,9 @@
   <header class="flex flex-col gap-1">
     <h1 class="text-2xl font-bold">Importar</h1>
     <ol class="text-muted-foreground flex gap-3 text-sm" aria-label="Etapas">
-      <li class="text-foreground font-medium">1 Enviar</li>
-      <li>2 Revisar e corrigir</li>
-      <li>3 Confirmar</li>
+      <li class="text-foreground font-medium">Enviar</li>
+      <li>Revisar e corrigir</li>
+      <li>Confirmar</li>
     </ol>
   </header>
 
@@ -35,7 +35,10 @@
       } @else {
       <label class="flex flex-col gap-1 text-sm font-medium">
         {{ tipo() === 'conta' ? 'Conta' : 'Cartão' }}
-        <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="origem.set($any($event.target).value)">
+        <select
+          class="bg-input/50 focus-visible:border-ring focus-visible:ring-ring/30 h-9 w-full rounded-3xl border border-transparent px-3 text-sm outline-none focus-visible:ring-3"
+          (change)="origem.set($any($event.target).value)"
+        >
           <option value="" [selected]="origem() === ''">Escolha…</option>
           @if (tipo() === 'conta') {
             @for (c of contas(); track c.id) {
@@ -76,7 +79,7 @@
         @if (modoPeriodo() === 'tudo') {
           <p class="text-muted-foreground text-xs">Importa tudo o que estiver na planilha.</p>
         } @else if (modoPeriodo() === 'mes') {
-          <input hlmInput type="month" class="max-w-xs" aria-label="Mês" [value]="mes()" (input)="mes.set($any($event.target).value)" />
+          <app-seletor-mes [(mes)]="mes" />
         } @else {
           <div class="flex flex-wrap gap-2">
             <label class="flex flex-col gap-1 text-xs">De <input hlmInput type="date" [value]="inicio()" (input)="inicio.set($any($event.target).value)" /></label>
@@ -201,9 +204,11 @@
       @if (erro(); as mensagem) {
         <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
       }
-      <div class="flex justify-end">
-        <button hlmBtn type="button" [disabled]="enviando()" (click)="enviar()">Ler e revisar</button>
-      </div>
+      @if (podeEnviar()) {
+        <div class="flex justify-end">
+          <button hlmBtn type="button" [disabled]="enviando()" (click)="enviar()">Ler e revisar</button>
+        </div>
+      }
     </section>
 
     <aside class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm" aria-label="Como funciona">

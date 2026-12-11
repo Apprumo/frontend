@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { diaEMes, mesAtual, mesValido } from '../../compartilhado/mes';
 import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
+import { SeletorMes } from '../../compartilhado/seletor-mes';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Cartao, ServicoCartao } from '../cartoes/cartoes.service';
 import { ContaBancaria, ServicoContas, textoFormatos } from '../contas/contas.service';
@@ -28,7 +29,7 @@ function ultimoDiaDo(mes: string): string {
 /** J29, etapa 1 — Enviar o extrato, a fatura ou a planilha do Excel. O arquivo é lido e descartado. */
 @Component({
   selector: 'app-pagina-importar',
-  imports: [RouterLink, HlmButtonImports, HlmInputImports, PipeDinheiro, AjustePlanilha],
+  imports: [RouterLink, HlmButtonImports, HlmInputImports, PipeDinheiro, AjustePlanilha, SeletorMes],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-importar.html',
 })
@@ -74,6 +75,26 @@ export class PaginaImportar {
   protected readonly salvarModelo = signal(false);
   readonly nomeModelo = signal('');
   protected readonly modelos = signal<ModeloPlanilha[]>([]);
+
+  /** Só mostra "Ler e revisar" quando tudo que é obrigatório para o tipo escolhido está preenchido. */
+  protected readonly podeEnviar = computed(() => {
+    if (this.tipo() !== 'planilha' && !this.origem()) {
+      return false;
+    }
+    if (this.modoPeriodo() === 'mes' && !mesValido(this.mes())) {
+      return false;
+    }
+    if (this.modoPeriodo() === 'datas' && (!this.inicio() || !this.fim())) {
+      return false;
+    }
+    if (!this.arquivo()) {
+      return false;
+    }
+    if (this.tipo() === 'planilha' && this.ajustando() && this.salvarModelo() && !this.nomeModelo().trim()) {
+      return false;
+    }
+    return true;
+  });
 
   constructor() {
     this.contasApi.listar().subscribe({ next: (r) => this.contas.set(r.contas), error: () => undefined });

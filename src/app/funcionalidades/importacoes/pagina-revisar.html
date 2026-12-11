@@ -2,9 +2,9 @@
   <header class="flex flex-col gap-1">
     <h1 class="text-2xl font-bold">Revisar importação</h1>
     <ol class="text-muted-foreground flex gap-3 text-sm" aria-label="Etapas">
-      <li>1 Enviar</li>
-      <li [class.text-foreground]="!resultado()" [class.font-medium]="!resultado()">2 Revisar e corrigir</li>
-      <li [class.text-foreground]="resultado()" [class.font-medium]="resultado()">3 Confirmar</li>
+      <li>Enviar</li>
+      <li [class.text-foreground]="!resultado()" [class.font-medium]="!resultado()">Revisar e corrigir</li>
+      <li [class.text-foreground]="resultado()" [class.font-medium]="resultado()">Confirmar</li>
     </ol>
   </header>
 
@@ -96,7 +96,7 @@
                 <td class="px-3 py-2 text-xs">{{ rotuloSituacao[linha.situacao] }}</td>
                 <td class="px-3 py-2">
                   @if (linha.situacao !== 'fora') {
-                    <button hlmBtn size="sm" variant="outline" type="button" (click)="abrirCorrecao(linha)">Corrigir</button>
+                    <button hlmBtn size="sm" variant="outline" class="hover:border-primary hover:text-primary" type="button" (click)="abrirCorrecao(linha)">Corrigir</button>
                   }
                 </td>
               </tr>
@@ -105,7 +105,7 @@
         </table>
       </div>
       <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
-        <button hlmBtn variant="ghost" type="button" (click)="descartar()">Descartar importação</button>
+        <button hlmBtn variant="destructive" type="button" (click)="descartar()">Descartar importação</button>
         <button hlmBtn type="button" [disabled]="confirmando()" (click)="confirmar()">Confirmar importação</button>
       </div>
     } @else if (!erro()) {
@@ -165,6 +165,26 @@
         @if (objetivos().length === 0) {
           <span class="text-muted-foreground text-xs">Nenhuma caixinha cadastrada ainda em Objetivos.</span>
         }
+      </label>
+    }
+    @if (ehCompraDaPlanilha()) {
+      <label class="flex flex-col gap-1 text-sm font-medium">
+        Cartão
+        <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="mudar('cartao', $any($event.target).value)">
+          <option value="" [selected]="!e.cartao">Escolha…</option>
+          @for (c of cartoes(); track c.id) {
+            <option [value]="c.id" [selected]="c.id === e.cartao">{{ c.nome }}</option>
+          }
+        </select>
+        @if (cartoes().length === 0) {
+          <span class="text-muted-foreground text-xs">Nenhum cartão cadastrado ainda em Cartões.</span>
+        }
+      </label>
+    }
+    @if (ehCompra()) {
+      <label class="flex flex-col gap-1 text-sm font-medium">
+        Parcelas
+        <input hlmInput type="number" min="2" max="48" placeholder="Deixe em branco se não for parcelado" [value]="e.numeroParcelas" (input)="mudar('numeroParcelas', $any($event.target).value)" />
       </label>
     }
     @if (ehDespesa()) {
