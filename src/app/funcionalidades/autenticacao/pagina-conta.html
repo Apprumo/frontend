@@ -1,5 +1,61 @@
-<div class="flex flex-1 flex-col gap-4 p-4">
-  <h1 class="text-2xl font-bold">Conta</h1>
-  <p class="text-sm">{{ nome() }}</p>
-  <p class="text-muted-foreground text-sm">{{ email() }}</p>
+<div class="flex flex-1 flex-col gap-4 p-4 md:max-w-md">
+  <h1 class="text-2xl font-bold">Dados da conta</h1>
+
+  @if (carregando()) {
+    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+  } @else {
+    <label
+      class="group relative flex size-20 cursor-pointer items-center justify-center self-start rounded-full outline-none"
+      aria-label="Trocar foto de perfil"
+    >
+      @if (fotoExibida(); as foto) {
+        <img [src]="foto" alt="" class="size-20 rounded-full object-cover" />
+      } @else {
+        <span class="bg-primary text-primary-foreground flex size-20 items-center justify-center rounded-full text-xl font-semibold">
+          @if (iniciais()) {
+            {{ iniciais() }}
+          } @else {
+            <ng-icon name="lucideUser" />
+          }
+        </span>
+      }
+      <span class="absolute inset-0 flex items-center justify-center rounded-full bg-black/0 text-xs font-medium text-transparent transition-colors group-hover:bg-black/40 group-hover:text-white">
+        Trocar
+      </span>
+      <input type="file" class="sr-only" accept="image/*" (change)="escolherFoto($any($event.target).files)" />
+    </label>
+    @if (fotoExibida()) {
+      <button hlmBtn variant="ghost" size="sm" type="button" class="self-start" (click)="removerFoto()">
+        Remover foto
+      </button>
+    }
+
+    <form [formRoot]="form" class="flex flex-col gap-3">
+      <hlm-field-group>
+        <hlm-field>
+          <label hlmFieldLabel for="nome">Nome</label>
+          <input hlmInput type="text" id="nome" autocomplete="name" [formField]="form.nome" />
+          @for (erro of form.nome().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        <hlm-field>
+          <label hlmFieldLabel for="email">E-mail</label>
+          <input hlmInput type="email" id="email" autocomplete="email" [formField]="form.email" />
+          @for (erro of form.email().errors(); track erro) {
+            <hlm-field-error [validator]="erro.kind">{{ erro.message }}</hlm-field-error>
+          }
+        </hlm-field>
+        @if (erro(); as mensagem) {
+          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        }
+        @if (sucesso(); as mensagem) {
+          <p class="text-sm" role="status">{{ mensagem }}</p>
+        }
+        <hlm-field>
+          <button hlmBtn type="submit" [disabled]="form().submitting()">Salvar</button>
+        </hlm-field>
+      </hlm-field-group>
+    </form>
+  }
 </div>

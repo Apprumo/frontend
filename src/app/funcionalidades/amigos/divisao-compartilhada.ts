@@ -135,10 +135,12 @@ export class DivisaoCompartilhada {
         });
       }
     });
-    // Partes já salvas (edição) aparecem nos campos.
+    // Partes já salvas (edição) aparecem nos campos. Só roda com partes de verdade: um
+    // objeto vazio (ex.: ao trocar para "valor" numa despesa nova) não pode dar `set`, senão
+    // o efeito lê e escreve o mesmo signal em loop e trava a aba (sem nenhuma chamada à API).
     effect(() => {
       const partes = this.pedido()?.partes;
-      if (partes && Object.keys(this.partesDigitadas()).length === 0) {
+      if (partes && Object.keys(partes).length > 0 && Object.keys(this.partesDigitadas()).length === 0) {
         this.partesDigitadas.set(
           Object.fromEntries(Object.entries(partes).map(([id, v]) => [id, valorParaCampo(v)])),
         );

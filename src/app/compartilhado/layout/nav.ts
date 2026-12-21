@@ -1,6 +1,7 @@
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   lucideBanknote,
+  lucideBell,
   lucideCalendar,
   lucideChartLine,
   lucideCreditCard,
@@ -39,6 +40,7 @@ export const iconesNav = provideIcons({
   lucidePalette,
   lucidePlus,
   lucideX,
+  lucideBell,
 });
 
 export { NgIcon };

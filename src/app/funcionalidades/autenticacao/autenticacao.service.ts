@@ -33,7 +33,16 @@ export type RespostaUsuario = {
   id: string;
   nome: string;
   email: string;
+  foto: string | null;
   criado_em: string;
+};
+
+/** Multipart: `foto` manda o arquivo; `remover_foto` tira a atual (ignorado se `foto` vier). */
+export type PedidoEditarUsuario = {
+  nome?: string;
+  email?: string;
+  foto?: File;
+  remover_foto?: boolean;
 };
 
 @Injectable({ providedIn: 'root' })
@@ -62,6 +71,22 @@ export class ServicoAutenticacao {
 
   consultarUsuario() {
     return this.http.get<RespostaUsuario>(`${ambiente.apiUrl}/auth/usuario/`);
+  }
+
+  editarUsuario(pedido: PedidoEditarUsuario) {
+    const corpo = new FormData();
+    if (pedido.nome !== undefined) {
+      corpo.set('nome', pedido.nome);
+    }
+    if (pedido.email !== undefined) {
+      corpo.set('email', pedido.email);
+    }
+    if (pedido.foto) {
+      corpo.set('foto', pedido.foto);
+    } else if (pedido.remover_foto) {
+      corpo.set('remover_foto', 'true');
+    }
+    return this.http.patch<RespostaUsuario>(`${ambiente.apiUrl}/auth/usuario/`, corpo);
   }
 
   sair() {

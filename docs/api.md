@@ -17,7 +17,7 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `POST /auth/recuperacao/confirmar/` — body: `token`, `nova_senha`; 204
 - `POST /auth/refresh/` — body: `refresh`; 200: `access`, `refresh`
 - `POST /auth/sair/` — body: `refresh`; 204
-- `GET /auth/usuario/` — Bearer; 200: `id`, `nome`, `email`, `criado_em`
+- `GET`/`PATCH /auth/usuario/` — Bearer; 200: `id`, `nome`, `email`, `foto` (URL ou `null`), `criado_em`. PATCH multipart: `nome`, `email`, `foto` (arquivo) e/ou `remover_foto` (bool) — todos opcionais (parcial)
 - `GET`/`PATCH /auth/usuario/aparencia/` — `modo`, `paleta`, `cor_primaria`, `cores_graficos` (`ServicoPreferencias`)
 - `GET`/`PATCH /auth/usuario/painel/` — `quadros`, `resumo`, `grafico_carteira` (`ServicoPreferencias.obterPainel`/`salvarPainel`; o PATCH manda só o que mudou)
 - `GET`/`POST /categorias/`; `GET`/`PATCH`/`DELETE /categorias/{id}/` — `id`, `nome`, `criado_em` (`ServicoCategoria`)
@@ -42,8 +42,9 @@ Canônico: backend `docs/api_rest.md` e `docs/jornadas.md`. Não duplicar fórmu
 - `GET`/`POST /contas-bancarias/`; `GET`/`PATCH`/`DELETE /contas-bancarias/{id}/`; `GET /importacoes/bancos/` (`ServicoContas`)
 - `POST /importacoes/previa-planilha/` (multipart: `arquivo`, `mapeamento` opcional, `sem_modelo`) → abas, sugestão, modelo reconhecido e `resultado`; `GET /importacoes/modelos/`, `DELETE /importacoes/modelos/{id}/` (`ServicoImportacoes.previaPlanilha`, `modelos`, `excluirModelo`; componente `AjustePlanilha`)
 - `POST /importacoes/` (multipart; na planilha também `mapeamento`, `salvar_modelo`, `nome_modelo`; `tipo` `conta`, `fatura` ou `planilha` — a planilha .xlsx não manda conta/cartão e o período é opcional; linhas podem trazer `categoria_nome`, categoria nova criada ao confirmar); `GET`/`DELETE /importacoes/{id}/`; `PATCH /importacoes/{id}/linhas/{indice}/`; `POST …/marcar/`, `…/confirmar/`; `GET /importacoes/` (histórico) (`ServicoImportacoes`)
+- `GET /notificacoes/` — últimas (até 30) e `nao_lidas`: `id`, `tipo`, `mensagem`, `rota`, `lida`, `lida_em`, `criado_em`; `POST /notificacoes/{id}/ler/`; `POST /notificacoes/ler-todas/`. Gatilhos reais: convite de amizade, convite aceito/recusado, despesa compartilhada, despesa reconhecida/não reconhecida (`ServicoNotificacoes`)
 
-Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`, `objetivos`, `investimentos`, `amigos`, `contas`, `importacoes`, `pedidos`) junto de `mensagem`; o serviço da fatia devolve só a lista.
+Listas vêm dentro de uma chave (`categorias`, `despesas`, `rendas`, `objetivos`, `investimentos`, `amigos`, `contas`, `importacoes`, `pedidos`, `notificacoes`) junto de `mensagem`; o serviço da fatia devolve só a lista.
 
 Campos em português (`valor`, `data_vencimento`). **`usuario` nunca vai no JSON deste cliente** — o backend usa `request.user`.
 

@@ -48,4 +48,24 @@ describe('DivisaoCompartilhada', () => {
     expect(texto).toMatch(/R\$ 75,00/);
     expect(texto).not.toMatch(/R\$ 25,00/);
   });
+
+  // Regressão: trocar para "Valor de cada um" numa despesa nova travava a aba (efeito
+  // lia e escrevia `partesDigitadas` em loop com um objeto `{}` sempre novo).
+  it('trocar para "valor" numa despesa nova não trava e não preenche os campos', async () => {
+    const fixture = TestBed.createComponent(DivisaoCompartilhada);
+    fixture.componentInstance.pedido.set({ divisao: 'valor', amigos: ['a1'], partes: {} });
+    await fixture.whenStable();
+    expect((fixture.componentInstance as any).partesDigitadas()).toEqual({});
+  });
+
+  it('na edição, preenche os campos com as partes já salvas', async () => {
+    const fixture = TestBed.createComponent(DivisaoCompartilhada);
+    fixture.componentInstance.pedido.set({
+      divisao: 'valor',
+      amigos: ['a1'],
+      partes: { a1: '25.00' },
+    });
+    await fixture.whenStable();
+    expect((fixture.componentInstance as any).partesDigitadas()).toEqual({ a1: '25,00' });
+  });
 });
