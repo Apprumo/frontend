@@ -1,6 +1,6 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold">Objetivos</h1>
+    <h1 class="text-2xl apprumo-titulo">Objetivos</h1>
     <div class="flex flex-wrap gap-2">
       @if (!temReserva()) {
         <a hlmBtn variant="outline" routerLink="/objetivos/reserva">
@@ -35,7 +35,7 @@
     @case ('meus') {
       @if (objetivos(); as lista) {
         @if (lista.length === 0) {
-          <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center">
+          <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
             <p class="text-muted-foreground">
               Nenhum objetivo ainda. Guardar dinheiro não é despesa: ele sai do saldo do mês, mas continua seu.
             </p>
@@ -47,7 +47,7 @@
               <li>
                 <a
                   [routerLink]="['/objetivos', o.id]"
-                  class="bg-card hover:bg-muted flex h-full flex-col gap-3 rounded-2xl border p-4 text-foreground no-underline"
+                  class="bg-card hover:bg-muted flex h-full flex-col gap-3 rounded-2xl border p-4 text-foreground no-underline shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30"
                 >
                   <span class="flex items-start justify-between gap-2">
                     <span class="font-semibold">{{ o.nome }}</span>
@@ -79,7 +79,7 @@
     }
 
     @case ('simulador') {
-      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" aria-label="Simulador">
+      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Simulador">
         <p class="text-muted-foreground text-sm">
           Escolha quanto da renda vai para cada objetivo. Nada é salvo até você usar os valores.
         </p>
@@ -153,7 +153,7 @@
     }
 
     @case ('guardar') {
-      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" aria-labelledby="titulo-plano">
+      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-labelledby="titulo-plano">
         <h2 id="titulo-plano" class="font-semibold">Quanto guardar por mês</h2>
         <p class="text-muted-foreground text-sm">
           O Apprumo não mexe no seu banco. No dia escolhido ele pede para você confirmar o que guardou.
@@ -193,7 +193,7 @@
 
       @if (confirmacoes(); as c) {
         @if (c.confirmacoes.length > 0) {
-          <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4" aria-labelledby="titulo-confirmacoes">
+          <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-labelledby="titulo-confirmacoes">
             <h2 id="titulo-confirmacoes" class="font-semibold first-letter:uppercase">Confirmações de {{ nomeMes }}</h2>
             <ul class="flex flex-col divide-y">
               @for (linha of c.confirmacoes; track linha.objetivo.id) {

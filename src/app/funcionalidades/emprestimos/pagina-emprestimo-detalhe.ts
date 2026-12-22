@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideArrowLeft, lucideHandCoins } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { firstValueFrom } from 'rxjs';
@@ -13,7 +15,8 @@ import { Emprestimo, ROTULO_SITUACAO, ServicoEmprestimos } from './emprestimos.s
  * (§4, §5, §7 da especificação). */
 @Component({
   selector: 'app-pagina-emprestimo-detalhe',
-  imports: [HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo],
+  imports: [NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo],
+  providers: [provideIcons({ lucideArrowLeft, lucideHandCoins })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 md:p-6">
@@ -21,51 +24,65 @@ import { Emprestimo, ROTULO_SITUACAO, ServicoEmprestimos } from './emprestimos.s
         <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
       }
       @if (emprestimo(); as e) {
-        <header class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h1 class="text-2xl font-bold">{{ e.nome_contato || 'Sem nome' }}</h1>
-            <p class="text-muted-foreground text-sm">
-              {{ e.tipo === 'concedido' ? 'Você emprestou' : 'Você pegou emprestado' }} ·
-              {{ rotuloSituacao[e.situacao] }}
-            </p>
-          </div>
-          <button hlmBtn variant="ghost" type="button" (click)="voltar()">Voltar</button>
+        <header class="flex items-center">
+          <button hlmBtn variant="ghost" size="sm" type="button" (click)="voltar()">
+            <ng-icon name="lucideArrowLeft" /> Empréstimos
+          </button>
         </header>
 
-        <section class="bg-card grid gap-3 rounded-2xl border p-4 sm:grid-cols-3">
-          <div>
-            <span class="text-muted-foreground text-xs">Valor total</span>
-            <p class="text-lg font-bold">{{ e.valor_total | dinheiro }}</p>
+        <section class="relative overflow-hidden rounded-3xl p-5 text-primary-foreground shadow-[var(--apprumo-sombra-destaque)]" style="background: var(--apprumo-gradiente-primaria)">
+          <div class="apprumo-aura" aria-hidden="true"></div>
+          <div class="relative flex flex-wrap items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="flex size-11 items-center justify-center rounded-full bg-white/15" aria-hidden="true">
+                <ng-icon name="lucideHandCoins" class="text-[length:--spacing(5)]" />
+              </span>
+              <div>
+                <p class="text-sm opacity-90">{{ e.tipo === 'concedido' ? 'Você emprestou para' : 'Você pegou emprestado de' }}</p>
+                <h1 class="text-xl apprumo-titulo">{{ e.nome_contato || 'Sem nome' }}</h1>
+              </div>
+            </div>
+            <span class="apprumo-selo bg-white/15! text-primary-foreground">{{ rotuloSituacao[e.situacao] }}</span>
           </div>
-          <div>
-            <span class="text-muted-foreground text-xs">Já devolvido</span>
-            <p class="text-lg font-bold">{{ e.valor_devolvido | dinheiro }}</p>
-          </div>
-          <div>
-            <span class="text-muted-foreground text-xs">Saldo pendente</span>
-            <p class="text-lg font-bold">{{ e.saldo_pendente | dinheiro }}</p>
+          <div class="relative mt-5 grid gap-4 border-t border-white/15 pt-4 sm:grid-cols-3">
+            <div>
+              <span class="text-xs opacity-80">Valor total</span>
+              <p class="apprumo-dinheiro apprumo-titulo text-lg">{{ e.valor_total | dinheiro }}</p>
+            </div>
+            <div>
+              <span class="text-xs opacity-80">Já devolvido</span>
+              <p class="apprumo-dinheiro apprumo-titulo text-lg">{{ e.valor_devolvido | dinheiro }}</p>
+            </div>
+            <div>
+              <span class="text-xs opacity-80">Saldo pendente</span>
+              <p class="apprumo-dinheiro apprumo-titulo text-lg">{{ e.saldo_pendente | dinheiro }}</p>
+            </div>
           </div>
         </section>
 
         @if (e.parcelas.length > 0) {
-          <section class="flex flex-col gap-2">
-            <h2 class="text-lg font-semibold">Parcelas</h2>
-            <table class="bg-card w-full rounded-2xl border text-sm">
+          <section class="apprumo-cartao flex flex-col gap-2 overflow-hidden p-0">
+            <h2 class="px-4 pt-4 text-lg font-semibold">Parcelas</h2>
+            <table class="w-full text-sm">
               <thead>
                 <tr class="text-muted-foreground text-left">
-                  <th class="p-2 font-normal">Nº</th>
-                  <th class="p-2 font-normal">Acordado</th>
-                  <th class="p-2 font-normal">Pago</th>
-                  <th class="p-2 font-normal">Situação</th>
+                  <th class="px-4 py-2 font-normal">Nº</th>
+                  <th class="px-4 py-2 font-normal">Acordado</th>
+                  <th class="px-4 py-2 font-normal">Pago</th>
+                  <th class="px-4 py-2 font-normal">Situação</th>
                 </tr>
               </thead>
               <tbody class="divide-y">
                 @for (p of e.parcelas; track p.numero) {
                   <tr>
-                    <td class="p-2">{{ p.numero }}</td>
-                    <td class="p-2">{{ p.valor_acordado | dinheiro }}</td>
-                    <td class="p-2">{{ p.valor_pago | dinheiro }}</td>
-                    <td class="p-2">{{ p.paga ? 'Paga' : 'Em aberto' }}</td>
+                    <td class="px-4 py-2">{{ p.numero }}</td>
+                    <td class="apprumo-dinheiro px-4 py-2">{{ p.valor_acordado | dinheiro }}</td>
+                    <td class="apprumo-dinheiro px-4 py-2">{{ p.valor_pago | dinheiro }}</td>
+                    <td class="px-4 py-2">
+                      <span class="apprumo-selo" [class]="p.paga ? 'apprumo-selo-sucesso' : 'apprumo-selo-neutro'">
+                        {{ p.paga ? 'Paga' : 'Em aberto' }}
+                      </span>
+                    </td>
                   </tr>
                 }
               </tbody>
@@ -76,13 +93,13 @@ import { Emprestimo, ROTULO_SITUACAO, ServicoEmprestimos } from './emprestimos.s
         <section class="flex flex-col gap-2">
           <h2 class="text-lg font-semibold">Devoluções</h2>
           @if (e.devolucoes.length === 0) {
-            <p class="text-muted-foreground text-sm">Nenhuma devolução registrada ainda.</p>
+            <p class="text-muted-foreground rounded-2xl border border-dashed p-4 text-center text-sm">Nenhuma devolução registrada ainda.</p>
           } @else {
-            <ul class="bg-card divide-y rounded-2xl border text-sm">
+            <ul class="apprumo-cartao divide-y p-0 text-sm">
               @for (d of e.devolucoes; track d.id) {
                 <li class="flex items-center justify-between p-3">
-                  <span>{{ d.data }}</span>
-                  <span class="font-semibold">{{ d.valor | dinheiro }}</span>
+                  <span class="text-muted-foreground">{{ d.data }}</span>
+                  <span class="apprumo-dinheiro apprumo-ganho font-semibold">+{{ d.valor | dinheiro }}</span>
                 </li>
               }
             </ul>
@@ -90,7 +107,7 @@ import { Emprestimo, ROTULO_SITUACAO, ServicoEmprestimos } from './emprestimos.s
         </section>
 
         @if (!e.finalizado && e.situacao !== 'quitado') {
-          <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4">
+          <section class="apprumo-cartao flex flex-col gap-3 p-4">
             <h2 class="text-lg font-semibold">Registrar devolução</h2>
             <div class="grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
               <input hlmInput type="number" min="0.01" step="0.01" placeholder="Valor" [value]="valorDevolucao()" (input)="valorDevolucao.set($any($event.target).value)" />

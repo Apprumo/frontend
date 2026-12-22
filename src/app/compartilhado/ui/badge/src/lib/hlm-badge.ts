@@ -3,7 +3,7 @@ import { classes } from '@spartan-ng/helm/utils';
 import { type VariantProps, cva } from 'class-variance-authority';
 
 const badgeVariants = cva(
-	'h-5 gap-1 rounded-3xl border border-transparent px-2 py-0.5 text-xs font-medium transition-all has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>ng-icon]:text-[length:--spacing(3)]! group/badge focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap focus-visible:ring-[3px] [&>ng-icon]:pointer-events-none',
+	'h-5 gap-1 rounded-3xl border border-transparent px-2.5 py-0.5 text-xs font-semibold transition-all has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&>ng-icon]:text-[length:--spacing(3)]! group/badge focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 inline-flex w-fit shrink-0 items-center justify-center overflow-hidden whitespace-nowrap focus-visible:ring-[3px] [&>ng-icon]:pointer-events-none',
 	{
 		variants: {
 			variant: {
@@ -13,6 +13,9 @@ const badgeVariants = cva(
 				outline: 'border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground',
 				ghost: 'hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50',
 				link: 'text-primary underline-offset-4 hover:underline',
+				sucesso: 'bg-[color-mix(in_srgb,var(--apprumo-cor-sucesso)_14%,transparent)] text-[color:var(--apprumo-cor-sucesso)]',
+				perigo: 'bg-[color-mix(in_srgb,var(--apprumo-cor-perigo)_14%,transparent)] text-[color:var(--apprumo-cor-perigo)]',
+				aviso: 'bg-[color-mix(in_srgb,var(--apprumo-cor-aviso)_16%,transparent)] text-[color:var(--apprumo-cor-aviso)]',
 			},
 		},
 		defaultVariants: {

@@ -7,7 +7,11 @@
      pela mesma regra, então qualquer paleta (inclusive a personalizada) fica consistente;
    - .dark troca os neutros e mistura os tons da primária com o fundo escuro;
    - a personalizada só sobrescreve --apprumo-paleta-primaria e --apprumo-grafico-* no <html>;
-   - sucesso, perigo e aviso não mudam com a paleta (só clareiam no escuro). */
+   - sucesso, perigo e aviso não mudam com a paleta (só clareiam no escuro).
+
+   Direção de arte (redesign): tudo que é decorativo (sombra, aura, textura, gradiente) é
+   derivado de --apprumo-paleta-primaria por color-mix, nunca fixo — assim a identidade visual
+   acompanha as 6 paletas prontas e a personalizada sem exceção. */
 
 :root {
   color-scheme: light;
@@ -23,13 +27,14 @@
   --apprumo-grafico-6: #d98a2b;
   --apprumo-grafico-7: #8a94a6;
 
-  /* Neutros do modo claro. */
-  --apprumo-neutro-fundo: #f7f9fc;
+  /* Neutros do modo claro — levemente aquecidos (não cinza puro), para uma superfície com
+     mais caráter que o branco/cinza genérico. */
+  --apprumo-neutro-fundo: #f6f5f2;
   --apprumo-neutro-superficie: #ffffff;
-  --apprumo-neutro-texto: #141c2b;
-  --apprumo-neutro-texto-suave: #5b6578;
-  --apprumo-neutro-borda: #d9e1ec;
-  --apprumo-neutro-menu: #f2f5fa;
+  --apprumo-neutro-texto: #181511;
+  --apprumo-neutro-texto-suave: #6b6a66;
+  --apprumo-neutro-borda: #e6e3dc;
+  --apprumo-neutro-menu: #efede7;
   /* Com o que os tons claros da primária se misturam: branco no claro, o fundo no escuro. */
   --apprumo-neutro-mistura: #ffffff;
   --apprumo-logo-1: #536775;
@@ -58,7 +63,7 @@
   --chart-3: var(--apprumo-grafico-3);
   --chart-4: var(--apprumo-grafico-4);
   --chart-5: var(--apprumo-grafico-5);
-  --radius: 0.875rem;
+  --radius: 1rem;
   --sidebar: var(--apprumo-neutro-menu);
   --sidebar-foreground: var(--apprumo-neutro-texto);
   --sidebar-primary: var(--apprumo-paleta-primaria);
@@ -93,9 +98,15 @@
   --apprumo-fonte-tamanho-md: 1rem;
   --apprumo-fonte-tamanho-lg: 1.25rem;
   --apprumo-fonte-tamanho-xl: 1.75rem;
+  --apprumo-fonte-tamanho-2xl: 2.25rem;
+  --apprumo-fonte-tamanho-3xl: 2.75rem;
   --apprumo-fonte-peso-regular: 400;
   --apprumo-fonte-peso-medio: 500;
   --apprumo-fonte-peso-forte: 700;
+  /* Títulos e números de destaque: tracking mais fechado dá ar de editorial/premium.
+     Rótulos pequenos em versalete (eyebrow) usam o tracking aberto. */
+  --apprumo-tracking-titulo: -0.02em;
+  --apprumo-tracking-eyebrow: 0.09em;
 
   --apprumo-espaco-1: 0.25rem;
   --apprumo-espaco-2: 0.5rem;
@@ -109,19 +120,57 @@
   --apprumo-raio: var(--radius);
   /* Caixa de texto de várias linhas: arredondada, mas não pílula. */
   --apprumo-raio-caixa: 0.75rem;
-  --apprumo-sombra: 0 1px 3px rgb(20 28 43 / 10%);
+
+  /* Elevação: sombra ambiente neutra (mesma em qualquer paleta) + uma leve mistura da
+     primária para dar profundidade sem virar um efeito colorido chapado. */
+  --apprumo-sombra-xs: 0 1px 2px rgb(24 21 17 / 6%);
+  --apprumo-sombra-sm:
+    0 1px 1px rgb(24 21 17 / 4%),
+    0 4px 12px -4px rgb(24 21 17 / 10%);
+  --apprumo-sombra-md:
+    0 2px 4px rgb(24 21 17 / 4%),
+    0 14px 28px -12px rgb(24 21 17 / 16%),
+    0 0 0 1px color-mix(in srgb, var(--apprumo-paleta-primaria) 3%, transparent);
+  --apprumo-sombra-lg:
+    0 10px 20px -6px rgb(24 21 17 / 14%),
+    0 28px 56px -20px rgb(24 21 17 / 22%);
+  /* Sombra "acesa": para botões/cartões com a cor primária por trás (CTA, destaque do painel). */
+  --apprumo-sombra-destaque:
+    0 1px 2px color-mix(in srgb, var(--apprumo-paleta-primaria) 40%, transparent),
+    0 10px 24px -8px color-mix(in srgb, var(--apprumo-paleta-primaria) 55%, transparent);
+
+  /* Decorativo: aura (mancha de luz) e grade pontilhada, sempre a partir da primária —
+     usar com moderação, em telas de entrada, cabeçalhos e estados vazios. */
+  --apprumo-aura-forte: color-mix(in srgb, var(--apprumo-paleta-primaria) 35%, transparent);
+  --apprumo-aura-media: color-mix(in srgb, var(--apprumo-paleta-primaria) 18%, transparent);
+  --apprumo-aura-fraca: color-mix(in srgb, var(--apprumo-paleta-primaria) 8%, transparent);
+  --apprumo-gradiente-primaria: linear-gradient(
+    145deg,
+    var(--apprumo-paleta-primaria),
+    color-mix(in srgb, var(--apprumo-paleta-primaria) 68%, #0a1120)
+  );
+  --apprumo-gradiente-superficie: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--apprumo-paleta-primaria) 5%, var(--apprumo-neutro-superficie)),
+    var(--apprumo-neutro-superficie) 65%
+  );
+  --apprumo-grade-pontos: radial-gradient(
+    color-mix(in srgb, var(--apprumo-neutro-texto) 16%, transparent) 1px,
+    transparent 1px
+  );
+
   --apprumo-altura-abas-celular: 4.25rem;
 }
 
 .dark {
   color-scheme: dark;
-  --apprumo-neutro-fundo: #0f1726;
-  --apprumo-neutro-superficie: #1a2333;
-  --apprumo-neutro-texto: #f3f6fa;
-  --apprumo-neutro-texto-suave: #a3afc2;
-  --apprumo-neutro-borda: #2a3547;
-  --apprumo-neutro-menu: #141d2d;
-  --apprumo-neutro-mistura: #0f1726;
+  --apprumo-neutro-fundo: #11141c;
+  --apprumo-neutro-superficie: #1b1f29;
+  --apprumo-neutro-texto: #f4f3ef;
+  --apprumo-neutro-texto-suave: #a7a9b4;
+  --apprumo-neutro-borda: #2c3140;
+  --apprumo-neutro-menu: #171b24;
+  --apprumo-neutro-mistura: #11141c;
   --apprumo-logo-1: #eaeff2;
   --apprumo-logo-2: #465764;
 
@@ -138,7 +187,31 @@
   --apprumo-cor-perigo: #f08a78;
   --apprumo-cor-aviso: #e6b062;
   --apprumo-sobreposicao: rgb(0 0 0 / 55%);
-  --apprumo-sombra: 0 1px 3px rgb(0 0 0 / 40%);
+
+  --apprumo-sombra-xs: 0 1px 2px rgb(0 0 0 / 30%);
+  --apprumo-sombra-sm:
+    0 1px 1px rgb(0 0 0 / 20%),
+    0 4px 14px -4px rgb(0 0 0 / 40%);
+  --apprumo-sombra-md:
+    0 2px 4px rgb(0 0 0 / 24%),
+    0 16px 32px -14px rgb(0 0 0 / 50%),
+    0 0 0 1px color-mix(in srgb, var(--apprumo-paleta-primaria) 6%, transparent);
+  --apprumo-sombra-lg:
+    0 12px 24px -6px rgb(0 0 0 / 40%),
+    0 32px 64px -20px rgb(0 0 0 / 55%);
+  --apprumo-sombra-destaque:
+    0 1px 2px color-mix(in srgb, var(--apprumo-paleta-primaria) 55%, transparent),
+    0 12px 28px -8px color-mix(in srgb, var(--apprumo-paleta-primaria) 60%, transparent);
+  --apprumo-gradiente-primaria: linear-gradient(
+    145deg,
+    var(--apprumo-paleta-primaria),
+    color-mix(in srgb, var(--apprumo-paleta-primaria) 55%, #000000)
+  );
+  --apprumo-gradiente-superficie: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--apprumo-paleta-primaria) 10%, var(--apprumo-neutro-superficie)),
+    var(--apprumo-neutro-superficie) 65%
+  );
 }
 
 /* Paletas prontas (lista fechada, regras_negocio §14.3). Também servem de amostra:
@@ -219,4 +292,264 @@
 
 .apprumo-perda {
   color: var(--apprumo-cor-perigo);
+}
+
+/* ============================================================================
+   Classes compartilhadas do redesign. Em vez de repetir "bg-card rounded-2xl
+   border p-4" em cada tela, usar .apprumo-cartao (e variantes). Tudo aqui é
+   construído só com os tokens acima, então herda paleta, modo escuro e a
+   personalizada automaticamente — nada de cor fixa.
+   ========================================================================= */
+
+/* Superfície padrão: cartão com elevação sutil que cresce no hover/foco. */
+.apprumo-cartao {
+  position: relative;
+  background: var(--apprumo-cor-superficie);
+  border: 1px solid var(--apprumo-cor-borda);
+  border-radius: var(--radius-2xl, 1.75rem);
+  box-shadow: var(--apprumo-sombra-sm);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+a.apprumo-cartao,
+button.apprumo-cartao {
+  text-decoration: none;
+  color: inherit;
+}
+
+.apprumo-cartao:hover,
+.apprumo-cartao:focus-visible {
+  border-color: color-mix(in srgb, var(--apprumo-paleta-primaria) 30%, var(--apprumo-cor-borda));
+  box-shadow: var(--apprumo-sombra-md);
+}
+
+a.apprumo-cartao:hover,
+button.apprumo-cartao:hover {
+  transform: translateY(-2px);
+}
+
+/* Cartão "aceso": fundo em degradê da primária, para o número/CTA que precisa de destaque. */
+.apprumo-cartao-destaque {
+  position: relative;
+  overflow: hidden;
+  background: var(--apprumo-gradiente-primaria);
+  color: var(--apprumo-cor-sobre-primaria);
+  border: 1px solid transparent;
+  border-radius: var(--radius-2xl, 1.75rem);
+  box-shadow: var(--apprumo-sombra-destaque);
+}
+
+/* Mancha decorativa: um círculo de luz sutil, usado em cabeçalhos/estados vazios/telas de entrada.
+   Decorativo e sem significado — sempre com aria-hidden no elemento. */
+.apprumo-aura {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.apprumo-aura::before,
+.apprumo-aura::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(40px);
+}
+
+.apprumo-aura::before {
+  width: 16rem;
+  height: 16rem;
+  top: -7rem;
+  right: -6rem;
+  background: var(--apprumo-aura-media);
+}
+
+.apprumo-aura::after {
+  width: 12rem;
+  height: 12rem;
+  bottom: -6rem;
+  left: -4rem;
+  background: var(--apprumo-aura-fraca);
+}
+
+/* Textura pontilhada, para fundos de telas de entrada/estados vazios — bem discreta. */
+.apprumo-textura-pontos {
+  background-image: var(--apprumo-grade-pontos);
+  background-size: 16px 16px;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+/* Rótulo pequeno acima de um título (eyebrow). */
+.apprumo-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--apprumo-fonte-tamanho-xs);
+  font-weight: var(--apprumo-fonte-peso-forte);
+  letter-spacing: var(--apprumo-tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--apprumo-cor-primaria);
+}
+
+/* Título de página/seção com tracking mais fechado (mais "editorial"). */
+.apprumo-titulo {
+  font-weight: var(--apprumo-fonte-peso-forte);
+  letter-spacing: var(--apprumo-tracking-titulo);
+}
+
+/* Selo de situação (substitui style="background: var(--apprumo-cor-...)" espalhado pelas telas).
+   Usar com .apprumo-selo-sucesso / -perigo / -aviso / -neutro. */
+.apprumo-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 9999px;
+  padding: 0.15rem 0.6rem;
+  font-size: var(--apprumo-fonte-tamanho-xs);
+  font-weight: var(--apprumo-fonte-peso-medio);
+  white-space: nowrap;
+}
+
+.apprumo-selo::before {
+  content: '';
+  display: block;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+.apprumo-selo-sucesso {
+  color: var(--apprumo-cor-sucesso);
+  background: color-mix(in srgb, var(--apprumo-cor-sucesso) 14%, transparent);
+}
+
+.apprumo-selo-perigo {
+  color: var(--apprumo-cor-perigo);
+  background: color-mix(in srgb, var(--apprumo-cor-perigo) 14%, transparent);
+}
+
+.apprumo-selo-aviso {
+  color: var(--apprumo-cor-aviso);
+  background: color-mix(in srgb, var(--apprumo-cor-aviso) 16%, transparent);
+}
+
+.apprumo-selo-neutro {
+  color: var(--apprumo-cor-texto-suave);
+  background: var(--muted);
+}
+
+.apprumo-selo-primaria {
+  color: var(--apprumo-cor-primaria-forte);
+  background: color-mix(in srgb, var(--apprumo-paleta-primaria) 14%, transparent);
+}
+
+/* Barra de progresso fina e decorativa (objetivos, importação, força de senha, etc.). */
+.apprumo-trilha {
+  position: relative;
+  display: block;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--muted);
+  overflow: hidden;
+}
+
+
+/* Lista numerada (passo a passo): bolinha com o número, sem precisar de ícone. */
+.apprumo-passo-lista {
+  counter-reset: apprumo-passo;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0;
+  margin: 0;
+}
+
+.apprumo-passo-lista > li {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.apprumo-passo-lista > li::before {
+  counter-increment: apprumo-passo;
+  content: counter(apprumo-passo);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--apprumo-paleta-primaria) 14%, transparent);
+  color: var(--apprumo-cor-primaria-forte);
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* Indicador de etapas (ex.: importação). Marcar a etapa atual com data-atual,
+   e as concluídas com data-feita, no <li>. */
+.apprumo-etapas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.apprumo-etapas > li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--apprumo-cor-texto-suave);
+  font-size: 0.8125rem;
+}
+
+.apprumo-etapas > li:not(:last-child)::after {
+  content: '';
+  width: 1.25rem;
+  height: 1px;
+  background: var(--apprumo-cor-borda);
+}
+
+.apprumo-etapas > li::before {
+  content: '';
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--apprumo-cor-borda);
+  flex-shrink: 0;
+}
+
+.apprumo-etapas > li[data-atual]::before {
+  background: var(--apprumo-gradiente-primaria);
+  border-color: transparent;
+  box-shadow: var(--apprumo-sombra-destaque);
+}
+
+.apprumo-etapas > li[data-atual] {
+  color: var(--apprumo-cor-texto);
+  font-weight: 600;
+}
+
+.apprumo-etapas > li[data-feita]::before {
+  background: color-mix(in srgb, var(--apprumo-cor-sucesso) 85%, transparent);
+  border-color: transparent;
+}
+
+.apprumo-trilha > span {
+  display: block;
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--apprumo-gradiente-primaria);
+  transition: width 0.3s ease;
 }

@@ -17,10 +17,10 @@ import { PedidoEmprestimo, ServicoEmprestimos, TipoEmprestimo } from './empresti
   template: `
     <div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
       <header class="flex items-center justify-between gap-3">
-        <h1 class="text-2xl font-bold">Novo empréstimo</h1>
+        <h1 class="text-2xl apprumo-titulo">Novo empréstimo</h1>
         <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
       </header>
-      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 md:p-6">
+      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 md:p-6 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <fieldset class="flex flex-col gap-2">
           <legend class="mb-1 text-sm font-medium">Tipo</legend>
           <div class="flex flex-wrap gap-2">

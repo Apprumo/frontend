@@ -2,7 +2,8 @@
   <form [formRoot]="form">
     <hlm-field-group>
       <div class="flex flex-col items-center gap-1 text-center">
-        <h1 class="text-2xl font-bold">Criar conta</h1>
+        <p class="apprumo-eyebrow">Comece em poucos minutos</p>
+        <h1 class="text-2xl apprumo-titulo">Criar conta</h1>
         <p class="text-muted-foreground text-sm text-balance">
           Preencha nome, e-mail e senha para começar no Apprumo.
         </p>
@@ -61,7 +62,7 @@
         <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
       }
       <hlm-field>
-        <button hlmBtn class="w-full" type="submit" [disabled]="form().submitting()">Cadastrar</button>
+        <button hlmBtn size="lg" class="w-full" type="submit" [disabled]="form().submitting()">Cadastrar</button>
       </hlm-field>
       <hlm-field>
         <p hlmFieldDescription class="text-center">

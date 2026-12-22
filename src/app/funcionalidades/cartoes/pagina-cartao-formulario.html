@@ -1,13 +1,13 @@
 <div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
   <header class="flex items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold">{{ id ? 'Editar cartão' : 'Novo cartão' }}</h1>
+    <h1 class="text-2xl apprumo-titulo">{{ id ? 'Editar cartão' : 'Novo cartão' }}</h1>
     <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
   </header>
 
   @if (carregando()) {
     <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
   } @else {
-    <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+    <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
       <hlm-field>
         <label hlmFieldLabel for="nome">Nome</label>
         <input hlmInput id="nome" autocomplete="off" placeholder="Ex.: Cartão Roxo" [formField]="form.nome" />

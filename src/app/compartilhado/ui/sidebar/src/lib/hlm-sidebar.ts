@@ -47,7 +47,7 @@ import { injectHlmSidebarConfig } from './hlm-sidebar.token';
 			<!-- Sidebar gap on desktop -->
 			<div data-slot="sidebar-gap" [class]="_sidebarGapComputedClass()"></div>
 			<div data-slot="sidebar-container" [attr.data-side]="_dataSide()" [class]="_sidebarContainerComputedClass()">
-				<div data-sidebar="sidebar" data-slot="sidebar-inner" class="bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-2xl group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 flex size-full flex-col">
+				<div data-sidebar="sidebar" data-slot="sidebar-inner" class="bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-2xl group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 flex size-full flex-col md:border-e md:border-sidebar-border">
 					<ng-container *ngTemplateOutlet="contentContainer" />
 				</div>
 			</div>

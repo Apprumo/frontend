@@ -8,7 +8,7 @@ import { map } from 'rxjs';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex flex-1 flex-col gap-4 p-4">
-      <h1 class="text-2xl font-bold">{{ titulo() }}</h1>
+      <h1 class="text-2xl apprumo-titulo">{{ titulo() }}</h1>
       <p class="text-muted-foreground text-sm">Em breve.</p>
     </div>
   `,

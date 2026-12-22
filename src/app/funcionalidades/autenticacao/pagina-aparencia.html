@@ -1,6 +1,6 @@
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-6 p-4 md:p-6" [class.pb-28]="emEdicao()">
   <header class="flex flex-col gap-1">
-    <h1 class="text-2xl font-bold">Aparência</h1>
+    <h1 class="text-2xl apprumo-titulo">Aparência</h1>
     <p class="text-muted-foreground text-sm">
       O que você escolher aparece na hora em todo o app. Só fica valendo, neste e nos outros aparelhos,
       quando você salvar.
@@ -13,7 +13,7 @@
       @for (modo of modos; track modo.id) {
         <button
           type="button"
-          class="bg-card flex flex-col items-center gap-1 rounded-2xl border p-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+          class="bg-card flex flex-col items-center gap-1 rounded-2xl border p-3 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/40 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30"
           [class.border-primary]="atual().modo === modo.id"
           [class.ring-2]="atual().modo === modo.id"
           [class.ring-primary]="atual().modo === modo.id"
@@ -40,7 +40,7 @@
         <button
           type="button"
           [attr.data-paleta]="paleta.id"
-          class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+          class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/40 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30"
           [class.ring-2]="atual().paleta === paleta.id"
           [class.ring-primary]="atual().paleta === paleta.id"
           [attr.aria-pressed]="atual().paleta === paleta.id"
@@ -68,7 +68,7 @@
 
       <button
         type="button"
-        class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+        class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-left outline-none focus-visible:ring-3 focus-visible:ring-ring/40 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30"
         [style.--apprumo-paleta-primaria]="corPersonalizada()"
         [class.ring-2]="atual().paleta === 'personalizada'"
         [class.ring-primary]="atual().paleta === 'personalizada'"
@@ -97,7 +97,7 @@
   </section>
 
   @if (atual().paleta === 'personalizada') {
-    <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" aria-labelledby="titulo-personalizada">
+    <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-labelledby="titulo-personalizada">
       <h2 id="titulo-personalizada" class="font-semibold">Sua paleta</h2>
       <div class="flex flex-wrap items-center gap-3">
         <label class="text-sm font-medium" for="cor-principal">Cor principal</label>
@@ -159,7 +159,7 @@
 
 @if (emEdicao()) {
   <div
-    class="bg-card fixed inset-x-0 bottom-[calc(var(--apprumo-altura-abas-celular)+env(safe-area-inset-bottom))] z-30 flex flex-wrap items-center justify-between gap-2 border-t p-3 shadow-lg md:sticky md:bottom-4 md:mx-auto md:mb-4 md:w-[calc(100%-3rem)] md:max-w-4xl md:rounded-2xl md:border"
+    class="bg-card fixed inset-x-0 bottom-[calc(var(--apprumo-altura-abas-celular)+env(safe-area-inset-bottom))] z-30 flex flex-wrap items-center justify-between gap-2 border-t p-3 shadow-lg md:sticky md:bottom-4 md:mx-auto md:mb-4 md:w-[calc(100%-3rem)] md:max-w-4xl md:rounded-2xl md:border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30"
     role="status"
   >
     <span class="text-sm">Você está vendo a nova aparência. Ela ainda não foi salva.</span>

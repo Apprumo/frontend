@@ -1,6 +1,6 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold">Investimentos</h1>
+    <h1 class="text-2xl apprumo-titulo">Investimentos</h1>
     <a hlmBtn routerLink="/investimentos/novo"><ng-icon name="lucidePlus" /> Novo ativo</a>
   </header>
 
@@ -12,17 +12,17 @@
     <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Totais da carteira">
       <div class="bg-primary text-primary-foreground col-span-2 flex flex-col gap-1 rounded-2xl p-4 md:col-span-1">
         <span class="text-xs opacity-90">Patrimônio investido</span>
-        <span class="apprumo-dinheiro text-2xl font-bold">{{ d.totais.atual | dinheiro }}</span>
+        <span class="apprumo-dinheiro text-2xl apprumo-titulo">{{ d.totais.atual | dinheiro }}</span>
       </div>
-      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4">
+      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <span class="text-muted-foreground text-xs">Aplicado</span>
         <span class="apprumo-dinheiro text-lg font-semibold">{{ d.totais.aplicado | dinheiro }}</span>
       </div>
-      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4">
+      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <span class="text-muted-foreground text-xs">Resultado</span>
         <span class="apprumo-dinheiro text-lg font-semibold" [class]="classeResultado(d.totais.resultado)">{{ d.totais.resultado | dinheiro }}</span>
       </div>
-      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4">
+      <div class="bg-card flex flex-col gap-1 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <span class="text-muted-foreground text-xs">Rentabilidade</span>
         <span class="text-lg font-semibold" [class]="classeResultado(d.totais.rentabilidade)">{{ d.totais.rentabilidade }}%</span>
       </div>
@@ -30,12 +30,12 @@
     <p class="text-muted-foreground -mt-2 text-xs">O patrimônio investido não entra no saldo do mês.</p>
 
     @if (d.ativos.length === 0) {
-      <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center">
+      <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <p class="text-muted-foreground">Nenhum ativo ainda. Cadastre o que você já tem investido para ver a carteira.</p>
         <a hlmBtn routerLink="/investimentos/novo"><ng-icon name="lucidePlus" /> Novo ativo</a>
       </div>
     } @else {
-      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4" aria-labelledby="titulo-distribuicao">
+      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-labelledby="titulo-distribuicao">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 id="titulo-distribuicao" class="font-semibold">Distribuição</h2>
           <button hlmBtn size="sm" variant="outline" type="button" (click)="abrirPersonalizar()">
@@ -54,7 +54,7 @@
 
       <section class="flex flex-col gap-2" aria-labelledby="titulo-ativos">
         <h2 id="titulo-ativos" class="font-semibold">Ativos</h2>
-        <ul class="bg-card divide-y rounded-2xl border">
+        <ul class="bg-card divide-y rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
           @for (a of d.ativos; track a.id) {
             <li>
               <a
@@ -87,7 +87,7 @@
         @if (lista.length === 0) {
           <p class="text-muted-foreground text-sm">Nenhum ativo encerrado.</p>
         } @else {
-          <ul class="bg-card divide-y rounded-2xl border" aria-label="Ativos encerrados">
+          <ul class="bg-card divide-y rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Ativos encerrados">
             @for (a of lista; track a.id) {
               <li>
                 <a [routerLink]="['/investimentos', a.id]" class="hover:bg-muted flex justify-between gap-3 px-4 py-3 text-sm text-foreground no-underline">

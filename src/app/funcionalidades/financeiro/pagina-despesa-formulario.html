@@ -1,6 +1,6 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
   <header class="flex items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold">{{ id ? 'Editar despesa' : 'Nova despesa' }}</h1>
+    <h1 class="text-2xl apprumo-titulo">{{ id ? 'Editar despesa' : 'Nova despesa' }}</h1>
     <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
   </header>
 
@@ -8,7 +8,7 @@
     <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
   } @else {
     <div class="grid gap-5 lg:grid-cols-[1fr_18rem]">
-      <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6">
+      <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         @if (original()?.compartilhamento; as c) {
           <div class="flex flex-col gap-1 rounded-2xl border p-3 text-sm" role="status">
             <span class="font-medium">Compartilhada · {{ rotuloDivisao[c.divisao] }} · sua parte {{ c.sua_parte | dinheiro }}</span>
@@ -197,7 +197,7 @@
 
         @if (original(); as despesa) {
           @if (despesa.repeticao === 'fixa') {
-            <section class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm">
+            <section class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
               <h2 class="font-semibold">Repetição</h2>
               @if (despesa.encerrada_em) {
                 <p>Encerrada: vale até {{ mesCurto(despesa.encerrada_em) }}.</p>

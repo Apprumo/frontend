@@ -14,9 +14,18 @@ import {
   lucideArrowLeft,
   lucideArrowRight,
   lucideArrowUp,
+  lucideBanknote,
+  lucideCalendar,
+  lucideChartLine,
+  lucideCircleCheck,
+  lucideCreditCard,
   lucideGripVertical,
+  lucideLandmark,
+  lucidePiggyBank,
   lucidePlus,
   lucideSlidersHorizontal,
+  lucideUsers,
+  lucideWallet,
 } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { firstValueFrom } from 'rxjs';
@@ -35,6 +44,7 @@ import {
 } from '../autenticacao/preferencias.service';
 import {
   CLASSE_TAMANHO,
+  ICONE_QUADRINHO,
   mover,
   NOME_QUADRINHO,
   NOME_QUADRO,
@@ -62,9 +72,18 @@ type Layout = Pick<PreferenciaPainel, 'quadros' | 'resumo'>;
       lucideArrowLeft,
       lucideArrowRight,
       lucideArrowUp,
+      lucideBanknote,
+      lucideCalendar,
+      lucideChartLine,
+      lucideCircleCheck,
+      lucideCreditCard,
       lucideGripVertical,
+      lucideLandmark,
+      lucidePiggyBank,
       lucidePlus,
       lucideSlidersHorizontal,
+      lucideUsers,
+      lucideWallet,
     }),
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -76,6 +95,7 @@ export class PaginaInicio {
 
   protected readonly nomeQuadro = NOME_QUADRO;
   protected readonly nomeQuadrinho = NOME_QUADRINHO;
+  protected readonly iconeQuadrinho = ICONE_QUADRINHO;
   protected readonly tiposDoQuadro = TIPOS_DO_QUADRO;
   protected readonly tamanhos = TAMANHOS;
   protected readonly classeTamanho = CLASSE_TAMANHO;

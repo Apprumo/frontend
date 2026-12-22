@@ -17,7 +17,7 @@ import { ContaBancaria, ROTULO_TIPO_CONTA, ServicoContas, textoFormatos } from '
   template: `
     <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
       <header class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-2xl font-bold">Contas bancárias</h1>
+        <h1 class="text-2xl apprumo-titulo">Contas bancárias</h1>
         <div class="flex gap-2">
           <a hlmBtn variant="outline" routerLink="/importar"><ng-icon name="lucideUpload" /> Importar extrato</a>
           <a hlmBtn routerLink="/contas/nova"><ng-icon name="lucidePlus" /> Nova conta</a>
@@ -31,14 +31,14 @@ import { ContaBancaria, ROTULO_TIPO_CONTA, ServicoContas, textoFormatos } from '
       }
       @if (contas(); as lista) {
         @if (lista.length === 0) {
-          <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center">
+          <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
             <p class="text-muted-foreground">Nenhuma conta ainda.</p>
             <a hlmBtn routerLink="/contas/nova"><ng-icon name="lucidePlus" /> Nova conta</a>
           </div>
         } @else {
           <ul class="grid gap-3 sm:grid-cols-2" aria-label="Suas contas">
             @for (c of lista; track c.id) {
-              <li class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm">
+              <li class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
                 <div class="flex items-start justify-between gap-2">
                   <span>
                     <span class="block font-semibold">{{ c.apelido }}</span>

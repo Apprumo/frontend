@@ -1,15 +1,16 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
-  <header class="flex flex-col gap-1">
-    <h1 class="text-2xl font-bold">Importar</h1>
-    <ol class="text-muted-foreground flex gap-3 text-sm" aria-label="Etapas">
-      <li class="text-foreground font-medium">Enviar</li>
+  <header class="flex flex-col gap-2">
+    <p class="apprumo-eyebrow">Extrato, fatura ou planilha</p>
+    <h1 class="text-2xl apprumo-titulo">Importar movimentações</h1>
+    <ol class="apprumo-etapas mt-1" aria-label="Etapas">
+      <li data-atual>Enviar</li>
       <li>Revisar e corrigir</li>
       <li>Confirmar</li>
     </ol>
   </header>
 
   <div class="grid gap-5 lg:grid-cols-[1fr_18rem]">
-    <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 md:p-6">
+    <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 md:p-6 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
       <fieldset class="flex flex-col gap-2">
         <legend class="mb-1 text-sm font-medium">O que você vai enviar?</legend>
         <div class="flex flex-wrap gap-2">
@@ -89,12 +90,18 @@
       </fieldset>
 
       <label
-        class="flex cursor-pointer flex-col items-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center text-sm"
-        [class.border-primary]="arrastando()"
+        class="relative flex cursor-pointer flex-col items-center gap-2 overflow-hidden rounded-2xl border-2 border-dashed p-6 text-center text-sm transition-colors"
+        [class]="arrastando() ? 'border-primary bg-primary/5' : 'hover:border-primary/40 hover:bg-muted/40'"
         (dragover)="$event.preventDefault(); arrastando.set(true)"
         (dragleave)="arrastando.set(false)"
         (drop)="soltar($event)"
       >
+        <span
+          class="bg-secondary text-secondary-foreground flex size-11 items-center justify-center rounded-full"
+          aria-hidden="true"
+        >
+          <ng-icon name="lucideUpload" class="text-[length:--spacing(5)]" />
+        </span>
         <span class="font-medium">{{ arquivo()?.name ?? 'Arraste o arquivo aqui ou clique para escolher' }}</span>
         <span class="text-muted-foreground text-xs">{{ tipo() === 'planilha' ? 'Planilha .xlsx ou CSV' : 'OFX ou CSV' }}, até 10 MB</span>
         <input type="file" class="sr-only" [attr.accept]="tipo() === 'planilha' ? '.xlsx,.csv' : '.ofx,.qfx,.csv,.txt,.pdf'" (change)="escolherArquivo($any($event.target).files)" />
@@ -211,12 +218,14 @@
       }
     </section>
 
-    <aside class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm" aria-label="Como funciona">
+    <aside class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Como funciona">
       <h2 class="font-semibold">Como funciona</h2>
-      <p class="text-muted-foreground">Exporte o extrato no app do banco. O Apprumo lê o arquivo, sugere o que cada linha vira e descarta o arquivo.</p>
-      <p class="text-muted-foreground">Na revisão tudo vem marcado; desmarque o que não quiser e corrija o que precisar.</p>
-      <p class="text-muted-foreground">O que já foi lançado não é criado de novo: contas a pagar e parcelas são conciliadas.</p>
-      <p class="text-muted-foreground">Planilha: entradas viram renda extra e saídas viram despesa à vista do dia, com a categoria da planilha. Vale vira “no vale”.</p>
+      <ol class="apprumo-passo-lista text-muted-foreground">
+        <li>Exporte o extrato no app do banco. O Apprumo lê o arquivo, sugere o que cada linha vira e descarta o arquivo.</li>
+        <li>Na revisão tudo vem marcado; desmarque o que não quiser e corrija o que precisar.</li>
+        <li>O que já foi lançado não é criado de novo: contas a pagar e parcelas são conciliadas.</li>
+        <li>Planilha: entradas viram renda extra e saídas viram despesa à vista do dia, com a categoria da planilha. Vale vira “no vale”.</li>
+      </ol>
       @if (modelos().length > 0) {
         <h2 class="mt-2 font-semibold">Seus modelos de planilha</h2>
         <ul class="flex flex-col gap-1" aria-label="Modelos de planilha">
@@ -237,7 +246,7 @@
   @if (historico().length > 0) {
     <section class="flex flex-col gap-2" aria-labelledby="titulo-historico">
       <h2 id="titulo-historico" class="font-semibold">Importações anteriores</h2>
-      <ul class="bg-card divide-y rounded-2xl border text-sm">
+      <ul class="bg-card divide-y rounded-2xl border text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         @for (i of historico(); track i.id) {
           <li class="flex flex-wrap justify-between gap-2 px-4 py-3">
             <span>{{ i.conta?.nome ?? i.cartao?.nome ?? 'Planilha' }} · {{ diaEMes(i.periodo_inicio) }} a {{ diaEMes(i.periodo_fim) }}</span>

@@ -23,25 +23,41 @@
 
 @switch (q.id) {
   @case ('resumo') {
-    <div class="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">
       @for (item of quadrinhos(); track item.id) {
         <div
-          class="flex flex-col gap-1 rounded-2xl p-4"
+          class="relative flex flex-col gap-2 overflow-hidden rounded-2xl p-4"
           [class.col-span-2]="item.largo"
-          [class.bg-primary]="item.destaque"
-          [class.text-primary-foreground]="item.destaque"
-          [class.bg-muted]="!item.destaque"
+          [class]="item.destaque ? 'text-primary-foreground shadow-[var(--apprumo-sombra-destaque)]' : 'bg-muted/60 ring-1 ring-border/60'"
+          [style.background]="item.destaque ? 'var(--apprumo-gradiente-primaria)' : null"
         >
-          <span class="text-xs" [class.opacity-90]="item.destaque" [class.text-muted-foreground]="!item.destaque">{{ item.rotulo }}</span>
+          @if (item.destaque) {
+            <div class="apprumo-aura" aria-hidden="true"></div>
+          }
+          <div class="relative flex items-center justify-between gap-2">
+            <span class="text-xs font-medium" [class.opacity-90]="item.destaque" [class.text-muted-foreground]="!item.destaque">{{ item.rotulo }}</span>
+            <span
+              class="flex size-6 shrink-0 items-center justify-center rounded-full"
+              [class]="item.destaque ? 'bg-white/15' : 'bg-background text-muted-foreground'"
+              aria-hidden="true"
+            >
+              <ng-icon [name]="iconeQuadrinho[item.id]" class="text-[length:--spacing(3.5)]" />
+            </span>
+          </div>
           @if (item.valor === null) {
-            <span class="text-muted-foreground text-sm">Em breve</span>
+            <span class="text-muted-foreground relative text-sm">Em breve</span>
           } @else {
-            <span class="apprumo-dinheiro font-semibold" [class.text-2xl]="item.destaque" [class.text-lg]="!item.destaque" [class]="item.destaque ? '' : item.tom">
+            <span
+              class="apprumo-dinheiro apprumo-titulo relative"
+              [class.text-2xl]="item.destaque"
+              [class.text-lg]="!item.destaque"
+              [class]="item.destaque ? '' : item.tom"
+            >
               {{ item.valor | dinheiro }}
             </span>
           }
           @if (item.destaque && item.id === 'saldo_previsto') {
-            <span class="text-xs opacity-90">Saldo atual {{ p.resumo.saldo_atual | dinheiro }}</span>
+            <span class="relative text-xs opacity-90">Saldo atual {{ p.resumo.saldo_atual | dinheiro }}</span>
           }
         </div>
       }
@@ -253,7 +269,7 @@
     @if (q.id === 'carteira' && q.tipo === 'numero') {
       <div class="flex flex-col gap-1">
         <span class="text-muted-foreground text-xs">Patrimônio investido</span>
-        <span class="apprumo-dinheiro text-2xl font-bold">{{ p.carteira.totais.atual | dinheiro }}</span>
+        <span class="apprumo-dinheiro text-2xl apprumo-titulo">{{ p.carteira.totais.atual | dinheiro }}</span>
         <span class="text-sm" [class]="classeResultado(p.carteira.totais.resultado)">
           @if (valores()) {
             <span class="apprumo-dinheiro">{{ p.carteira.totais.resultado | dinheiro }}</span>

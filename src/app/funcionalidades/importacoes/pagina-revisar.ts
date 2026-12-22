@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideCircleCheck } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { firstValueFrom } from 'rxjs';
@@ -48,7 +50,8 @@ const NOVA = '__nova__';
 /** J29, etapas 2 e 3 — Revisar, corrigir e confirmar. Totais vêm da API. */
 @Component({
   selector: 'app-pagina-revisar',
-  imports: [HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, DivisaoCompartilhada],
+  imports: [NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, DivisaoCompartilhada],
+  providers: [provideIcons({ lucideCircleCheck })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-revisar.html',
 })

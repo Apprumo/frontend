@@ -106,3 +106,11 @@ export const ROTULO_SITUACAO: Record<SituacaoEmprestimo, string> = {
   quitado: 'Quitado',
   finalizado: 'Finalizado',
 };
+
+/** Classe do selo (.apprumo-selo-*) de cada situação — só estilo, mesmo valor em qualquer tela. */
+export const SELO_SITUACAO: Record<SituacaoEmprestimo, string> = {
+  em_aberto: 'apprumo-selo-neutro',
+  parcial: 'apprumo-selo-primaria',
+  quitado: 'apprumo-selo-sucesso',
+  finalizado: 'apprumo-selo-neutro',
+};

@@ -1,7 +1,10 @@
 <hlm-sidebar-wrapper class="flex min-h-svh">
   <hlm-sidebar>
-    <div hlmSidebarHeader>
-      <a routerLink="/inicio" class="flex items-center gap-2 px-2 py-1 text-foreground no-underline">
+    <div hlmSidebarHeader class="px-1 py-2">
+      <a
+        routerLink="/inicio"
+        class="hover:bg-sidebar-accent/60 flex items-center gap-2.5 rounded-xl px-2 py-2 text-foreground no-underline transition-colors"
+      >
         <img src="/marca/apprumo-logo-modo-claro.svg" alt="Apprumo" class="h-7 w-auto dark:hidden" />
         <img src="/marca/apprumo-logo-modo-escuro.svg" alt="Apprumo" class="hidden h-7 w-auto dark:block" />
       </a>
@@ -46,11 +49,14 @@
       </div>
       }
     </div>
+    <div hlmSidebarFooter class="px-3 pb-3">
+      <p class="text-sidebar-foreground/40 px-1 text-[0.6875rem] tracking-wide">Apprumo · suas finanças, no seu ritmo</p>
+    </div>
   </hlm-sidebar>
 
   <main hlmSidebarInset class="min-w-0">
     <header
-      class="bg-background/95 sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b px-3 backdrop-blur md:px-4"
+      class="bg-background/80 supports-[backdrop-filter]:bg-background/65 sticky top-0 z-30 flex h-16 shrink-0 items-center gap-2 border-b px-3 backdrop-blur-lg md:px-5"
     >
       <button
         hlmBtn
@@ -69,43 +75,45 @@
         <img src="/marca/apprumo-logo-modo-claro.svg" alt="Apprumo" class="h-6 w-auto dark:hidden" />
         <img src="/marca/apprumo-logo-modo-escuro.svg" alt="Apprumo" class="hidden h-6 w-auto dark:block" />
       </a>
-      <button
-        hlmBtn
-        variant="ghost"
-        size="icon"
-        type="button"
-        class="ms-auto relative"
-        aria-haspopup="dialog"
-        [attr.aria-expanded]="notificacoesAbertas()"
-        aria-label="Notificações"
-        (click)="alternarNotificacoes()"
-      >
-        <ng-icon name="lucideBell" class="text-[length:--spacing(5)]" />
-        @if (naoLidas() > 0) {
-          <span
-            class="bg-destructive text-destructive-foreground absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold leading-none"
-            aria-hidden="true"
-          >
-            {{ naoLidas() > 9 ? '9+' : naoLidas() }}
-          </span>
-        }
-      </button>
-      <button
-        type="button"
-        class="bg-primary text-primary-foreground flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-full text-sm font-semibold outline-none transition-colors hover:bg-primary/85 focus-visible:ring-3 focus-visible:ring-ring/40"
-        aria-haspopup="dialog"
-        [attr.aria-expanded]="perfilAberto()"
-        [attr.aria-label]="'Perfil e configurações' + (nome() ? ' de ' + nome() : '')"
-        (click)="abrirPerfil()"
-      >
-        @if (foto(); as url) {
-          <img [src]="url" alt="" class="size-full object-cover" />
-        } @else if (iniciais()) {
-          {{ iniciais() }}
-        } @else {
-          <ng-icon name="lucideUser" />
-        }
-      </button>
+      <div class="ms-auto flex items-center gap-1.5">
+        <button
+          hlmBtn
+          variant="ghost"
+          size="icon"
+          type="button"
+          class="relative"
+          aria-haspopup="dialog"
+          [attr.aria-expanded]="notificacoesAbertas()"
+          aria-label="Notificações"
+          (click)="alternarNotificacoes()"
+        >
+          <ng-icon name="lucideBell" class="text-[length:--spacing(5)]" />
+          @if (naoLidas() > 0) {
+            <span
+              class="bg-destructive text-destructive-foreground ring-background absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold leading-none ring-2"
+              aria-hidden="true"
+            >
+              {{ naoLidas() > 9 ? '9+' : naoLidas() }}
+            </span>
+          }
+        </button>
+        <button
+          type="button"
+          class="bg-primary text-primary-foreground ring-background/80 flex size-9 cursor-pointer items-center justify-center overflow-hidden rounded-full text-sm font-semibold ring-2 outline-none transition-all hover:scale-105 hover:shadow-[var(--apprumo-sombra-destaque)] focus-visible:ring-3 focus-visible:ring-ring/40"
+          aria-haspopup="dialog"
+          [attr.aria-expanded]="perfilAberto()"
+          [attr.aria-label]="'Perfil e configurações' + (nome() ? ' de ' + nome() : '')"
+          (click)="abrirPerfil()"
+        >
+          @if (foto(); as url) {
+            <img [src]="url" alt="" class="size-full object-cover" />
+          } @else if (iniciais()) {
+            {{ iniciais() }}
+          } @else {
+            <ng-icon name="lucideUser" />
+          }
+        </button>
+      </div>
     </header>
 
     <div class="pb-[calc(var(--apprumo-altura-abas-celular)+env(safe-area-inset-bottom))] md:pb-0">
@@ -116,14 +124,14 @@
 
 <!-- Abas do celular -->
 <nav
-  class="bg-card fixed inset-x-0 bottom-0 z-40 grid h-(--apprumo-altura-abas-celular) grid-cols-5 border-t pb-[env(safe-area-inset-bottom)] md:hidden"
+  class="bg-card/90 supports-[backdrop-filter]:bg-card/75 fixed inset-x-0 bottom-0 z-40 grid h-(--apprumo-altura-abas-celular) grid-cols-5 border-t pb-[env(safe-area-inset-bottom)] shadow-[var(--apprumo-sombra-lg)] backdrop-blur-lg md:hidden"
   aria-label="Navegação principal"
 >
   @for (aba of abas.slice(0, 2); track aba.rota) {
     <a
       [routerLink]="aba.rota"
       routerLinkActive="text-primary font-semibold"
-      class="text-muted-foreground flex flex-col items-center justify-center gap-0.5 text-xs no-underline"
+      class="text-muted-foreground flex flex-col items-center justify-center gap-1 text-xs no-underline transition-colors"
     >
       <ng-icon [name]="aba.icone" class="text-[length:--spacing(5)]" />
       {{ aba.rotulo }}
@@ -132,7 +140,7 @@
   <div class="flex items-center justify-center">
     <button
       type="button"
-      class="bg-primary text-primary-foreground -mt-6 flex size-14 items-center justify-center rounded-full shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
+      class="bg-primary text-primary-foreground ring-background -mt-7 flex size-15 items-center justify-center rounded-full shadow-[var(--apprumo-sombra-destaque)] outline-none ring-4 transition-transform active:scale-95 focus-visible:ring-3 focus-visible:ring-ring/40"
       aria-label="Novo lançamento"
       aria-haspopup="dialog"
       [attr.aria-expanded]="novoAberto()"
@@ -145,7 +153,7 @@
     <a
       [routerLink]="aba.rota"
       routerLinkActive="text-primary font-semibold"
-      class="text-muted-foreground flex flex-col items-center justify-center gap-0.5 text-xs no-underline"
+      class="text-muted-foreground flex flex-col items-center justify-center gap-1 text-xs no-underline transition-colors"
     >
       <ng-icon [name]="aba.icone" class="text-[length:--spacing(5)]" />
       {{ aba.rotulo }}
@@ -160,10 +168,10 @@
     role="dialog"
     aria-modal="true"
     aria-label="Perfil e configurações"
-    class="bg-card text-card-foreground fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col gap-1 p-4 shadow-xl md:inset-y-auto md:top-16 md:right-4 md:rounded-2xl md:border"
+    class="bg-card text-card-foreground fixed inset-y-0 right-0 z-50 flex w-[min(20rem,88vw)] flex-col gap-1 p-4 shadow-[var(--apprumo-sombra-lg)] md:inset-y-auto md:top-16 md:right-4 md:rounded-3xl md:border"
   >
     <div class="mb-2 flex items-center gap-3">
-      <span class="bg-primary text-primary-foreground flex size-11 items-center justify-center overflow-hidden rounded-full font-semibold">
+      <span class="bg-primary text-primary-foreground flex size-11 items-center justify-center overflow-hidden rounded-full font-semibold shadow-[var(--apprumo-sombra-sm)]">
         @if (foto(); as url) {
           <img [src]="url" alt="" class="size-full object-cover" />
         } @else {
@@ -178,11 +186,11 @@
         <ng-icon name="lucideX" />
       </button>
     </div>
-    <p class="text-muted-foreground mt-2 px-3 text-xs font-medium tracking-wide uppercase">Personalização</p>
+    <p class="apprumo-eyebrow mt-2 px-3">Personalização</p>
     <a hlmBtn variant="ghost" class="justify-start" routerLink="/conta/aparencia">
       <ng-icon name="lucidePalette" /> Aparência
     </a>
-    <p class="text-muted-foreground mt-2 px-3 text-xs font-medium tracking-wide uppercase">Conta e segurança</p>
+    <p class="apprumo-eyebrow mt-2 px-3">Conta e segurança</p>
     <a hlmBtn variant="ghost" class="justify-start" routerLink="/conta">
       <ng-icon name="lucideUser" /> Dados da conta
     </a>
@@ -200,7 +208,7 @@
     role="dialog"
     aria-modal="true"
     aria-label="Notificações"
-    class="bg-card text-card-foreground fixed inset-y-0 right-0 z-50 flex w-[min(22rem,88vw)] flex-col gap-1 p-4 shadow-xl md:inset-y-auto md:top-16 md:right-4 md:max-h-[70vh] md:rounded-2xl md:border"
+    class="bg-card text-card-foreground fixed inset-y-0 right-0 z-50 flex w-[min(22rem,88vw)] flex-col gap-1 p-4 shadow-[var(--apprumo-sombra-lg)] md:inset-y-auto md:top-16 md:right-4 md:max-h-[70vh] md:rounded-3xl md:border"
   >
     <div class="mb-1 flex items-center gap-3">
       <h2 class="flex-1 font-semibold">Notificações</h2>
@@ -245,7 +253,7 @@
     role="dialog"
     aria-modal="true"
     aria-label="Novo lançamento"
-    class="bg-card text-card-foreground fixed inset-x-0 bottom-0 z-50 rounded-t-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-xl"
+    class="bg-card text-card-foreground fixed inset-x-0 bottom-0 z-50 rounded-t-3xl p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[var(--apprumo-sombra-lg)]"
   >
     <div class="bg-border mx-auto mb-3 h-1.5 w-10 rounded-full" aria-hidden="true"></div>
     <h2 class="mb-2 text-lg font-semibold">O que você quer lançar?</h2>
@@ -255,7 +263,7 @@
           <a
             [routerLink]="atalho.rota"
             [queryParams]="atalho.parametros"
-            class="hover:bg-muted flex items-center gap-3 rounded-2xl p-3 text-foreground no-underline"
+            class="hover:bg-muted flex items-center gap-3 rounded-2xl p-3 text-foreground no-underline transition-colors"
           >
             <span class="bg-secondary text-secondary-foreground flex size-10 items-center justify-center rounded-xl">
               <ng-icon [name]="atalho.icone" />

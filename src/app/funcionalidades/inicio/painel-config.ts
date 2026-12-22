@@ -137,6 +137,19 @@ export const NOME_QUADRINHO: Record<QuadrinhoResumo['id'], string> = {
   investido: 'Investido no mês',
 };
 
+/** Ícone de cada quadrinho do resumo — só decorativo (reaproveita ícones já usados no app). */
+export const ICONE_QUADRINHO: Record<QuadrinhoResumo['id'], string> = {
+  rendas: 'lucideBanknote',
+  despesas: 'lucideWallet',
+  pagas: 'lucideCircleCheck',
+  a_pagar: 'lucideCalendar',
+  guardado: 'lucidePiggyBank',
+  saldo_previsto: 'lucideLandmark',
+  amigos: 'lucideUsers',
+  faturas: 'lucideCreditCard',
+  investido: 'lucideChartLine',
+};
+
 function quadro(
   id: QuadroPainel['id'],
   visivel: boolean,

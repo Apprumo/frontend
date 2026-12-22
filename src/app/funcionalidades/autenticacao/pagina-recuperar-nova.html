@@ -1,7 +1,7 @@
 <app-layout-autenticacao>
   @if (!token) {
     <div class="flex flex-col items-center gap-3 text-center">
-      <h1 class="text-2xl font-bold">Redefinir senha</h1>
+      <h1 class="text-2xl apprumo-titulo">Redefinir senha</h1>
       <p class="text-muted-foreground text-sm text-balance">
         Este link de redefinição é inválido ou expirou. Solicite um novo.
       </p>
@@ -11,7 +11,8 @@
     <form [formRoot]="form">
       <hlm-field-group>
         <div class="flex flex-col items-center gap-1 text-center">
-          <h1 class="text-2xl font-bold">Redefinir senha</h1>
+          <p class="apprumo-eyebrow">Último passo</p>
+          <h1 class="text-2xl apprumo-titulo">Redefinir senha</h1>
           <p class="text-muted-foreground text-sm text-balance">
             Digite a senha nova e confirme. Não é possível colar.
           </p>
@@ -49,7 +50,7 @@
           <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
         }
         <hlm-field>
-          <button hlmBtn class="w-full" type="submit" [disabled]="form().submitting()">Confirmar</button>
+          <button hlmBtn size="lg" class="w-full" type="submit" [disabled]="form().submitting()">Confirmar</button>
         </hlm-field>
         <hlm-field>
           <p hlmFieldDescription class="text-center">

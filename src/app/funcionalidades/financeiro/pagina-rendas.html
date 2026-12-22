@@ -1,6 +1,6 @@
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold">Rendas</h1>
+    <h1 class="text-2xl apprumo-titulo">Rendas</h1>
     <div class="flex flex-wrap items-center gap-2">
       <app-seletor-mes [(mes)]="mes" />
       <a hlmBtn routerLink="/rendas/nova" [queryParams]="{ mes: mes() }">
@@ -10,13 +10,13 @@
   </header>
 
   @if (resumo(); as totais) {
-    <section class="bg-card flex items-center justify-between rounded-2xl border p-4" aria-label="Total de rendas">
+    <section class="bg-card flex items-center justify-between rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Total de rendas">
       <span class="text-muted-foreground text-sm">Rendas em {{ nomeMes() }}</span>
       <span class="apprumo-dinheiro apprumo-ganho text-xl font-semibold">{{ totais.total_rendas | dinheiro }}</span>
     </section>
     @if (totais.vale; as vale) {
       @if (vale.rendas !== '0.00' || vale.despesas !== '0.00') {
-        <section class="bg-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border p-4 text-sm" aria-label="Saldo do vale">
+        <section class="bg-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Saldo do vale">
           <span class="text-muted-foreground">Vale alimentação/refeição (fora do saldo da conta)</span>
           <span>
             Recebido <span class="apprumo-dinheiro font-semibold">{{ vale.rendas | dinheiro }}</span>
@@ -33,12 +33,12 @@
 
   @if (rendas(); as lista) {
     @if (lista.length === 0) {
-      <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center">
+      <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <p class="text-muted-foreground">Nenhuma renda em {{ nomeMes() }}.</p>
         <a hlmBtn routerLink="/rendas/nova" [queryParams]="{ mes: mes() }"><ng-icon name="lucidePlus" /> Nova renda</a>
       </div>
     } @else {
-      <ul class="bg-card divide-y rounded-2xl border" aria-label="Rendas do mês">
+      <ul class="bg-card divide-y rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Rendas do mês">
         @for (renda of lista; track renda.id) {
           <li class="flex items-center gap-3 px-4 py-3">
             <div class="min-w-0 flex-1">

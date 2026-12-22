@@ -6,7 +6,7 @@
   @if (dados(); as d) {
     <header class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-bold">{{ d.despesa.descricao }}</h1>
+        <h1 class="text-2xl apprumo-titulo">{{ d.despesa.descricao }}</h1>
         <p class="text-muted-foreground text-sm">
           {{ d.despesa.numero_parcelas }} parcelas no {{ d.despesa.cartao.nome }} · compra em
           {{ diaEMes(d.despesa.data) }}
@@ -19,25 +19,25 @@
     </header>
 
     <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resumo das parcelas">
-      <div class="bg-card rounded-2xl border p-4">
+      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <p class="text-muted-foreground text-xs">Valor total</p>
         <p class="apprumo-dinheiro text-lg font-semibold">{{ d.despesa.valor_total | dinheiro }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4">
+      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <p class="text-muted-foreground text-xs">Pagas</p>
         <p class="text-lg font-semibold">{{ d.pagas }} de {{ d.despesa.numero_parcelas }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4">
+      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <p class="text-muted-foreground text-xs">Já pago</p>
         <p class="apprumo-dinheiro apprumo-ganho text-lg font-semibold">{{ d.ja_pago | dinheiro }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4">
+      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <p class="text-muted-foreground text-xs">Falta pagar</p>
         <p class="apprumo-dinheiro text-lg font-semibold">{{ d.falta_pagar | dinheiro }}</p>
       </div>
     </section>
 
-    <ul class="bg-card divide-y rounded-2xl border" aria-label="Parcelas">
+    <ul class="bg-card divide-y rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Parcelas">
       @for (p of d.parcelas; track p.id) {
         <li class="flex flex-wrap items-center gap-3 px-4 py-3">
           <span class="w-12 font-semibold">{{ p.numero }}ª</span>

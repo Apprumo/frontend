@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { lucideUpload } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { firstValueFrom } from 'rxjs';
@@ -29,7 +31,8 @@ function ultimoDiaDo(mes: string): string {
 /** J29, etapa 1 — Enviar o extrato, a fatura ou a planilha do Excel. O arquivo é lido e descartado. */
 @Component({
   selector: 'app-pagina-importar',
-  imports: [RouterLink, HlmButtonImports, HlmInputImports, PipeDinheiro, AjustePlanilha, SeletorMes],
+  imports: [RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, AjustePlanilha, SeletorMes],
+  providers: [provideIcons({ lucideUpload })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-importar.html',
 })

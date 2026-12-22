@@ -1,5 +1,17 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import {
+  lucideBanknote,
+  lucideCalendar,
+  lucideChartLine,
+  lucideCircleCheck,
+  lucideCreditCard,
+  lucideLandmark,
+  lucidePiggyBank,
+  lucideUsers,
+  lucideWallet,
+} from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 import { coresDoGrafico, FatiaGrafico, GraficoFatias, TipoGraficoFatias } from '../../compartilhado/grafico-fatias';
@@ -8,7 +20,7 @@ import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { GraficoCarteira, QuadrinhoResumo, QuadroPainel } from '../autenticacao/preferencias.service';
 import { CLASSE_SITUACAO_FATURA, ROTULO_SITUACAO_FATURA } from '../cartoes/rotulos';
 import { CLASSE_SITUACAO, ROTULO_SITUACAO } from '../financeiro/rotulos';
-import { NOME_QUADRINHO, NOME_QUADRO } from './painel-config';
+import { ICONE_QUADRINHO, NOME_QUADRINHO, NOME_QUADRO } from './painel-config';
 import { NumerosResumo, Painel } from './painel.service';
 
 const LARGURA = 300;
@@ -30,7 +42,20 @@ function mesAbreviado(mes: string): string {
  */
 @Component({
   selector: 'app-quadro-painel',
-  imports: [RouterLink, HlmButtonImports, PipeDinheiro, GraficoFatias],
+  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, GraficoFatias],
+  providers: [
+    provideIcons({
+      lucideBanknote,
+      lucideCalendar,
+      lucideChartLine,
+      lucideCircleCheck,
+      lucideCreditCard,
+      lucideLandmark,
+      lucidePiggyBank,
+      lucideUsers,
+      lucideWallet,
+    }),
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quadro-painel.html',
 })
@@ -43,6 +68,7 @@ export class QuadroPainelComponente {
   readonly semDestaque = input(false);
 
   protected readonly nomeQuadro = NOME_QUADRO;
+  protected readonly iconeQuadrinho = ICONE_QUADRINHO;
   protected readonly diaEMes = diaEMes;
   protected readonly rotuloSituacao = ROTULO_SITUACAO;
   protected readonly classeSituacao = CLASSE_SITUACAO;

@@ -13,3 +13,10 @@ export const CLASSE_SITUACAO_FATURA: Record<SituacaoFatura, string> = {
   paga: 'apprumo-ganho',
   atrasada: 'apprumo-perda',
 };
+
+export const SELO_SITUACAO_FATURA: Record<SituacaoFatura, string> = {
+  aberta: 'apprumo-selo-neutro',
+  fechada_a_pagar: 'apprumo-selo-primaria',
+  paga: 'apprumo-selo-sucesso',
+  atrasada: 'apprumo-selo-perigo',
+};

@@ -1,6 +1,9 @@
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold">Início</h1>
+    <div class="flex flex-col gap-0.5">
+      <p class="apprumo-eyebrow">{{ nomeMes() }}</p>
+      <h1 class="text-2xl apprumo-titulo">Início</h1>
+    </div>
     <div class="flex flex-wrap items-center gap-2">
       <app-seletor-mes [(mes)]="mes" />
       @if (!editando()) {
@@ -17,7 +20,7 @@
   }
 
   @if (editando()) {
-    <section class="bg-card sticky top-2 z-10 flex flex-col gap-3 rounded-2xl border p-4 shadow-sm" aria-label="Personalizar painel">
+    <section class="bg-card sticky top-2 z-10 flex flex-col gap-3 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Personalizar painel">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <p class="text-sm font-medium">Arraste pelo ⠿ ou use as setas. Tudo vale também no celular.</p>
         <div class="flex flex-wrap gap-2">
@@ -44,9 +47,14 @@
 
   @if (painel(); as p) {
     @if (vazio() && !editando()) {
-      <section class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-6 text-center">
-        <p class="text-muted-foreground">Nada lançado em {{ nomeMes() }} ainda.</p>
-        <div class="flex flex-wrap justify-center gap-2">
+      <section class="relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)]">
+        <div class="apprumo-aura" aria-hidden="true"></div>
+        <div class="apprumo-textura-pontos absolute inset-0" aria-hidden="true"></div>
+        <span class="bg-secondary text-secondary-foreground relative flex size-12 items-center justify-center rounded-full" aria-hidden="true">
+          <ng-icon name="lucideWallet" class="text-[length:--spacing(5)]" />
+        </span>
+        <p class="text-muted-foreground relative">Nada lançado em {{ nomeMes() }} ainda.</p>
+        <div class="relative flex flex-wrap justify-center gap-2">
           <a hlmBtn routerLink="/despesas/nova">Nova despesa</a>
           <a hlmBtn variant="outline" routerLink="/rendas/nova">Nova renda</a>
         </div>
@@ -58,27 +66,42 @@
       <div class="flex flex-col gap-4 md:hidden">
         @if (resumoVisivel()) {
           @if (destaque(); as d) {
-            <section class="bg-primary text-primary-foreground flex flex-col gap-1 rounded-3xl p-5" [attr.aria-label]="nomeQuadrinho[d.id]">
-              <span class="text-sm opacity-90">{{ nomeQuadrinho[d.id] }} · {{ nomeMes() }}</span>
+            <section
+              class="text-primary-foreground relative flex flex-col gap-1 overflow-hidden rounded-3xl p-5 shadow-[var(--apprumo-sombra-destaque)]"
+              style="background: var(--apprumo-gradiente-primaria)"
+              [attr.aria-label]="nomeQuadrinho[d.id]"
+            >
+              <div class="apprumo-aura" aria-hidden="true"></div>
+              <div class="relative flex items-center justify-between gap-2">
+                <span class="text-sm opacity-90">{{ nomeQuadrinho[d.id] }} · {{ nomeMes() }}</span>
+                <span class="flex size-8 items-center justify-center rounded-full bg-white/15" aria-hidden="true">
+                  <ng-icon [name]="iconeQuadrinho[d.id]" class="text-[length:--spacing(4)]" />
+                </span>
+              </div>
               @if (p.resumo[d.id] === null) {
-                <span class="text-lg">Em breve</span>
+                <span class="relative text-lg">Em breve</span>
               } @else {
-                <span class="apprumo-dinheiro text-3xl font-bold">{{ p.resumo[d.id] | dinheiro }}</span>
+                <span class="apprumo-dinheiro apprumo-titulo relative text-3xl">{{ p.resumo[d.id] | dinheiro }}</span>
               }
               @if (d.id === 'saldo_previsto') {
-                <span class="text-sm opacity-90">Saldo atual {{ p.resumo.saldo_atual | dinheiro }}</span>
+                <span class="relative text-sm opacity-90">Saldo atual {{ p.resumo.saldo_atual | dinheiro }}</span>
               }
             </section>
           }
           <section aria-label="Resumo do mês" class="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1">
             @for (q of exibido().resumo; track q.id) {
               @if (q.visivel && !q.destaque) {
-                <div class="bg-card flex min-w-[44%] snap-start flex-col gap-1 rounded-2xl border p-4">
-                  <span class="text-muted-foreground text-xs">{{ nomeQuadrinho[q.id] }}</span>
+                <div class="bg-muted/60 ring-border/60 flex min-w-[44%] snap-start flex-col gap-2 rounded-2xl p-4 ring-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-muted-foreground text-xs font-medium">{{ nomeQuadrinho[q.id] }}</span>
+                    <span class="bg-background text-muted-foreground flex size-6 items-center justify-center rounded-full" aria-hidden="true">
+                      <ng-icon [name]="iconeQuadrinho[q.id]" class="text-[length:--spacing(3.5)]" />
+                    </span>
+                  </div>
                   @if (p.resumo[q.id] === null) {
                     <span class="text-muted-foreground text-sm">Em breve</span>
                   } @else {
-                    <span class="apprumo-dinheiro text-lg font-semibold" [class.apprumo-perda]="tomDestaque(p.resumo[q.id])" [class.apprumo-ganho]="q.id === 'rendas'">
+                    <span class="apprumo-dinheiro apprumo-titulo text-lg" [class.apprumo-perda]="tomDestaque(p.resumo[q.id])" [class.apprumo-ganho]="q.id === 'rendas'">
                       {{ p.resumo[q.id] | dinheiro }}
                     </span>
                   }
@@ -114,7 +137,7 @@
             }
           </div>
           @if (quadroCelular(); as q) {
-            <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4" role="tabpanel">
+            <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" role="tabpanel">
               <app-quadro-painel [quadro]="q" [painel]="p" [resumo]="exibido().resumo" [grafico]="grafico()" />
             </section>
           }
@@ -126,7 +149,7 @@
     <div class="grid-cols-1 gap-4 md:grid-cols-6" [class]="editando() ? 'grid' : 'hidden md:grid'">
       @for (q of visiveis(); track q.id; let primeiro = $first, ultimo = $last) {
         <section
-          class="bg-card flex flex-col gap-3 rounded-2xl border p-4"
+          class="bg-card flex flex-col gap-3 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30"
           [class]="classeTamanho[q.tamanho] + (editando() ? ' ring-primary/30 ring-2' : '')"
           [attr.aria-label]="nomeQuadro[q.id]"
           (dragover)="permitirSoltar($event)"

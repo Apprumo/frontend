@@ -1,16 +1,21 @@
 <div class="mx-auto flex w-full max-w-6xl flex-col gap-5 p-4 md:p-6">
-  <header class="flex flex-col gap-1">
-    <h1 class="text-2xl font-bold">Revisar importação</h1>
-    <ol class="text-muted-foreground flex gap-3 text-sm" aria-label="Etapas">
-      <li>Enviar</li>
-      <li [class.text-foreground]="!resultado()" [class.font-medium]="!resultado()">Revisar e corrigir</li>
-      <li [class.text-foreground]="resultado()" [class.font-medium]="resultado()">Confirmar</li>
+  <header class="flex flex-col gap-2">
+    <p class="apprumo-eyebrow">Extrato, fatura ou planilha</p>
+    <h1 class="text-2xl apprumo-titulo">Revisar importação</h1>
+    <ol class="apprumo-etapas mt-1" aria-label="Etapas">
+      <li data-feita>Enviar</li>
+      <li [attr.data-atual]="!resultado() ? '' : null" [attr.data-feita]="resultado() ? '' : null">Revisar e corrigir</li>
+      <li [attr.data-atual]="resultado() ? '' : null">Confirmar</li>
     </ol>
   </header>
 
   @if (resultado(); as texto) {
-    <section class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center" role="status">
-      <p class="apprumo-ganho font-semibold">{{ texto }}</p>
+    <section class="relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)]" role="status">
+      <div class="apprumo-aura" aria-hidden="true"></div>
+      <span class="bg-(--apprumo-cor-sucesso)/15 text-(--apprumo-cor-sucesso) relative flex size-12 items-center justify-center rounded-full" aria-hidden="true">
+        <ng-icon name="lucideCircleCheck" class="text-[length:--spacing(6)]" />
+      </span>
+      <p class="apprumo-ganho apprumo-titulo relative text-lg">{{ texto }}</p>
       <div class="flex flex-wrap justify-center gap-2">
         <button hlmBtn type="button" (click)="irPara('/despesas')">Ver despesas</button>
         <button hlmBtn variant="outline" type="button" (click)="irPara('/importar')">Importar outro</button>
@@ -26,17 +31,29 @@
       </p>
       @if (i.totais; as t) {
         <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Totais">
-          <div class="bg-card rounded-2xl border p-4"><p class="text-muted-foreground text-xs">Selecionados</p><p class="text-lg font-semibold">{{ t.selecionados }}</p></div>
-          <div class="bg-card rounded-2xl border p-4"><p class="text-muted-foreground text-xs">Despesas (sua parte)</p><p class="apprumo-dinheiro text-lg font-semibold">{{ t.despesas | dinheiro }}</p></div>
-          <div class="bg-card rounded-2xl border p-4"><p class="text-muted-foreground text-xs">Entradas</p><p class="apprumo-dinheiro apprumo-ganho text-lg font-semibold">{{ t.entradas | dinheiro }}</p></div>
-          <div class="bg-card rounded-2xl border p-4"><p class="text-muted-foreground text-xs">A receber de amigos</p><p class="apprumo-dinheiro text-lg font-semibold">{{ t.a_receber | dinheiro }}</p></div>
+          <div class="apprumo-cartao p-4">
+            <p class="text-muted-foreground text-xs">Selecionados</p>
+            <p class="apprumo-titulo text-lg">{{ t.selecionados }}</p>
+          </div>
+          <div class="apprumo-cartao p-4">
+            <p class="text-muted-foreground text-xs">Despesas (sua parte)</p>
+            <p class="apprumo-dinheiro apprumo-titulo text-lg">{{ t.despesas | dinheiro }}</p>
+          </div>
+          <div class="apprumo-cartao p-4">
+            <p class="text-muted-foreground text-xs">Entradas</p>
+            <p class="apprumo-dinheiro apprumo-ganho apprumo-titulo text-lg">{{ t.entradas | dinheiro }}</p>
+          </div>
+          <div class="apprumo-cartao p-4">
+            <p class="text-muted-foreground text-xs">A receber de amigos</p>
+            <p class="apprumo-dinheiro apprumo-titulo text-lg">{{ t.a_receber | dinheiro }}</p>
+          </div>
         </section>
       }
       <div class="flex flex-wrap gap-2">
         <button hlmBtn size="sm" variant="outline" type="button" (click)="marcarTodas(true)">Marcar todos</button>
         <button hlmBtn size="sm" variant="outline" type="button" (click)="marcarTodas(false)">Desmarcar todos</button>
       </div>
-      <div class="bg-card overflow-x-auto rounded-2xl border">
+      <div class="bg-card overflow-x-auto rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
         <table class="w-full min-w-[46rem] text-sm">
           <thead class="text-muted-foreground text-left text-xs">
             <tr>
