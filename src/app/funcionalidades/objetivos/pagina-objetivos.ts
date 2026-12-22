@@ -17,13 +17,14 @@ import {
   Simulacao,
 } from './objetivos.service';
 import { CLASSE_STATUS, ROTULO_STATUS, SELO_STATUS } from './rotulos';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 type Aba = 'meus' | 'simulador' | 'guardar';
 
 /** J15–J17 — Objetivos em três abas: meus objetivos, simulador e guardar todo mês. */
 @Component({
   selector: 'app-pagina-objetivos',
-  imports: [RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro],
+  imports: [RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, IndicadorCarregamento],
   providers: [provideIcons({ lucidePlus, lucideShieldCheck })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-objetivos.html',

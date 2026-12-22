@@ -5,7 +5,7 @@
   </header>
 
   @if (carregando()) {
-    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+    <app-carregando />
   } @else {
     <form [formRoot]="form" class="apprumo-cartao flex flex-col gap-5 p-4 md:p-6">
       <hlm-field>

@@ -162,7 +162,7 @@
                   </div>
                 }
               } @else {
-                <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+                <app-carregando />
               }
             </section>
           } @else if (l.amigos.length > 0) {
@@ -170,7 +170,7 @@
           }
         </div>
       } @else if (!erro()) {
-        <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+        <app-carregando />
       }
     }
 

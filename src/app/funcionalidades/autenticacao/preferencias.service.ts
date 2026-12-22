@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { tap } from 'rxjs';
 
 import { ambiente } from '../../nucleo/ambiente';
 import { Aparencia } from '../../nucleo/servico-tema';
@@ -61,6 +62,10 @@ export type RespostaPainel = PreferenciaPainel & { mensagem: string; atualizado_
 export class ServicoPreferencias {
   private readonly http = inject(HttpClient);
 
+  // Preferência do painel muda pouco: guarda a última para o Início aparecer
+  // na hora ao voltar pra tela, e atualiza por trás com a resposta da API.
+  private ultimaPainel: RespostaPainel | null = null;
+
   obterAparencia() {
     return this.http.get<RespostaAparencia>(`${ambiente.apiUrl}/auth/usuario/aparencia/`);
   }
@@ -72,12 +77,25 @@ export class ServicoPreferencias {
     );
   }
 
+  ultimoPainelCache(): RespostaPainel | null {
+    return this.ultimaPainel;
+  }
+
+  /** Limpa o que ficou em cache (ex.: saiu da conta — não pode vazar pra outra). */
+  invalidar(): void {
+    this.ultimaPainel = null;
+  }
+
   obterPainel() {
-    return this.http.get<RespostaPainel>(`${ambiente.apiUrl}/auth/usuario/painel/`);
+    return this.http
+      .get<RespostaPainel>(`${ambiente.apiUrl}/auth/usuario/painel/`)
+      .pipe(tap((resposta) => (this.ultimaPainel = resposta)));
   }
 
   /** Manda só o que mudou; a API valida contra a lista fechada (§14.5, §14.6). */
   salvarPainel(parcial: Partial<PreferenciaPainel>) {
-    return this.http.patch<RespostaPainel>(`${ambiente.apiUrl}/auth/usuario/painel/`, parcial);
+    return this.http
+      .patch<RespostaPainel>(`${ambiente.apiUrl}/auth/usuario/painel/`, parcial)
+      .pipe(tap((resposta) => (this.ultimaPainel = resposta)));
   }
 }

@@ -64,7 +64,7 @@
   }
 
   @if (despesas() === null) {
-    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+    <app-carregando />
   } @else if (despesas()?.length === 0) {
     <div class="relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)]">
       <div class="apprumo-aura" aria-hidden="true"></div>

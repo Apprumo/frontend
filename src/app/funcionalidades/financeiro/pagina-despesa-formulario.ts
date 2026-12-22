@@ -33,6 +33,7 @@ import { Categoria, ServicoCategoria } from './categorias.service';
 import { Despesa, FormaPagamento, PedidoDespesa, Repeticao, ServicoDespesa } from './despesas.service';
 import { ServicoParcelamento, SimulacaoParcelas } from './parcelas.service';
 import { FORMAS_NO_CARTAO, PADRAO_VALOR, valorParaApi, valorParaCampo } from './rotulos';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 const OPCAO_NOVA_CATEGORIA = '__nova__';
 
@@ -49,6 +50,7 @@ const OPCAO_NOVA_CATEGORIA = '__nova__';
     HlmInputImports,
     CaixaDialogo,
     DivisaoCompartilhada,
+    IndicadorCarregamento,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-despesa-formulario.html',

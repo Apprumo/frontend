@@ -18,6 +18,7 @@ import { PADRAO_VALOR, valorParaApi, valorParaCampo } from '../financeiro/rotulo
 import { Ativo, ServicoInvestimento } from '../investimentos/investimentos.service';
 import { Objetivo, ServicoObjetivo } from '../objetivos/objetivos.service';
 import {
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
   Importacao,
   LinhaImportada,
   OPCOES_VIRA,
@@ -50,7 +51,7 @@ const NOVA = '__nova__';
 /** J29, etapas 2 e 3 — Revisar, corrigir e confirmar. Totais vêm da API. */
 @Component({
   selector: 'app-pagina-revisar',
-  imports: [NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, DivisaoCompartilhada],
+  imports: [NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, DivisaoCompartilhada, IndicadorCarregamento],
   providers: [provideIcons({ lucideCircleCheck })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-revisar.html',

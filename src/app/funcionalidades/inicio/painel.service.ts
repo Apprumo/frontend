@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { tap } from 'rxjs';
 
 import { ambiente } from '../../nucleo/ambiente';
 import { SituacaoFatura } from '../cartoes/cartoes.service';
@@ -64,7 +65,23 @@ export type Painel = {
 export class ServicoPainel {
   private readonly http = inject(HttpClient);
 
+  // Último painel recebido por mês: ao voltar pro Início a tela mostra isso na
+  // hora (sem piscar o carregando) enquanto busca por trás a versão atual.
+  private readonly cache = new Map<string, Painel>();
+
+  ultimoCache(mes: string): Painel | null {
+    return this.cache.get(mes) ?? null;
+  }
+
+  /** Chamado depois de qualquer alteração (despesa, parcela, importação…): o
+   * próximo `obter()` não deve devolver um número que já ficou velho. */
+  invalidar(): void {
+    this.cache.clear();
+  }
+
   obter(mes: string) {
-    return this.http.get<Painel>(`${ambiente.apiUrl}/painel/`, { params: { mes } });
+    return this.http
+      .get<Painel>(`${ambiente.apiUrl}/painel/`, { params: { mes } })
+      .pipe(tap((painel) => this.cache.set(mes, painel)));
   }
 }

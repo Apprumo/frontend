@@ -89,7 +89,7 @@
       <button hlmBtn variant="destructive" type="button" (click)="abrir('excluir')">Excluir ativo</button>
     </div>
   } @else if (!erro()) {
-    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+    <app-carregando />
   }
 </div>
 

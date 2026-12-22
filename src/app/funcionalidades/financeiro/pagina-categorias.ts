@@ -19,6 +19,7 @@ import { firstValueFrom, map } from 'rxjs';
 import { CaixaDialogo } from '../../compartilhado/caixa-dialogo';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Categoria, ServicoCategoria } from './categorias.service';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 /** J6 — Categorias do usuário. Toda despesa precisa de uma. */
 @Component({
@@ -31,6 +32,7 @@ import { Categoria, ServicoCategoria } from './categorias.service';
     HlmFieldImports,
     HlmInputImports,
     CaixaDialogo,
+    IndicadorCarregamento,
   ],
   providers: [provideIcons({ lucidePencil, lucideTrash2, lucideCheck, lucideX, lucideTags })],
   changeDetection: ChangeDetectionStrategy.OnPush,

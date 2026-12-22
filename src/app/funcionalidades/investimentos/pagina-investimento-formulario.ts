@@ -11,13 +11,14 @@ import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { PADRAO_VALOR, valorParaApi, valorParaCampo } from '../financeiro/rotulos';
 import { PedidoAtivo, ServicoInvestimento, TipoAtivo } from './investimentos.service';
 import { TIPOS_ATIVO } from './rotulos';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 const QUANTIDADE = /^(\d+([.,]\d{1,8})?)?$/;
 
 /** J18 — Novo ativo e edição. Na edição, a posição muda só por aporte, resgate ou atualização. */
 @Component({
   selector: 'app-pagina-investimento-formulario',
-  imports: [FormRoot, FormField, HlmButtonImports, HlmFieldImports, HlmInputImports],
+  imports: [FormRoot, FormField, HlmButtonImports, HlmFieldImports, HlmInputImports, IndicadorCarregamento],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-investimento-formulario.html',
 })

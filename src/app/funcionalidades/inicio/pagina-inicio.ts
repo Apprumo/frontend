@@ -54,6 +54,7 @@ import {
 } from './painel-config';
 import { Painel, ServicoPainel } from './painel.service';
 import { QuadroPainelComponente } from './quadro-painel';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 type Layout = Pick<PreferenciaPainel, 'quadros' | 'resumo'>;
 
@@ -65,7 +66,7 @@ type Layout = Pick<PreferenciaPainel, 'quadros' | 'resumo'>;
  */
 @Component({
   selector: 'app-pagina-inicio',
-  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, QuadroPainelComponente],
+  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, QuadroPainelComponente, IndicadorCarregamento],
   providers: [
     provideIcons({
       lucideArrowDown,
@@ -143,6 +144,14 @@ export class PaginaInicio {
       const mes = this.mes();
       untracked(() => this.carregar(mes));
     });
+
+    // Preferência do painel já visitada nesta sessão: mostra o layout salvo na
+    // hora (evita o quadro em branco ao voltar pro Início) e atualiza por trás.
+    const prefsEmCache = this.preferencias.ultimoPainelCache();
+    if (prefsEmCache) {
+      this.layout.set({ quadros: prefsEmCache.quadros, resumo: prefsEmCache.resumo });
+      this.grafico.set(prefsEmCache.grafico_carteira);
+    }
     this.preferencias.obterPainel().subscribe({
       next: (p) => {
         this.layout.set({ quadros: p.quadros, resumo: p.resumo });
@@ -154,10 +163,15 @@ export class PaginaInicio {
 
   private carregar(mes: string): void {
     this.erro.set(null);
+    // Painel já carregado antes para este mês: mostra na hora (sem o spinner
+    // piscar de novo) enquanto a versão atual é buscada por trás.
+    this.painel.set(this.api.ultimoCache(mes));
     this.api.obter(mes).subscribe({
       next: (painel) => this.painel.set(painel),
       error: (erro) => {
-        this.painel.set(null);
+        if (!this.api.ultimoCache(mes)) {
+          this.painel.set(null);
+        }
         this.erro.set(mensagemDaApi(erro, 'Não foi possível carregar o painel.'));
       },
     });

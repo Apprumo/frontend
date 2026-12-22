@@ -72,7 +72,7 @@
           </div>
         </section>
       } @else {
-        <p class="text-muted-foreground text-sm" role="status">Carregando a fatura…</p>
+        <app-carregando rotulo="Carregando a fatura" />
       }
     </div>
 
@@ -115,6 +115,6 @@
       </section>
     }
   } @else if (!erro()) {
-    <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+    <app-carregando />
   }
 </div>

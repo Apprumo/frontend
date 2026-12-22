@@ -9,11 +9,12 @@ import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Cartao, ServicoCartao } from './cartoes.service';
 import { CLASSE_SITUACAO_FATURA, ROTULO_SITUACAO_FATURA } from './rotulos';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 /** J11 — Cartões. Cada cartão é um bloco clicável inteiro que abre a fatura (J25). */
 @Component({
   selector: 'app-pagina-cartoes',
-  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro],
+  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, IndicadorCarregamento],
   providers: [provideIcons({ lucidePlus, lucideCreditCard })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-cartoes.html',

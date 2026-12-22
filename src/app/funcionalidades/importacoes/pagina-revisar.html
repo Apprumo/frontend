@@ -126,7 +126,7 @@
         <button hlmBtn type="button" [disabled]="confirmando()" (click)="confirmar()">Confirmar importação</button>
       </div>
     } @else if (!erro()) {
-      <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+      <app-carregando />
     }
   }
 </div>
