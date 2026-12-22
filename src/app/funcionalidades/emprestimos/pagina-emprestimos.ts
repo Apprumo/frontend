@@ -12,6 +12,7 @@ import {
   ROTULO_SITUACAO,
   SELO_SITUACAO,
   ServicoEmprestimos,
+  SituacaoEmprestimo,
 } from './emprestimos.service';
 
 /** Fase 6 — visão consolidada "a receber" / "a pagar" (§8 da especificação). */
@@ -92,7 +93,7 @@ import {
                         <span class="apprumo-selo apprumo-selo-perigo">Atrasado</span>
                       }
                     </span>
-                    <span class="apprumo-selo mt-1" [class]="selosituacao[item.situacao]">{{ rotuloSituacao[item.situacao] }}</span>
+                    <span class="apprumo-selo mt-1" [class]="selo(item.situacao)">{{ rotulo(item.situacao) }}</span>
                   </span>
                   <span class="apprumo-dinheiro apprumo-titulo shrink-0 text-lg">{{ item.saldo_pendente | dinheiro }}</span>
                 </a>
@@ -107,10 +108,18 @@ import {
 export class PaginaEmprestimos {
   private readonly api = inject(ServicoEmprestimos);
 
-  protected readonly rotuloSituacao = ROTULO_SITUACAO;
-  protected readonly selosituacao = SELO_SITUACAO;
   protected readonly resumo = signal<ResumoEmprestimos | null>(null);
   protected readonly erro = signal<string | null>(null);
+
+  /** Indexação isolada aqui (não no template): o contexto do ng-template
+   * compartilhado via NgTemplateOutlet não propaga o tipo literal de `situacao`. */
+  protected rotulo(situacao: SituacaoEmprestimo): string {
+    return ROTULO_SITUACAO[situacao];
+  }
+
+  protected selo(situacao: SituacaoEmprestimo): string {
+    return SELO_SITUACAO[situacao];
+  }
 
   constructor() {
     this.api.resumo().subscribe({
