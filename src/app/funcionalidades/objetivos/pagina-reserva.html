@@ -1,13 +1,16 @@
 <div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
   <header class="flex items-center justify-between gap-3">
-    <h1 class="text-2xl apprumo-titulo">Reserva de emergência</h1>
+    <div class="flex flex-col gap-0.5">
+      <p class="apprumo-eyebrow">Proteção para imprevistos</p>
+      <h1 class="text-2xl apprumo-titulo">Reserva de emergência</h1>
+    </div>
     <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
   </header>
 
   @if (carregando()) {
     <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
   } @else {
-    <section class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+    <section class="apprumo-cartao flex flex-col gap-5 p-4 md:p-6">
       <p class="text-muted-foreground text-sm">
         Dinheiro para imprevistos, como perder a renda ou um conserto urgente. O alvo usa seus gastos
         fixos de hoje e acompanha quando eles mudam.
@@ -21,9 +24,11 @@
               type="button"
               role="radio"
               [attr.aria-checked]="modelo() === m.id"
-              class="flex flex-col items-start rounded-2xl border p-3 text-left"
+              class="flex flex-col items-start rounded-2xl border p-3 text-left transition-colors duration-150"
               [class.border-primary]="modelo() === m.id"
-              [class.bg-muted]="modelo() === m.id"
+              [class.bg-primary/5]="modelo() === m.id"
+              [class.ring-1]="modelo() === m.id"
+              [class.ring-primary/30]="modelo() === m.id"
               (click)="modelo.set(m.id)"
             >
               <span class="font-medium">{{ m.rotulo }}</span>
@@ -48,7 +53,7 @@
       }
 
       @if (previa(); as p) {
-        <p class="bg-muted rounded-2xl p-3 text-sm" role="status">
+        <p class="bg-secondary/60 text-secondary-foreground rounded-2xl p-3 text-sm" role="status">
           Gastos fixos por mês (inclusive no vale): <span class="apprumo-dinheiro">{{ p.gastos | dinheiro }}</span> ·
           alvo da reserva: <strong class="apprumo-dinheiro">{{ p.alvo | dinheiro }}</strong>
         </p>

@@ -1,6 +1,9 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl apprumo-titulo">Despesas</h1>
+    <div class="flex flex-col gap-0.5">
+      <p class="apprumo-eyebrow">{{ nomeMes() }}</p>
+      <h1 class="text-2xl apprumo-titulo">Despesas</h1>
+    </div>
     <div class="flex flex-wrap items-center gap-2">
       <app-seletor-mes [(mes)]="mes" />
       <a hlmBtn routerLink="/despesas/nova" class="hidden md:inline-flex">
@@ -11,19 +14,19 @@
 
   @if (resumo(); as totais) {
     <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Totais do mês">
-      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <div class="apprumo-cartao p-4">
         <p class="text-muted-foreground text-xs">Total do mês</p>
         <p class="apprumo-dinheiro text-lg font-semibold">{{ totais.total_despesas | dinheiro }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <div class="apprumo-cartao p-4">
         <p class="text-muted-foreground text-xs">Já pagas</p>
         <p class="apprumo-dinheiro apprumo-ganho text-lg font-semibold">{{ totais.despesas_pagas | dinheiro }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <div class="apprumo-cartao p-4">
         <p class="text-muted-foreground text-xs">A pagar</p>
         <p class="apprumo-dinheiro text-lg font-semibold">{{ totais.despesas_a_pagar | dinheiro }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <div class="apprumo-cartao p-4">
         <p class="text-muted-foreground text-xs">Atrasadas</p>
         <p class="apprumo-dinheiro apprumo-perda text-lg font-semibold">{{ totais.despesas_atrasadas | dinheiro }}</p>
       </div>
@@ -40,13 +43,14 @@
     }
   }
 
-  <div class="flex gap-2 overflow-x-auto" role="group" aria-label="Filtrar despesas">
+  <div class="bg-muted inline-flex w-fit gap-1 overflow-x-auto rounded-full p-1" role="group" aria-label="Filtrar despesas">
     @for (opcao of filtros; track opcao.id) {
       <button
         hlmBtn
         size="sm"
         type="button"
-        [variant]="filtro() === opcao.id ? 'default' : 'outline'"
+        class="rounded-full"
+        [variant]="filtro() === opcao.id ? 'default' : 'ghost'"
         [attr.aria-pressed]="filtro() === opcao.id"
         (click)="filtro.set(opcao.id)"
       >
@@ -62,14 +66,18 @@
   @if (despesas() === null) {
     <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
   } @else if (despesas()?.length === 0) {
-    <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
-      <p class="text-muted-foreground">Nenhum lançamento em {{ nomeMes() }}.</p>
-      <a hlmBtn routerLink="/despesas/nova"><ng-icon name="lucidePlus" /> Nova despesa</a>
+    <div class="relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)]">
+      <div class="apprumo-aura" aria-hidden="true"></div>
+      <span class="bg-secondary text-secondary-foreground relative flex size-12 items-center justify-center rounded-full" aria-hidden="true">
+        <ng-icon name="lucideWallet" class="text-[length:--spacing(5)]" />
+      </span>
+      <p class="text-muted-foreground relative">Nenhum lançamento em {{ nomeMes() }}.</p>
+      <a hlmBtn class="relative" routerLink="/despesas/nova"><ng-icon name="lucidePlus" /> Nova despesa</a>
     </div>
   } @else if (visiveis().length === 0) {
-    <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">Nada neste filtro.</p>
+    <p class="apprumo-cartao text-muted-foreground p-6 text-center">Nada neste filtro.</p>
   } @else {
-    <ul class="bg-card divide-y rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Despesas do mês">
+    <ul class="apprumo-cartao divide-y p-0" aria-label="Despesas do mês">
       @for (despesa of visiveis(); track despesa.id) {
         <li class="flex items-center gap-3 px-4 py-3">
           <div class="min-w-0 flex-1">
@@ -104,7 +112,7 @@
             } @else {
               <span class="apprumo-dinheiro font-semibold">{{ despesa.valor | dinheiro }}</span>
             }
-            <span class="text-xs font-medium" [class]="classeSituacao[despesa.situacao]">
+            <span class="apprumo-selo" [class]="selosituacao[despesa.situacao]">
               {{ rotuloSituacao[despesa.situacao] }}
             </span>
           </div>

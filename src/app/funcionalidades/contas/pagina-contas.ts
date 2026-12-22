@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePlus, lucideUpload } from '@ng-icons/lucide';
+import { lucideLandmark, lucidePlus, lucideUpload } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 import { diaEMes } from '../../compartilhado/mes';
@@ -12,12 +12,15 @@ import { ContaBancaria, ROTULO_TIPO_CONTA, ServicoContas, textoFormatos } from '
 @Component({
   selector: 'app-pagina-contas',
   imports: [RouterLink, NgIcon, HlmButtonImports],
-  providers: [provideIcons({ lucidePlus, lucideUpload })],
+  providers: [provideIcons({ lucideLandmark, lucidePlus, lucideUpload })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
       <header class="flex flex-wrap items-center justify-between gap-3">
-        <h1 class="text-2xl apprumo-titulo">Contas bancárias</h1>
+        <div class="flex flex-col gap-0.5">
+          <p class="apprumo-eyebrow">De onde vem o extrato</p>
+          <h1 class="text-2xl apprumo-titulo">Contas bancárias</h1>
+        </div>
         <div class="flex gap-2">
           <a hlmBtn variant="outline" routerLink="/importar"><ng-icon name="lucideUpload" /> Importar extrato</a>
           <a hlmBtn routerLink="/contas/nova"><ng-icon name="lucidePlus" /> Nova conta</a>
@@ -31,18 +34,27 @@ import { ContaBancaria, ROTULO_TIPO_CONTA, ServicoContas, textoFormatos } from '
       }
       @if (contas(); as lista) {
         @if (lista.length === 0) {
-          <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
-            <p class="text-muted-foreground">Nenhuma conta ainda.</p>
-            <a hlmBtn routerLink="/contas/nova"><ng-icon name="lucidePlus" /> Nova conta</a>
+          <div class="relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)]">
+            <div class="apprumo-aura" aria-hidden="true"></div>
+            <span class="bg-secondary text-secondary-foreground relative flex size-12 items-center justify-center rounded-full" aria-hidden="true">
+              <ng-icon name="lucideLandmark" class="text-[length:--spacing(5)]" />
+            </span>
+            <p class="text-muted-foreground relative">Nenhuma conta ainda.</p>
+            <a hlmBtn class="relative" routerLink="/contas/nova"><ng-icon name="lucidePlus" /> Nova conta</a>
           </div>
         } @else {
           <ul class="grid gap-3 sm:grid-cols-2" aria-label="Suas contas">
             @for (c of lista; track c.id) {
-              <li class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+              <li class="apprumo-cartao flex flex-col gap-3 p-4 text-sm">
                 <div class="flex items-start justify-between gap-2">
-                  <span>
-                    <span class="block font-semibold">{{ c.apelido }}</span>
-                    <span class="text-muted-foreground text-xs">{{ rotuloTipo[c.tipo] }} · {{ c.nome_banco }}</span>
+                  <span class="flex items-start gap-3">
+                    <span class="bg-secondary text-secondary-foreground flex size-9 shrink-0 items-center justify-center rounded-full" aria-hidden="true">
+                      <ng-icon name="lucideLandmark" class="text-[length:--spacing(4)]" />
+                    </span>
+                    <span class="flex flex-col">
+                      <span class="font-semibold text-foreground">{{ c.apelido }}</span>
+                      <span class="text-muted-foreground text-xs">{{ rotuloTipo[c.tipo] }} · {{ c.nome_banco }}</span>
+                    </span>
                   </span>
                   <a hlmBtn size="sm" variant="ghost" [routerLink]="['/contas', c.id, 'editar']">Editar</a>
                 </div>
@@ -53,7 +65,7 @@ import { ContaBancaria, ROTULO_TIPO_CONTA, ServicoContas, textoFormatos } from '
                   <span class="text-muted-foreground text-xs">Nenhum extrato importado.</span>
                 }
                 @if (c.falta_importar_mes) {
-                  <span class="text-xs" style="color: var(--apprumo-cor-aviso)">Falta importar o mês passado.</span>
+                  <span class="apprumo-selo apprumo-selo-aviso w-fit">Falta importar o mês passado</span>
                 }
                 <a hlmBtn size="sm" variant="outline" routerLink="/importar" [queryParams]="{ conta: c.id }" class="self-start">Importar extrato</a>
               </li>

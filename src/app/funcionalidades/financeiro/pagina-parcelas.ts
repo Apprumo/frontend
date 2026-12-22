@@ -22,6 +22,13 @@ const CLASSE: Record<SituacaoParcela, string> = {
   futura: 'text-muted-foreground',
 };
 
+const SELO: Record<SituacaoParcela, string> = {
+  paga: 'apprumo-selo-sucesso',
+  atrasada: 'apprumo-selo-perigo',
+  proxima: 'apprumo-selo-primaria',
+  futura: 'apprumo-selo-neutro',
+};
+
 /** J14 — Parcelas de uma compra. Pagas uma a uma, sempre a primeira em aberto (§5.3). */
 @Component({
   selector: 'app-pagina-parcelas',
@@ -36,6 +43,7 @@ export class PaginaParcelas {
   protected readonly id = this.rota.snapshot.paramMap.get('id') ?? '';
   protected readonly rotulo = ROTULO;
   protected readonly classe = CLASSE;
+  protected readonly selo = SELO;
   protected readonly diaEMes = diaEMes;
   protected readonly mesCurto = mesCurto;
   protected readonly dados = signal<ParcelasDaCompra | null>(null);

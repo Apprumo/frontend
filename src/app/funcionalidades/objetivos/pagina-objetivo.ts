@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePencil } from '@ng-icons/lucide';
+import { lucidePencil, lucidePiggyBank } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmInputImports } from '@spartan-ng/helm/input';
 import { firstValueFrom } from 'rxjs';
@@ -12,7 +12,7 @@ import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { PADRAO_VALOR, valorParaApi } from '../financeiro/rotulos';
 import { ObjetivoComHistorico, ServicoObjetivo } from './objetivos.service';
-import { CLASSE_STATUS, MODELOS_RESERVA, ROTULO_STATUS } from './rotulos';
+import { CLASSE_STATUS, MODELOS_RESERVA, ROTULO_STATUS, SELO_STATUS } from './rotulos';
 
 const ORIGEM: Record<string, string> = {
   manual: '',
@@ -25,7 +25,7 @@ const ORIGEM: Record<string, string> = {
 @Component({
   selector: 'app-pagina-objetivo',
   imports: [RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo],
-  providers: [provideIcons({ lucidePencil })],
+  providers: [provideIcons({ lucidePencil, lucidePiggyBank })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-objetivo.html',
 })
@@ -40,6 +40,7 @@ export class PaginaObjetivo {
   protected readonly origem = ORIGEM;
   protected readonly rotuloStatus = ROTULO_STATUS;
   protected readonly classeStatus = CLASSE_STATUS;
+  protected readonly selostatus = SELO_STATUS;
 
   protected readonly objetivo = signal<ObjetivoComHistorico | null>(null);
   protected readonly erro = signal<string | null>(null);

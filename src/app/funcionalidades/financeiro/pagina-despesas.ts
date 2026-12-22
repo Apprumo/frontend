@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideCheck, lucidePencil, lucidePlus, lucideRotateCcw } from '@ng-icons/lucide';
+import { lucideCheck, lucidePencil, lucidePlus, lucideRotateCcw, lucideWallet } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 import { diaEMes, mesAtual, mesValido, nomeDoMes } from '../../compartilhado/mes';
@@ -19,7 +19,7 @@ import { etiquetaCompartilhamento } from '../amigos/rotulos';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { DespesaDoMes, ServicoDespesa } from './despesas.service';
 import { ResumoMes, ServicoResumoMes } from './resumo-mes.service';
-import { CLASSE_SITUACAO, ROTULO_FORMA, ROTULO_SITUACAO } from './rotulos';
+import { CLASSE_SITUACAO, ROTULO_FORMA, ROTULO_SITUACAO, SELO_SITUACAO } from './rotulos';
 
 type Filtro = 'todas' | 'a_pagar' | 'pagas' | 'compartilhadas';
 
@@ -27,7 +27,7 @@ type Filtro = 'todas' | 'a_pagar' | 'pagas' | 'compartilhadas';
 @Component({
   selector: 'app-pagina-despesas',
   imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes],
-  providers: [provideIcons({ lucidePlus, lucidePencil, lucideCheck, lucideRotateCcw })],
+  providers: [provideIcons({ lucidePlus, lucidePencil, lucideCheck, lucideRotateCcw, lucideWallet })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-despesas.html',
 })
@@ -40,6 +40,7 @@ export class PaginaDespesas {
   protected readonly rotuloForma = ROTULO_FORMA;
   protected readonly rotuloSituacao = ROTULO_SITUACAO;
   protected readonly classeSituacao = CLASSE_SITUACAO;
+  protected readonly selosituacao = SELO_SITUACAO;
   protected readonly diaEMes = diaEMes;
   protected readonly etiqueta = etiquetaCompartilhamento;
   protected readonly filtros: { id: Filtro; rotulo: string }[] = [

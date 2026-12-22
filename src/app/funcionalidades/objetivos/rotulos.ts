@@ -12,6 +12,12 @@ export const CLASSE_STATUS: Record<StatusObjetivo, string> = {
   concluido: 'apprumo-ganho',
 };
 
+export const SELO_STATUS: Record<StatusObjetivo, string> = {
+  ativo: 'apprumo-selo-primaria',
+  pausado: 'apprumo-selo-neutro',
+  concluido: 'apprumo-selo-sucesso',
+};
+
 export const MODELOS_RESERVA: { id: ModeloReserva; rotulo: string; ajuda: string }[] = [
   { id: '3', rotulo: '3 meses', ajuda: 'Básica' },
   { id: '6', rotulo: '6 meses', ajuda: 'A mais indicada' },

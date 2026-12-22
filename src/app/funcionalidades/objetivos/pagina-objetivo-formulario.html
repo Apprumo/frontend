@@ -7,7 +7,7 @@
   @if (carregando()) {
     <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
   } @else {
-    <form [formRoot]="form" class="bg-card flex flex-col gap-5 rounded-2xl border p-4 md:p-6 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+    <form [formRoot]="form" class="apprumo-cartao flex flex-col gap-5 p-4 md:p-6">
       <hlm-field>
         <label hlmFieldLabel for="nome">Nome</label>
         <input hlmInput id="nome" autocomplete="off" placeholder="Ex.: Viagem, notebook novo" [formField]="form.nome" />
@@ -45,7 +45,7 @@
       }
 
       @if (media(); as m) {
-        <p class="bg-muted rounded-2xl p-3 text-sm" role="status">
+        <p class="bg-secondary/60 text-secondary-foreground rounded-2xl p-3 text-sm" role="status">
           @if (m.valor) {
             Guardando <strong class="apprumo-dinheiro">{{ m.valor | dinheiro }}</strong> por mês, você chega lá em {{ m.meses }}
             {{ m.meses === 1 ? 'mês' : 'meses' }}.

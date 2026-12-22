@@ -10,7 +10,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { form, FormField, FormRoot, maxLength, required } from '@angular/forms/signals';
 import { ActivatedRoute } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideCheck, lucidePencil, lucideTrash2, lucideX } from '@ng-icons/lucide';
+import { lucideCheck, lucidePencil, lucideTags, lucideTrash2, lucideX } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInputImports } from '@spartan-ng/helm/input';
@@ -32,7 +32,7 @@ import { Categoria, ServicoCategoria } from './categorias.service';
     HlmInputImports,
     CaixaDialogo,
   ],
-  providers: [provideIcons({ lucidePencil, lucideTrash2, lucideCheck, lucideX })],
+  providers: [provideIcons({ lucidePencil, lucideTrash2, lucideCheck, lucideX, lucideTags })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-categorias.html',
 })

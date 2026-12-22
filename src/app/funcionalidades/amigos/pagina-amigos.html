@@ -1,31 +1,34 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl apprumo-titulo">Amigos</h1>
+    <div class="flex flex-col gap-0.5">
+      <p class="apprumo-eyebrow">Dividido é mais leve</p>
+      <h1 class="text-2xl apprumo-titulo">Amigos</h1>
+    </div>
     <button hlmBtn type="button" (click)="abrir('convite')"><ng-icon name="lucideUserPlus" /> Adicionar amigo</button>
   </header>
 
   @if (lista(); as l) {
     <section class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="Resumo">
-      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <div class="apprumo-cartao p-4">
         <p class="text-muted-foreground text-xs">Amigos te devem</p>
         <p class="apprumo-dinheiro apprumo-ganho text-lg font-semibold">{{ l.resumo.te_devem | dinheiro }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <div class="apprumo-cartao p-4">
         <p class="text-muted-foreground text-xs">Aguardando reconhecer</p>
         <p class="apprumo-dinheiro text-lg font-semibold">{{ l.resumo.aguardando | dinheiro }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <div class="apprumo-cartao p-4">
         <p class="text-muted-foreground text-xs">Você deve</p>
         <p class="apprumo-dinheiro apprumo-perda text-lg font-semibold">{{ l.resumo.voce_deve | dinheiro }}</p>
       </div>
-      <div class="bg-card rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <div class="apprumo-cartao p-4">
         <p class="text-muted-foreground text-xs">Para você responder</p>
         <p class="text-lg font-semibold">{{ l.resumo.para_responder }}</p>
       </div>
     </section>
 
     @if (l.convites_recebidos.length > 0) {
-      <section class="bg-card flex flex-col gap-2 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-labelledby="titulo-convites">
+      <section class="apprumo-cartao flex flex-col gap-2 p-4" aria-labelledby="titulo-convites">
         <h2 id="titulo-convites" class="font-semibold">Convites para você</h2>
         @for (c of l.convites_recebidos; track c.id) {
           <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -47,9 +50,9 @@
     <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
   }
 
-  <div class="flex gap-2 overflow-x-auto" role="tablist" aria-label="Seções de amigos">
+  <div class="bg-muted inline-flex w-fit gap-1 overflow-x-auto rounded-full p-1" role="tablist" aria-label="Seções de amigos">
     @for (opcao of abas; track opcao.id) {
-      <button hlmBtn size="sm" type="button" role="tab" class="shrink-0" [variant]="aba() === opcao.id ? 'default' : 'outline'" [attr.aria-selected]="aba() === opcao.id" (click)="aba.set(opcao.id)">
+      <button hlmBtn size="sm" type="button" role="tab" class="shrink-0 rounded-full" [variant]="aba() === opcao.id ? 'default' : 'ghost'" [attr.aria-selected]="aba() === opcao.id" (click)="aba.set(opcao.id)">
         {{ opcao.rotulo }}
         @if (opcao.id === 'reconhecer' && recebidos().length > 0) {
           ({{ recebidos().length }})
@@ -64,15 +67,17 @@
         <div class="grid gap-4 md:grid-cols-[18rem_1fr]">
           <div class="flex flex-col gap-3">
             @if (l.amigos.length === 0) {
-              <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+              <p class="apprumo-cartao text-muted-foreground p-6 text-center text-sm">
                 Nenhum amigo ainda. Convide pelo e-mail da conta dele no Apprumo.
               </p>
             } @else {
-              <ul class="bg-card divide-y rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Seus amigos">
+              <ul class="apprumo-cartao divide-y p-0" aria-label="Seus amigos">
                 @for (a of l.amigos; track a.id) {
                   <li>
-                    <button type="button" class="hover:bg-muted flex w-full flex-col items-start gap-0.5 px-4 py-3 text-left text-sm" [class.bg-muted]="escolhido() === a.id" [attr.aria-pressed]="escolhido() === a.id" (click)="escolher(a.id)">
-                      <span class="font-medium">{{ a.nome }}</span>
+                    <button type="button" class="hover:bg-muted flex w-full items-center gap-3 px-4 py-3 text-left text-sm transition-colors duration-150" [class.bg-primary/5]="escolhido() === a.id" [attr.aria-pressed]="escolhido() === a.id" (click)="escolher(a.id)">
+                      <span class="bg-secondary text-secondary-foreground flex size-9 shrink-0 items-center justify-center rounded-full text-xs font-semibold uppercase" aria-hidden="true">{{ a.nome.slice(0, 2) }}</span>
+                      <span class="flex min-w-0 flex-col gap-0.5">
+                      <span class="truncate font-medium">{{ a.nome }}</span>
                       <span class="text-xs">
                         @if (a.te_deve !== '0.00') {
                           <span class="apprumo-ganho">te deve <span class="apprumo-dinheiro">{{ a.te_deve | dinheiro }}</span></span>
@@ -84,13 +89,14 @@
                           <span class="text-muted-foreground">em dia</span>
                         }
                       </span>
+                      </span>
                     </button>
                   </li>
                 }
               </ul>
             }
             @if (l.convites_enviados.length > 0) {
-              <section class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-labelledby="titulo-enviados">
+              <section class="apprumo-cartao flex flex-col gap-2 p-4 text-sm" aria-labelledby="titulo-enviados">
                 <h2 id="titulo-enviados" class="font-semibold">Convites enviados</h2>
                 @for (c of l.convites_enviados; track c.id) {
                   <div class="flex items-center justify-between gap-2">
@@ -103,7 +109,7 @@
           </div>
 
           @if (amigoEscolhido(); as amigo) {
-            <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" [attr.aria-label]="'Despesas com ' + amigo.nome">
+            <section class="apprumo-cartao flex flex-col gap-4 p-4" [attr.aria-label]="'Despesas com ' + amigo.nome">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <h2 class="font-semibold">{{ amigo.nome }}</h2>
@@ -160,7 +166,7 @@
               }
             </section>
           } @else if (l.amigos.length > 0) {
-            <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">Escolha um amigo para ver o que vocês dividiram.</p>
+            <p class="apprumo-cartao text-muted-foreground p-6 text-center text-sm">Escolha um amigo para ver o que vocês dividiram.</p>
           }
         </div>
       } @else if (!erro()) {
@@ -170,11 +176,11 @@
 
     @case ('reconhecer') {
       @if (recebidos().length === 0) {
-        <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">Nenhum pedido para reconhecer.</p>
+        <p class="apprumo-cartao text-muted-foreground p-6 text-center text-sm">Nenhum pedido para reconhecer.</p>
       } @else {
         <ul class="flex flex-col gap-3" aria-label="Pedidos para reconhecer">
           @for (p of recebidos(); track p.id) {
-            <li class="bg-card flex flex-col gap-3 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+            <li class="apprumo-cartao flex flex-col gap-3 p-4 text-sm">
               <p><strong>{{ p.de.nome }}</strong> dividiu “{{ p.despesa.descricao }}” com você ({{ diaEMes(p.despesa.data) }}).</p>
               <p class="text-muted-foreground">
                 Total <span class="apprumo-dinheiro">{{ p.despesa.valor | dinheiro }}</span> · {{ rotuloDivisao[p.divisao] }}
@@ -205,9 +211,9 @@
 
     @case ('aguardando') {
       @if (enviados().length === 0) {
-        <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">Nada aguardando resposta.</p>
+        <p class="apprumo-cartao text-muted-foreground p-6 text-center text-sm">Nada aguardando resposta.</p>
       } @else {
-        <ul class="bg-card divide-y rounded-2xl border text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Aguardando os amigos">
+        <ul class="apprumo-cartao divide-y p-0 text-sm" aria-label="Aguardando os amigos">
           @for (p of enviados(); track p.id) {
             <li class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
               <span class="min-w-0">

@@ -1,6 +1,9 @@
 <div class="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl apprumo-titulo">Rendas</h1>
+    <div class="flex flex-col gap-0.5">
+      <p class="apprumo-eyebrow">Dinheiro que entra</p>
+      <h1 class="text-2xl apprumo-titulo">Rendas</h1>
+    </div>
     <div class="flex flex-wrap items-center gap-2">
       <app-seletor-mes [(mes)]="mes" />
       <a hlmBtn routerLink="/rendas/nova" [queryParams]="{ mes: mes() }">
@@ -10,13 +13,16 @@
   </header>
 
   @if (resumo(); as totais) {
-    <section class="bg-card flex items-center justify-between rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Total de rendas">
-      <span class="text-muted-foreground text-sm">Rendas em {{ nomeMes() }}</span>
-      <span class="apprumo-dinheiro apprumo-ganho text-xl font-semibold">{{ totais.total_rendas | dinheiro }}</span>
+    <section class="relative flex items-center justify-between overflow-hidden rounded-2xl p-4 shadow-[var(--apprumo-sombra-destaque)]" [style.background]="'var(--apprumo-gradiente-primaria)'" aria-label="Total de rendas">
+      <div class="apprumo-aura" aria-hidden="true"></div>
+      <span class="text-primary-foreground/90 relative flex items-center gap-2 text-sm">
+        <ng-icon name="lucideBanknote" class="text-[length:--spacing(4)]" /> Rendas em {{ nomeMes() }}
+      </span>
+      <span class="apprumo-dinheiro apprumo-titulo text-primary-foreground relative text-xl">{{ totais.total_rendas | dinheiro }}</span>
     </section>
     @if (totais.vale; as vale) {
       @if (vale.rendas !== '0.00' || vale.despesas !== '0.00') {
-        <section class="bg-card flex flex-wrap items-center justify-between gap-2 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Saldo do vale">
+        <section class="apprumo-cartao flex flex-wrap items-center justify-between gap-2 p-4 text-sm" aria-label="Saldo do vale">
           <span class="text-muted-foreground">Vale alimentação/refeição (fora do saldo da conta)</span>
           <span>
             Recebido <span class="apprumo-dinheiro font-semibold">{{ vale.rendas | dinheiro }}</span>
@@ -33,12 +39,16 @@
 
   @if (rendas(); as lista) {
     @if (lista.length === 0) {
-      <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
-        <p class="text-muted-foreground">Nenhuma renda em {{ nomeMes() }}.</p>
-        <a hlmBtn routerLink="/rendas/nova" [queryParams]="{ mes: mes() }"><ng-icon name="lucidePlus" /> Nova renda</a>
+      <div class="relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)]">
+        <div class="apprumo-aura" aria-hidden="true"></div>
+        <span class="bg-secondary text-secondary-foreground relative flex size-12 items-center justify-center rounded-full" aria-hidden="true">
+          <ng-icon name="lucideBanknote" class="text-[length:--spacing(5)]" />
+        </span>
+        <p class="text-muted-foreground relative">Nenhuma renda em {{ nomeMes() }}.</p>
+        <a hlmBtn class="relative" routerLink="/rendas/nova" [queryParams]="{ mes: mes() }"><ng-icon name="lucidePlus" /> Nova renda</a>
       </div>
     } @else {
-      <ul class="bg-card divide-y rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Rendas do mês">
+      <ul class="apprumo-cartao divide-y p-0" aria-label="Rendas do mês">
         @for (renda of lista; track renda.id) {
           <li class="flex items-center gap-3 px-4 py-3">
             <div class="min-w-0 flex-1">

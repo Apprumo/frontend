@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePlus, lucideSlidersHorizontal } from '@ng-icons/lucide';
+import { lucideLandmark, lucidePlus, lucideSlidersHorizontal } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { firstValueFrom } from 'rxjs';
 
@@ -28,7 +28,7 @@ const COR_INICIAL = '#2358C4';
 @Component({
   selector: 'app-pagina-investimentos',
   imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, CaixaDialogo, GraficoFatias],
-  providers: [provideIcons({ lucidePlus, lucideSlidersHorizontal })],
+  providers: [provideIcons({ lucideLandmark, lucidePlus, lucideSlidersHorizontal })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-investimentos.html',
 })

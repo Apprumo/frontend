@@ -16,7 +16,7 @@ import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { SeletorMes } from '../../compartilhado/seletor-mes';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Cartao, Fatura, LancamentoFatura, ServicoCartao } from './cartoes.service';
-import { CLASSE_SITUACAO_FATURA, ROTULO_SITUACAO_FATURA } from './rotulos';
+import { CLASSE_SITUACAO_FATURA, ROTULO_SITUACAO_FATURA, SELO_SITUACAO_FATURA } from './rotulos';
 
 /** J25 — Cartão e fatura do mês. Totais e situação vêm da API. */
 @Component({
@@ -35,6 +35,7 @@ export class PaginaCartao {
   protected readonly diaEMes = diaEMes;
   protected readonly rotuloSituacao = ROTULO_SITUACAO_FATURA;
   protected readonly classeSituacao = CLASSE_SITUACAO_FATURA;
+  protected readonly selosituacaofatura = SELO_SITUACAO_FATURA;
 
   protected readonly cartao = signal<Cartao | null>(null);
   protected readonly fatura = signal<Fatura | null>(null);

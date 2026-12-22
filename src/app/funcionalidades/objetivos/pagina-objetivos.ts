@@ -16,7 +16,7 @@ import {
   ServicoObjetivo,
   Simulacao,
 } from './objetivos.service';
-import { CLASSE_STATUS, ROTULO_STATUS } from './rotulos';
+import { CLASSE_STATUS, ROTULO_STATUS, SELO_STATUS } from './rotulos';
 
 type Aba = 'meus' | 'simulador' | 'guardar';
 
@@ -36,6 +36,7 @@ export class PaginaObjetivos {
   protected readonly mesCurto = mesCurto;
   protected readonly rotuloStatus = ROTULO_STATUS;
   protected readonly classeStatus = CLASSE_STATUS;
+  protected readonly selostatus = SELO_STATUS;
   protected readonly abas: { id: Aba; rotulo: string }[] = [
     { id: 'meus', rotulo: 'Meus objetivos' },
     { id: 'simulador', rotulo: 'Simulador' },

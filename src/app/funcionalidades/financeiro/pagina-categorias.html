@@ -1,10 +1,11 @@
 <div class="mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-col gap-1">
+    <p class="apprumo-eyebrow">Como você classifica</p>
     <h1 class="text-2xl apprumo-titulo">Categorias</h1>
     <p class="text-muted-foreground text-sm">Servem só para classificar suas despesas. Não definem limite nem valor.</p>
   </header>
 
-  <form [formRoot]="form" class="bg-card flex flex-col gap-2 rounded-2xl border p-4 sm:flex-row sm:items-start shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+  <form [formRoot]="form" class="apprumo-cartao flex flex-col gap-2 p-4 sm:flex-row sm:items-start">
     <hlm-field class="flex-1">
       <label hlmFieldLabel for="nova-categoria">Nova categoria</label>
       <input
@@ -29,11 +30,11 @@
     @if (erroLista(); as mensagem) {
       <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
     } @else if (lista.length === 0) {
-      <p class="text-muted-foreground bg-card rounded-2xl border p-6 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+      <p class="apprumo-cartao text-muted-foreground p-6 text-center">
         Nenhuma categoria. Crie uma para lançar despesas.
       </p>
     } @else {
-      <ul class="bg-card divide-y rounded-2xl border shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Suas categorias">
+      <ul class="apprumo-cartao divide-y p-0" aria-label="Suas categorias">
         @for (categoria of lista; track categoria.id) {
           <li class="flex min-h-14 items-center gap-2 px-4 py-2">
             @if (editando() === categoria.id) {
@@ -52,6 +53,9 @@
                 </button>
               </form>
             } @else {
+              <span class="bg-secondary text-secondary-foreground flex size-7 shrink-0 items-center justify-center rounded-full" aria-hidden="true">
+                <ng-icon name="lucideTags" class="text-[length:--spacing(3.5)]" />
+              </span>
               <span class="flex-1 font-medium">{{ categoria.nome }}</span>
               <button
                 hlmBtn

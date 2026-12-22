@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucidePencil, lucidePlus } from '@ng-icons/lucide';
+import { lucideBanknote, lucidePencil, lucidePlus } from '@ng-icons/lucide';
 import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 import { mesAtual, mesCurto, mesValido, nomeDoMes } from '../../compartilhado/mes';
@@ -24,7 +24,7 @@ import { ROTULO_TIPO_RENDA } from './rotulos';
 @Component({
   selector: 'app-pagina-rendas',
   imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes],
-  providers: [provideIcons({ lucidePlus, lucidePencil })],
+  providers: [provideIcons({ lucidePlus, lucidePencil, lucideBanknote })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-rendas.html',
 })

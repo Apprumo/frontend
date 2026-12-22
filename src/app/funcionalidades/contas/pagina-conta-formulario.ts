@@ -16,11 +16,14 @@ import { Banco, ROTULO_TIPO_CONTA, ServicoContas, TipoConta, textoFormatos } fro
   template: `
     <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
       <header class="flex items-center justify-between gap-3">
-        <h1 class="text-2xl apprumo-titulo">{{ id ? 'Editar conta' : 'Nova conta' }}</h1>
+        <div class="flex flex-col gap-0.5">
+          <p class="apprumo-eyebrow">Contas bancárias</p>
+          <h1 class="text-2xl apprumo-titulo">{{ id ? 'Editar conta' : 'Nova conta' }}</h1>
+        </div>
         <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
       </header>
       <div class="grid gap-5 lg:grid-cols-[1fr_20rem]">
-        <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 md:p-6 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
+        <section class="apprumo-cartao flex flex-col gap-4 p-4 md:p-6">
           <label class="flex flex-col gap-1 text-sm font-medium">
             Banco
             <select class="bg-input/50 h-9 rounded-3xl border border-transparent px-3 text-sm" (change)="banco.set($any($event.target).value)">
@@ -62,7 +65,7 @@ import { Banco, ROTULO_TIPO_CONTA, ServicoContas, TipoConta, textoFormatos } fro
             <button hlmBtn type="button" (click)="salvar()">Salvar</button>
           </div>
         </section>
-        <aside class="bg-card flex flex-col gap-2 rounded-2xl border p-4 text-sm shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Leitura por banco">
+        <aside class="apprumo-cartao flex flex-col gap-2 p-4 text-sm" aria-label="Leitura por banco">
           <h2 class="font-semibold">O que o Apprumo lê</h2>
           <table class="w-full text-xs">
             <thead><tr class="text-muted-foreground text-left"><th class="py-1 font-normal">Banco</th><th class="py-1 font-normal">Formatos</th></tr></thead>

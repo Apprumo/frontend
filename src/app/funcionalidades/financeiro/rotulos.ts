@@ -34,6 +34,12 @@ export const CLASSE_SITUACAO: Record<SituacaoDespesa, string> = {
   atrasada: 'apprumo-perda',
 };
 
+export const SELO_SITUACAO: Record<SituacaoDespesa, string> = {
+  paga: 'apprumo-selo-sucesso',
+  a_pagar: 'apprumo-selo-neutro',
+  atrasada: 'apprumo-selo-perigo',
+};
+
 /** Valor digitado (`"1.234,56"`, `"10,5"`, `"10.50"`) → string decimal da API (`"1234.56"`). */
 export function valorParaApi(texto: string): string {
   const limpo = texto.trim().replace(/\s/g, '');

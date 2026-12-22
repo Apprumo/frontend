@@ -1,6 +1,9 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl apprumo-titulo">Objetivos</h1>
+    <div class="flex flex-col gap-0.5">
+      <p class="apprumo-eyebrow">Guardar com intenção</p>
+      <h1 class="text-2xl apprumo-titulo">Objetivos</h1>
+    </div>
     <div class="flex flex-wrap gap-2">
       @if (!temReserva()) {
         <a hlmBtn variant="outline" routerLink="/objetivos/reserva">
@@ -11,14 +14,15 @@
     </div>
   </header>
 
-  <div class="flex gap-2 overflow-x-auto" role="tablist" aria-label="Seções de objetivos">
+  <div class="bg-muted inline-flex w-fit gap-1 overflow-x-auto rounded-full p-1" role="tablist" aria-label="Seções de objetivos">
     @for (opcao of abas; track opcao.id) {
       <button
         hlmBtn
         size="sm"
         type="button"
         role="tab"
-        [variant]="aba() === opcao.id ? 'default' : 'outline'"
+        class="rounded-full"
+        [variant]="aba() === opcao.id ? 'default' : 'ghost'"
         [attr.aria-selected]="aba() === opcao.id"
         (click)="trocarAba(opcao.id)"
       >
@@ -35,31 +39,30 @@
     @case ('meus') {
       @if (objetivos(); as lista) {
         @if (lista.length === 0) {
-          <div class="bg-card flex flex-col items-center gap-3 rounded-2xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30">
-            <p class="text-muted-foreground">
+          <div class="relative flex flex-col items-center gap-3 overflow-hidden rounded-3xl border p-8 text-center shadow-[var(--apprumo-sombra-sm)]">
+            <div class="apprumo-aura" aria-hidden="true"></div>
+            <span class="bg-secondary text-secondary-foreground relative flex size-12 items-center justify-center rounded-full" aria-hidden="true">
+              <ng-icon name="lucideShieldCheck" class="text-[length:--spacing(5)]" />
+            </span>
+            <p class="text-muted-foreground relative">
               Nenhum objetivo ainda. Guardar dinheiro não é despesa: ele sai do saldo do mês, mas continua seu.
             </p>
-            <a hlmBtn routerLink="/objetivos/novo"><ng-icon name="lucidePlus" /> Novo objetivo</a>
+            <a hlmBtn class="relative" routerLink="/objetivos/novo"><ng-icon name="lucidePlus" /> Novo objetivo</a>
           </div>
         } @else {
           <ul class="grid gap-3 sm:grid-cols-2" aria-label="Seus objetivos">
             @for (o of lista; track o.id) {
               <li>
-                <a
-                  [routerLink]="['/objetivos', o.id]"
-                  class="bg-card hover:bg-muted flex h-full flex-col gap-3 rounded-2xl border p-4 text-foreground no-underline shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30"
-                >
+                <a [routerLink]="['/objetivos', o.id]" class="apprumo-cartao flex h-full flex-col gap-3 p-4 no-underline">
                   <span class="flex items-start justify-between gap-2">
-                    <span class="font-semibold">{{ o.nome }}</span>
-                    <span class="text-xs font-medium" [class]="classeStatus[o.status]">{{ rotuloStatus[o.status] }}</span>
+                    <span class="font-semibold text-foreground">{{ o.nome }}</span>
+                    <span class="apprumo-selo" [class]="selostatus[o.status]">{{ rotuloStatus[o.status] }}</span>
                   </span>
-                  <span class="apprumo-dinheiro text-sm">
-                    <strong>{{ o.guardado | dinheiro }}</strong>
-                    <span class="text-muted-foreground"> de {{ o.valor_alvo | dinheiro }}</span>
+                  <span class="apprumo-dinheiro apprumo-titulo text-lg text-foreground">
+                    {{ o.guardado | dinheiro }}
+                    <span class="text-muted-foreground text-sm font-normal"> de {{ o.valor_alvo | dinheiro }}</span>
                   </span>
-                  <span class="bg-muted h-2 overflow-hidden rounded-full" aria-hidden="true">
-                    <span class="bg-primary block h-full rounded-full" [style.width]="o.progresso + '%'"></span>
-                  </span>
+                  <span class="apprumo-trilha"><span [style.width]="o.progresso + '%'"></span></span>
                   <span class="text-muted-foreground text-xs">
                     {{ o.progresso }}%
                     @if (o.media_mensal) {
@@ -79,7 +82,7 @@
     }
 
     @case ('simulador') {
-      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-label="Simulador">
+      <section class="apprumo-cartao flex flex-col gap-4 p-4" aria-label="Simulador">
         <p class="text-muted-foreground text-sm">
           Escolha quanto da renda vai para cada objetivo. Nada é salvo até você usar os valores.
         </p>
@@ -153,7 +156,7 @@
     }
 
     @case ('guardar') {
-      <section class="bg-card flex flex-col gap-4 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-labelledby="titulo-plano">
+      <section class="apprumo-cartao flex flex-col gap-4 p-4" aria-labelledby="titulo-plano">
         <h2 id="titulo-plano" class="font-semibold">Quanto guardar por mês</h2>
         <p class="text-muted-foreground text-sm">
           O Apprumo não mexe no seu banco. No dia escolhido ele pede para você confirmar o que guardou.
@@ -193,7 +196,7 @@
 
       @if (confirmacoes(); as c) {
         @if (c.confirmacoes.length > 0) {
-          <section class="bg-card flex flex-col gap-3 rounded-2xl border p-4 shadow-[var(--apprumo-sombra-sm)] transition-all duration-200 hover:shadow-[var(--apprumo-sombra-md)] hover:border-primary/30" aria-labelledby="titulo-confirmacoes">
+          <section class="apprumo-cartao flex flex-col gap-3 p-4" aria-labelledby="titulo-confirmacoes">
             <h2 id="titulo-confirmacoes" class="font-semibold first-letter:uppercase">Confirmações de {{ nomeMes }}</h2>
             <ul class="flex flex-col divide-y">
               @for (linha of c.confirmacoes; track linha.objetivo.id) {
