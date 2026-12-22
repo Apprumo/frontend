@@ -5,6 +5,7 @@ import {
   lucideCalendar,
   lucideChartLine,
   lucideCreditCard,
+  lucideHandCoins,
   lucideHouse,
   lucideLandmark,
   lucideLogOut,
@@ -31,6 +32,7 @@ export const iconesNav = provideIcons({
   lucideUser,
   lucideUsers,
   lucideCreditCard,
+  lucideHandCoins,
   lucideTarget,
   lucideCalendar,
   lucidePiggyBank,
@@ -62,6 +64,7 @@ export const itensNavMvp: ItemNav[] = [
   { rotulo: 'Investimentos', rota: '/investimentos', icone: 'lucideChartLine' },
   { rotulo: 'Amigos', rota: '/amigos', icone: 'lucideUsers' },
   { rotulo: 'Contas bancárias', rota: '/contas', icone: 'lucideLandmark' },
+  { rotulo: 'Empréstimos', rota: '/emprestimos', icone: 'lucideHandCoins' },
   // Renomeado de "Importar extrato": a tela também importa fatura e planilha.
   { rotulo: 'Importar movimentações', rota: '/importar', icone: 'lucideUpload' },
 ];

@@ -12,13 +12,14 @@ Ordem alinhada ao backend. Não pular fatia sem pedido.
 7. Painel inicial personalizável (J21) e carteira (J18–J20) — feito (`/inicio` com personalizar, `/investimentos`, `/investimentos/novo`, `/investimentos/:id`, `/investimentos/:id/editar`)
 8. Amigos e despesas compartilhadas (J26, J27) — feito (`/amigos`, compartilhar no formulário de despesa, etiqueta e filtro na lista)
 9. Contas bancárias e importação de extrato (J28, J29) — feito (`/contas`, `/contas/nova`, `/contas/:id/editar`, `/importar`, `/importar/revisar/:id`)
+10. Empréstimos concedidos e tomados — feito (`/emprestimos` com a receber/a pagar, `/emprestimos/novo`, `/emprestimos/:id` com parcelas, devoluções e finalizar)
 
 Transversal (depois da autenticação; posição a confirmar):
 
-10. Instalar como app — J23 (PWA: manifest, ícones, service worker só com os arquivos do app)
-11. Aparência — J22 — feito (`/conta/aparencia`: modo, paletas, personalizada, prévia ao vivo e aviso ao sair)
-12. Sessão de 30 min por inatividade — ajuste em J4 (tokens em `localStorage`)
-13. Acesso rápido com biometria / senha do celular — J24, quando a API existir
+11. Instalar como app — J23 (PWA: manifest, ícones, service worker só com os arquivos do app)
+12. Aparência — J22 — feito (`/conta/aparencia`: modo, paletas, personalizada, prévia ao vivo e aviso ao sair)
+13. Sessão de 30 min por inatividade — ajuste em J4 (tokens em `localStorage`)
+14. Acesso rápido com biometria / senha do celular — J24, quando a API existir
 
 Referência visual de todas as telas: protótipo no canvas "Apprumo — apresentação do produto" (https://claude.ai/artifact/2ePHjuC2MBYcfvTJvSRGZy).
 

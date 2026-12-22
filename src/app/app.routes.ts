@@ -204,6 +204,25 @@ export const rotas: Routes = [
           import('./funcionalidades/contas/pagina-conta-formulario').then((m) => m.PaginaContaFormulario),
       },
       {
+        path: 'emprestimos',
+        loadComponent: () =>
+          import('./funcionalidades/emprestimos/pagina-emprestimos').then((m) => m.PaginaEmprestimos),
+      },
+      {
+        path: 'emprestimos/novo',
+        loadComponent: () =>
+          import('./funcionalidades/emprestimos/pagina-emprestimo-formulario').then(
+            (m) => m.PaginaEmprestimoFormulario,
+          ),
+      },
+      {
+        path: 'emprestimos/:id',
+        loadComponent: () =>
+          import('./funcionalidades/emprestimos/pagina-emprestimo-detalhe').then(
+            (m) => m.PaginaEmprestimoDetalhe,
+          ),
+      },
+      {
         path: 'importar',
         loadComponent: () =>
           import('./funcionalidades/importacoes/pagina-importar').then((m) => m.PaginaImportar),
