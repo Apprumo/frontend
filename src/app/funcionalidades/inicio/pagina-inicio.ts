@@ -145,12 +145,14 @@ export class PaginaInicio {
       untracked(() => this.carregar(mes));
     });
 
-    // Preferência do painel já visitada nesta sessão: mostra o layout salvo na
-    // hora (evita o quadro em branco ao voltar pro Início) e atualiza por trás.
+    // Preferência do painel já em cache: nada mudou desde a última busca (um
+    // PATCH em qualquer tela já teria invalidado — ver interceptor-invalidar-
+    // painel.ts), então não tem por que chamar a API nessa troca de tela.
     const prefsEmCache = this.preferencias.ultimoPainelCache();
     if (prefsEmCache) {
       this.layout.set({ quadros: prefsEmCache.quadros, resumo: prefsEmCache.resumo });
       this.grafico.set(prefsEmCache.grafico_carteira);
+      return;
     }
     this.preferencias.obterPainel().subscribe({
       next: (p) => {
@@ -163,15 +165,19 @@ export class PaginaInicio {
 
   private carregar(mes: string): void {
     this.erro.set(null);
-    // Painel já carregado antes para este mês: mostra na hora (sem o spinner
-    // piscar de novo) enquanto a versão atual é buscada por trás.
-    this.painel.set(this.api.ultimoCache(mes));
+    // Painel em cache pra este mês: nada mudou desde a última busca (qualquer
+    // alteração em qualquer tela já invalida o cache sozinha — ver
+    // interceptor-invalidar-painel.ts), então mostra e para por aqui, sem
+    // chamar a API de novo à toa a cada troca de tela.
+    const emCache = this.api.ultimoCache(mes);
+    if (emCache) {
+      this.painel.set(emCache);
+      return;
+    }
     this.api.obter(mes).subscribe({
       next: (painel) => this.painel.set(painel),
       error: (erro) => {
-        if (!this.api.ultimoCache(mes)) {
-          this.painel.set(null);
-        }
+        this.painel.set(null);
         this.erro.set(mensagemDaApi(erro, 'Não foi possível carregar o painel.'));
       },
     });
