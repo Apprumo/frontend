@@ -1,7 +1,6 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 
-import { ServicoPreferencias } from '../funcionalidades/autenticacao/preferencias.service';
-import { ServicoPainel } from '../funcionalidades/inicio/painel.service';
+import { limparCacheLeitura } from './interceptor-cache-leitura';
 
 const CHAVE_ACESSO = 'apprumo.token-acesso';
 const CHAVE_REFRESH = 'apprumo.token-refresh';
@@ -12,9 +11,6 @@ const CHAVE_REFRESH = 'apprumo.token-refresh';
  */
 @Injectable({ providedIn: 'root' })
 export class ServicoAuth {
-  private readonly painel = inject(ServicoPainel);
-  private readonly preferencias = inject(ServicoPreferencias);
-
   readonly tokenAcesso = signal<string | null>(localStorage.getItem(CHAVE_ACESSO));
   readonly tokenRefresh = signal<string | null>(localStorage.getItem(CHAVE_REFRESH));
   readonly autenticado = computed(() => this.tokenAcesso() != null);
@@ -34,9 +30,8 @@ export class ServicoAuth {
     sessionStorage.removeItem(CHAVE_REFRESH);
     this.tokenAcesso.set(null);
     this.tokenRefresh.set(null);
-    // Computador compartilhado: o painel de quem saiu não pode aparecer, nem
+    // Computador compartilhado: os dados de quem saiu não podem aparecer, nem
     // por um instante, pra quem entrar a seguir.
-    this.painel.invalidar();
-    this.preferencias.invalidar();
+    limparCacheLeitura();
   }
 }

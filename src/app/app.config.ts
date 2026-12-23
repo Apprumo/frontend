@@ -10,7 +10,7 @@ import { provideSpartanHlm } from '@spartan-ng/helm/utils';
 
 import { rotas } from './app.routes';
 import { interceptorJwt } from './nucleo/interceptor-jwt';
-import { interceptorInvalidarPainel } from './nucleo/interceptor-invalidar-painel';
+import { interceptorCacheLeitura } from './nucleo/interceptor-cache-leitura';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -19,6 +19,6 @@ export const appConfig: ApplicationConfig = {
     provideAnimationsAsync(),
     provideSpartanHlm(),
     provideRouter(rotas),
-    provideHttpClient(withInterceptors([interceptorJwt, interceptorInvalidarPainel])),
+    provideHttpClient(withInterceptors([interceptorJwt, interceptorCacheLeitura])),
   ],
 };
