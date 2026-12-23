@@ -18,7 +18,6 @@ import { PADRAO_VALOR, valorParaApi, valorParaCampo } from '../financeiro/rotulo
 import { Ativo, ServicoInvestimento } from '../investimentos/investimentos.service';
 import { Objetivo, ServicoObjetivo } from '../objetivos/objetivos.service';
 import {
-import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
   Importacao,
   LinhaImportada,
   OPCOES_VIRA,
@@ -27,6 +26,7 @@ import { IndicadorCarregamento } from '../../compartilhado/indicador-carregament
   ServicoImportacoes,
   Vira,
 } from './importacoes.service';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 type Edicao = {
   indice: number;
