@@ -1,4 +1,4 @@
-<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex flex-col gap-0.5">
       <p class="apprumo-eyebrow">Guardar com intenção</p>
@@ -32,7 +32,7 @@
   </div>
 
   @if (erro(); as mensagem) {
-    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    <app-alerta-erro [mensagem]="mensagem" />
   }
 
   @switch (aba()) {
@@ -50,7 +50,7 @@
             <a hlmBtn class="relative" routerLink="/objetivos/novo"><ng-icon name="lucidePlus" /> Novo objetivo</a>
           </div>
         } @else {
-          <ul class="grid gap-3 sm:grid-cols-2" aria-label="Seus objetivos">
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="Seus objetivos">
             @for (o of lista; track o.id) {
               <li>
                 <a [routerLink]="['/objetivos', o.id]" class="apprumo-cartao flex h-full flex-col gap-3 p-4 no-underline">
@@ -114,7 +114,7 @@
           <div><button hlmBtn type="button" (click)="simular()">Simular</button></div>
         }
         @if (erroSimulacao(); as mensagem) {
-          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+          <app-alerta-erro [mensagem]="mensagem" />
         }
         @if (simulacao(); as s) {
           @if (s.itens.length > 0) {
@@ -190,7 +190,7 @@
           <p class="apprumo-ganho text-sm" role="status">{{ aviso }}</p>
         }
         @if (erroPlano(); as mensagem) {
-          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+          <app-alerta-erro [mensagem]="mensagem" />
         }
       </section>
 

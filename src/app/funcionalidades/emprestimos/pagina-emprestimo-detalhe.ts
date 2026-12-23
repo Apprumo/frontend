@@ -10,16 +10,17 @@ import { CaixaDialogo } from '../../compartilhado/caixa-dialogo';
 import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Emprestimo, ROTULO_SITUACAO, ServicoEmprestimos } from './emprestimos.service';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 /** Fase 6 — detalhe do empréstimo: parcelas, devoluções, registrar e finalizar
  * (§4, §5, §7 da especificação). */
 @Component({
   selector: 'app-pagina-emprestimo-detalhe',
-  imports: [NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo],
+  imports: [IndicadorCarregamento, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo],
   providers: [provideIcons({ lucideArrowLeft, lucideHandCoins })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 md:p-6">
+    <div class="mx-auto flex w-full max-w-3xl lg:max-w-4xl flex-col gap-5 p-4 md:p-6">
       @if (erro(); as mensagem) {
         <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
       }
@@ -133,7 +134,7 @@ import { Emprestimo, ROTULO_SITUACAO, ServicoEmprestimos } from './emprestimos.s
           </button>
         </div>
       } @else if (!erro()) {
-        <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+        <app-carregando />
       }
     </div>
 

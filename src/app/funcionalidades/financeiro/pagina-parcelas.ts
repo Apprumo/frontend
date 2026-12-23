@@ -8,6 +8,7 @@ import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { ParcelasDaCompra, ServicoParcelamento, SituacaoParcela } from './parcelas.service';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 const ROTULO: Record<SituacaoParcela, string> = {
   paga: 'Paga',
@@ -33,7 +34,7 @@ const SELO: Record<SituacaoParcela, string> = {
 /** J14 — Parcelas de uma compra. Pagas uma a uma, sempre a primeira em aberto (§5.3). */
 @Component({
   selector: 'app-pagina-parcelas',
-  imports: [RouterLink, HlmButtonImports, PipeDinheiro, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, HlmButtonImports, PipeDinheiro, IndicadorCarregamento],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-parcelas.html',
 })

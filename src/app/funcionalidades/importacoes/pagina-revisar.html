@@ -1,4 +1,4 @@
-<div class="mx-auto flex w-full max-w-6xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-6xl xl:max-w-[88rem] flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-col gap-2">
     <p class="apprumo-eyebrow">Extrato, fatura ou planilha</p>
     <h1 class="text-2xl apprumo-titulo">Revisar importação</h1>
@@ -23,7 +23,7 @@
     </section>
   } @else {
     @if (erro(); as mensagem) {
-      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      <app-alerta-erro [mensagem]="mensagem" />
     }
     @if (importacao(); as i) {
       <p class="text-muted-foreground text-sm">
@@ -213,7 +213,7 @@
       />
     }
     @if (erroEdicao(); as mensagem) {
-      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      <app-alerta-erro [mensagem]="mensagem" />
     }
     <div class="flex flex-col gap-2 sm:flex-row-reverse">
       <button hlmBtn type="button" (click)="salvarCorrecao()">Salvar</button>

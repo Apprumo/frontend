@@ -20,11 +20,12 @@ import { Renda, ServicoRenda } from './rendas.service';
 import { ResumoMes, ServicoResumoMes } from './resumo-mes.service';
 import { ROTULO_TIPO_RENDA } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 /** J9 — Rendas do mês: a fixa aparece nos meses seguintes; a extra só no mês dela. */
 @Component({
   selector: 'app-pagina-rendas',
-  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, IndicadorCarregamento],
   providers: [provideIcons({ lucidePlus, lucidePencil, lucideBanknote })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-rendas.html',

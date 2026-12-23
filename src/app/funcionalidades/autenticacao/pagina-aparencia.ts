@@ -21,6 +21,7 @@ import {
 } from '../../nucleo/servico-tema';
 import { mensagemDaApi } from './mensagem-api';
 import { ServicoPreferencias } from './preferencias.service';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 /** Cor inicial da personalizada quando não dá para ler a primária atual do CSS. */
 const COR_PERSONALIZADA_INICIAL = '#1A4596';
@@ -33,7 +34,7 @@ export type EscolhaSaida = 'salvar' | 'sair' | 'continuar';
  */
 @Component({
   selector: 'app-pagina-aparencia',
-  imports: [NgIcon, HlmButtonImports, HlmInputImports, CaixaDialogo],
+  imports: [AlertaErro, NgIcon, HlmButtonImports, HlmInputImports, CaixaDialogo],
   providers: [provideIcons({ lucideCheck, lucideSun, lucideMoon, lucideMonitor })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(window:beforeunload)': 'avisarAntesDeFechar($event)' },

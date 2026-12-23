@@ -1,4 +1,4 @@
-<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex flex-col gap-0.5">
       <p class="apprumo-eyebrow">Sua carteira</p>
@@ -8,7 +8,7 @@
   </header>
 
   @if (erro(); as mensagem) {
-    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    <app-alerta-erro [mensagem]="mensagem" />
   }
 
   @if (demonstrativo(); as d) {
@@ -175,7 +175,7 @@
     </div>
     <p class="text-muted-foreground text-xs">Ganho fica sempre verde e perda sempre vermelha.</p>
     @if (erroGrafico(); as mensagem) {
-      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      <app-alerta-erro [mensagem]="mensagem" />
     }
     <div class="flex flex-col gap-2 sm:flex-row-reverse">
       <button hlmBtn type="button" (click)="salvarGrafico()">Salvar</button>

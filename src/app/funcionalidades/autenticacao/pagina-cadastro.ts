@@ -13,10 +13,11 @@ import { IndicadorForcaSenha } from './indicador-forca-senha';
 import { LayoutAutenticacao } from './layout-autenticacao';
 import { mensagemDaApi } from './mensagem-api';
 import { aplicarSenhaComConfirmacao } from './senha-formulario';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 @Component({
   selector: 'app-pagina-cadastro',
-  imports: [
+  imports: [AlertaErro,
     FormRoot,
     FormField,
     RouterLink,

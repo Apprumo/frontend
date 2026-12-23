@@ -18,11 +18,12 @@ import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Cartao, Fatura, LancamentoFatura, ServicoCartao } from './cartoes.service';
 import { CLASSE_SITUACAO_FATURA, ROTULO_SITUACAO_FATURA, SELO_SITUACAO_FATURA } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 /** J25 — Cartão e fatura do mês. Totais e situação vêm da API. */
 @Component({
   selector: 'app-pagina-cartao',
-  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, IndicadorCarregamento],
   providers: [provideIcons({ lucidePencil })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-cartao.html',

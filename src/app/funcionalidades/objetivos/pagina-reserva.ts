@@ -11,11 +11,12 @@ import { PADRAO_VALOR, valorParaApi, valorParaCampo } from '../financeiro/rotulo
 import { ModeloReserva, PedidoObjetivo, ServicoObjetivo } from './objetivos.service';
 import { MODELOS_RESERVA } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 /** J16 — Reserva de emergência: alvo a partir dos gastos fixos (calculado pela API). */
 @Component({
   selector: 'app-pagina-reserva',
-  imports: [HlmButtonImports, HlmInputImports, PipeDinheiro, IndicadorCarregamento],
+  imports: [AlertaErro, HlmButtonImports, HlmInputImports, PipeDinheiro, IndicadorCarregamento],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-reserva.html',
 })

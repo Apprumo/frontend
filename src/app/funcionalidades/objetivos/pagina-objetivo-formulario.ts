@@ -12,13 +12,14 @@ import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { PADRAO_VALOR, valorParaApi, valorParaCampo } from '../financeiro/rotulos';
 import { PedidoObjetivo, ServicoObjetivo } from './objetivos.service';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 const MES = /^\d{4}-(0[1-9]|1[0-2])$/;
 
 /** J15 — Novo objetivo e edição. A média por mês é calculada pela API (`/objetivos/media/`). */
 @Component({
   selector: 'app-pagina-objetivo-formulario',
-  imports: [FormRoot, FormField, HlmButtonImports, HlmFieldImports, HlmInputImports, PipeDinheiro, IndicadorCarregamento],
+  imports: [AlertaErro, FormRoot, FormField, HlmButtonImports, HlmFieldImports, HlmInputImports, PipeDinheiro, IndicadorCarregamento],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-objetivo-formulario.html',
 })

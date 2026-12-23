@@ -1,4 +1,4 @@
-<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex flex-col gap-0.5">
       <p class="apprumo-eyebrow">Dividido é mais leve</p>
@@ -47,7 +47,7 @@
     <p class="apprumo-ganho text-sm" role="status">{{ texto }}</p>
   }
   @if (erro(); as mensagem) {
-    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    <app-alerta-erro [mensagem]="mensagem" />
   }
 
   <div class="bg-muted inline-flex w-fit gap-1 overflow-x-auto rounded-full p-1" role="tablist" aria-label="Seções de amigos">
@@ -243,7 +243,7 @@
       </p>
       <input hlmInput type="email" autocomplete="off" aria-label="E-mail do amigo" placeholder="amigo@exemplo.com" [value]="email()" (input)="email.set($any($event.target).value)" />
       @if (erroModal(); as mensagem) {
-        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        <app-alerta-erro [mensagem]="mensagem" />
       }
       <div class="flex flex-col gap-2 sm:flex-row-reverse">
         <button hlmBtn type="button" (click)="convidar()">Enviar convite</button>
@@ -263,7 +263,7 @@
         <input hlmInput type="date" [max]="hoje" [value]="dataAcerto()" (input)="dataAcerto.set($any($event.target).value)" />
       </label>
       @if (erroModal(); as mensagem) {
-        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        <app-alerta-erro [mensagem]="mensagem" />
       }
       <div class="flex flex-col gap-2 sm:flex-row-reverse">
         <button hlmBtn type="button" (click)="acertar()">Registrar</button>

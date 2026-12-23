@@ -14,6 +14,7 @@ import { PADRAO_VALOR, valorParaApi } from '../financeiro/rotulos';
 import { AtivoComHistorico, ServicoInvestimento } from './investimentos.service';
 import { classeResultado, ROTULO_MOVIMENTACAO, ROTULO_TIPO_ATIVO } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 type Acao = 'aporte' | 'resgate' | 'atualizacao' | 'encerrar' | 'excluir';
 
@@ -28,7 +29,7 @@ const TITULO: Record<Acao, string> = {
 /** J19 — Posição, histórico e movimentações do ativo. Resultado e rentabilidade vêm da API. */
 @Component({
   selector: 'app-pagina-investimento',
-  imports: [RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, IndicadorCarregamento],
   providers: [provideIcons({ lucidePencil })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-investimento.html',

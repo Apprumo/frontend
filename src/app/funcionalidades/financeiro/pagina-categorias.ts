@@ -20,11 +20,12 @@ import { CaixaDialogo } from '../../compartilhado/caixa-dialogo';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Categoria, ServicoCategoria } from './categorias.service';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 /** J6 — Categorias do usuário. Toda despesa precisa de uma. */
 @Component({
   selector: 'app-pagina-categorias',
-  imports: [
+  imports: [AlertaErro,
     FormRoot,
     FormField,
     NgIcon,

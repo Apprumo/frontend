@@ -13,6 +13,7 @@ import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { Cartao, ServicoCartao } from '../cartoes/cartoes.service';
 import { ContaBancaria, ServicoContas, textoFormatos } from '../contas/contas.service';
 import { AjustePlanilha } from './ajuste-planilha';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 import {
   Importacao,
   MapeamentoPlanilha,
@@ -31,7 +32,7 @@ function ultimoDiaDo(mes: string): string {
 /** J29, etapa 1 — Enviar o extrato, a fatura ou a planilha do Excel. O arquivo é lido e descartado. */
 @Component({
   selector: 'app-pagina-importar',
-  imports: [RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, AjustePlanilha, SeletorMes],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, AjustePlanilha, SeletorMes],
   providers: [provideIcons({ lucideUpload })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-importar.html',

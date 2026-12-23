@@ -55,6 +55,7 @@ import {
 import { Painel, ServicoPainel } from './painel.service';
 import { QuadroPainelComponente } from './quadro-painel';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 type Layout = Pick<PreferenciaPainel, 'quadros' | 'resumo'>;
 
@@ -66,7 +67,7 @@ type Layout = Pick<PreferenciaPainel, 'quadros' | 'resumo'>;
  */
 @Component({
   selector: 'app-pagina-inicio',
-  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, QuadroPainelComponente, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, QuadroPainelComponente, IndicadorCarregamento],
   providers: [
     provideIcons({
       lucideArrowDown,

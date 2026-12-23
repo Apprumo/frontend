@@ -34,13 +34,14 @@ import { Despesa, FormaPagamento, PedidoDespesa, Repeticao, ServicoDespesa } fro
 import { ServicoParcelamento, SimulacaoParcelas } from './parcelas.service';
 import { FORMAS_NO_CARTAO, PADRAO_VALOR, valorParaApi, valorParaCampo } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 const OPCAO_NOVA_CATEGORIA = '__nova__';
 
 /** J7 — Nova despesa e edição. À vista nasce paga; conta a pagar começa a pagar. */
 @Component({
   selector: 'app-pagina-despesa-formulario',
-  imports: [
+  imports: [AlertaErro,
     FormRoot,
     FormField,
     RouterLink,

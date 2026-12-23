@@ -11,13 +11,14 @@ import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { PADRAO_VALOR, valorParaApi, valorParaCampo } from '../financeiro/rotulos';
 import { PedidoCartao, ServicoCartao } from './cartoes.service';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 const DIA = /^([1-9]|[12]\d|3[01])$/;
 
 /** J11 — Novo cartão e edição. Só o final do número; nunca o número completo. */
 @Component({
   selector: 'app-pagina-cartao-formulario',
-  imports: [FormRoot, FormField, HlmButtonImports, HlmFieldImports, HlmInputImports, CaixaDialogo, IndicadorCarregamento],
+  imports: [AlertaErro, FormRoot, FormField, HlmButtonImports, HlmFieldImports, HlmInputImports, CaixaDialogo, IndicadorCarregamento],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-cartao-formulario.html',
 })

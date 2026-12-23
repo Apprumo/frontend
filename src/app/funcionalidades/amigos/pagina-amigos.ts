@@ -21,6 +21,7 @@ import {
 } from './amigos.service';
 import { ROTULO_DIVISAO, ROTULO_PARTICIPACAO } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 type Aba = 'saldos' | 'reconhecer' | 'aguardando';
 type Modal = 'convite' | 'acerto' | 'remover' | null;
@@ -28,7 +29,7 @@ type Modal = 'convite' | 'acerto' | 'remover' | null;
 /** J26, J27 — Amigos: saldos, pedidos para reconhecer, aguardando e acertos. */
 @Component({
   selector: 'app-pagina-amigos',
-  imports: [RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, IndicadorCarregamento],
   providers: [provideIcons({ lucideUserPlus })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-amigos.html',

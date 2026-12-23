@@ -12,11 +12,12 @@ import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { PedidoRenda, Renda, ServicoRenda, TipoRenda } from './rendas.service';
 import { PADRAO_VALOR, valorParaApi, valorParaCampo } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 /** J9 — Nova renda e edição. Mês de referência é mês e ano, sem dia. */
 @Component({
   selector: 'app-pagina-renda-formulario',
-  imports: [FormRoot, FormField, HlmButtonImports, HlmFieldImports, HlmInputImports, CaixaDialogo, IndicadorCarregamento],
+  imports: [AlertaErro, FormRoot, FormField, HlmButtonImports, HlmFieldImports, HlmInputImports, CaixaDialogo, IndicadorCarregamento],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-renda-formulario.html',
 })

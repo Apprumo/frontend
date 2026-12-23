@@ -1,6 +1,6 @@
-<div class="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-4xl lg:max-w-5xl xl:max-w-6xl flex-col gap-5 p-4 md:p-6">
   @if (erro(); as mensagem) {
-    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    <app-alerta-erro [mensagem]="mensagem" />
   }
 
   @if (objetivo(); as o) {
@@ -101,7 +101,7 @@
         </span>
       </label>
       @if (erroValor(); as mensagem) {
-        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        <app-alerta-erro [mensagem]="mensagem" />
       }
       <p class="text-muted-foreground text-xs">Guardar não é despesa: sai do saldo do mês e continua seu.</p>
     </section>
@@ -150,7 +150,7 @@
       (input)="valorResgate.set($any($event.target).value)"
     />
     @if (erroResgate(); as mensagem) {
-      <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+      <app-alerta-erro [mensagem]="mensagem" />
     }
     <div class="flex flex-col gap-2 sm:flex-row-reverse">
       <button hlmBtn type="button" (click)="resgatar()">Resgatar</button>

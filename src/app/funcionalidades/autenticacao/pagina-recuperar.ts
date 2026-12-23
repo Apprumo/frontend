@@ -9,10 +9,11 @@ import { HlmInputImports } from '@spartan-ng/helm/input';
 import { ServicoAutenticacao } from './autenticacao.service';
 import { LayoutAutenticacao } from './layout-autenticacao';
 import { mensagemDaApi } from './mensagem-api';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 @Component({
   selector: 'app-pagina-recuperar',
-  imports: [
+  imports: [AlertaErro,
     FormRoot,
     FormField,
     RouterLink,

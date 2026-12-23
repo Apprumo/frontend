@@ -14,6 +14,7 @@ import { PADRAO_VALOR, valorParaApi } from '../financeiro/rotulos';
 import { ObjetivoComHistorico, ServicoObjetivo } from './objetivos.service';
 import { CLASSE_STATUS, MODELOS_RESERVA, ROTULO_STATUS, SELO_STATUS } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 const ORIGEM: Record<string, string> = {
   manual: '',
@@ -25,7 +26,7 @@ const ORIGEM: Record<string, string> = {
 /** J15 — Detalhe do objetivo: guardar, resgatar, histórico. Números vêm da API. */
 @Component({
   selector: 'app-pagina-objetivo',
-  imports: [RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, IndicadorCarregamento],
   providers: [provideIcons({ lucidePencil, lucidePiggyBank })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-objetivo.html',

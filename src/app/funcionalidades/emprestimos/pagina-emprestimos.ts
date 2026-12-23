@@ -7,6 +7,7 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 
 import { PipeDinheiro } from '../../compartilhado/pipe-dinheiro';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 import {
   ResumoEmprestimos,
   ROTULO_SITUACAO,
@@ -18,11 +19,11 @@ import {
 /** Fase 6 — visão consolidada "a receber" / "a pagar" (§8 da especificação). */
 @Component({
   selector: 'app-pagina-emprestimos',
-  imports: [NgTemplateOutlet, RouterLink, NgIcon, HlmButtonImports, PipeDinheiro],
+  imports: [IndicadorCarregamento, NgTemplateOutlet, RouterLink, NgIcon, HlmButtonImports, PipeDinheiro],
   providers: [provideIcons({ lucideArrowDown, lucideArrowUp, lucideHandCoins, lucidePlus })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:p-6">
+    <div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-6 p-4 md:p-6">
       <header class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-col gap-0.5">
           <p class="apprumo-eyebrow">Combinados entre pessoas</p>
@@ -59,7 +60,7 @@ import {
           />
         </div>
       } @else if (!erro()) {
-        <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+        <app-carregando />
       }
     </div>
 

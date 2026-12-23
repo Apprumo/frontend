@@ -13,6 +13,7 @@ import { GraficoCarteira, ServicoPreferencias } from '../autenticacao/preferenci
 import { Ativo, Demonstrativo, ServicoInvestimento } from './investimentos.service';
 import { classeResultado, ROTULO_TIPO_ATIVO } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 const GRAFICO_PADRAO: GraficoCarteira = {
   tipo: 'rosca',
@@ -28,7 +29,7 @@ const COR_INICIAL = '#2358C4';
 /** J18–J20 — Carteira: demonstrativo (calculado pela API), gráfico e lista de ativos. */
 @Component({
   selector: 'app-pagina-investimentos',
-  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, CaixaDialogo, GraficoFatias, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, CaixaDialogo, GraficoFatias, IndicadorCarregamento],
   providers: [provideIcons({ lucideLandmark, lucidePlus, lucideSlidersHorizontal })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-investimentos.html',

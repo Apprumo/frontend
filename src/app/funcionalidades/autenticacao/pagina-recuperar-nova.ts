@@ -13,10 +13,11 @@ import { LayoutAutenticacao } from './layout-autenticacao';
 import { mensagemDaApi } from './mensagem-api';
 import { aplicarSenhaComConfirmacao } from './senha-formulario';
 import { extrairTokenRedefinicao } from './token-url';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 @Component({
   selector: 'app-pagina-recuperar-nova',
-  imports: [
+  imports: [AlertaErro,
     FormRoot,
     FormField,
     RouterLink,

@@ -21,13 +21,14 @@ import { DespesaDoMes, ServicoDespesa } from './despesas.service';
 import { ResumoMes, ServicoResumoMes } from './resumo-mes.service';
 import { CLASSE_SITUACAO, ROTULO_FORMA, ROTULO_SITUACAO, SELO_SITUACAO } from './rotulos';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 type Filtro = 'todas' | 'a_pagar' | 'pagas' | 'compartilhadas';
 
 /** J7/J8 — Despesas do mês, com marcar paga / tirar a marca. Totais vêm da API. */
 @Component({
   selector: 'app-pagina-despesas',
-  imports: [RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, IndicadorCarregamento],
+  imports: [AlertaErro, RouterLink, NgIcon, HlmButtonImports, PipeDinheiro, SeletorMes, IndicadorCarregamento],
   providers: [provideIcons({ lucidePlus, lucidePencil, lucideCheck, lucideRotateCcw, lucideWallet })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-despesas.html',

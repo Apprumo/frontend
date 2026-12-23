@@ -1,6 +1,6 @@
-<div class="mx-auto flex w-full max-w-4xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-4xl lg:max-w-5xl xl:max-w-6xl flex-col gap-5 p-4 md:p-6">
   @if (erro(); as mensagem) {
-    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    <app-alerta-erro [mensagem]="mensagem" />
   }
 
   @if (dados(); as d) {

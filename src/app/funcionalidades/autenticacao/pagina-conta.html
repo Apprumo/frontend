@@ -47,7 +47,7 @@
           }
         </hlm-field>
         @if (erro(); as mensagem) {
-          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+          <app-alerta-erro [mensagem]="mensagem" />
         }
         @if (sucesso(); as mensagem) {
           <p class="text-sm" role="status">{{ mensagem }}</p>

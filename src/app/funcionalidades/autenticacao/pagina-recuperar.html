@@ -23,7 +23,7 @@
         }
       </hlm-field>
       @if (erroEnvio(); as mensagem) {
-        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        <app-alerta-erro [mensagem]="mensagem" />
       }
       <hlm-field>
         <button hlmBtn size="lg" class="w-full" type="submit" [disabled]="form().submitting()">Solicitar</button>

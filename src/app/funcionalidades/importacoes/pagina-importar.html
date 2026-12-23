@@ -1,4 +1,4 @@
-<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-col gap-2">
     <p class="apprumo-eyebrow">Extrato, fatura ou planilha</p>
     <h1 class="text-2xl apprumo-titulo">Importar movimentações</h1>
@@ -209,7 +209,7 @@
       }
 
       @if (erro(); as mensagem) {
-        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        <app-alerta-erro [mensagem]="mensagem" />
       }
       @if (podeEnviar()) {
         <div class="flex justify-end">

@@ -14,7 +14,7 @@ import { Banco, ROTULO_TIPO_CONTA, ServicoContas, TipoConta, textoFormatos } fro
   imports: [HlmButtonImports, HlmInputImports, CaixaDialogo],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+    <div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-5 p-4 md:p-6">
       <header class="flex items-center justify-between gap-3">
         <div class="flex flex-col gap-0.5">
           <p class="apprumo-eyebrow">Contas bancárias</p>

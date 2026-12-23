@@ -7,15 +7,16 @@ import { HlmButtonImports } from '@spartan-ng/helm/button';
 import { diaEMes } from '../../compartilhado/mes';
 import { mensagemDaApi } from '../autenticacao/mensagem-api';
 import { ContaBancaria, ROTULO_TIPO_CONTA, ServicoContas, textoFormatos } from './contas.service';
+import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
 
 /** J28 — Contas bancárias de onde vêm os extratos. Não pede senha do banco. */
 @Component({
   selector: 'app-pagina-contas',
-  imports: [RouterLink, NgIcon, HlmButtonImports],
+  imports: [IndicadorCarregamento, RouterLink, NgIcon, HlmButtonImports],
   providers: [provideIcons({ lucideLandmark, lucidePlus, lucideUpload })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+    <div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-5 p-4 md:p-6">
       <header class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-col gap-0.5">
           <p class="apprumo-eyebrow">De onde vem o extrato</p>
@@ -43,7 +44,7 @@ import { ContaBancaria, ROTULO_TIPO_CONTA, ServicoContas, textoFormatos } from '
             <a hlmBtn class="relative" routerLink="/contas/nova"><ng-icon name="lucidePlus" /> Nova conta</a>
           </div>
         } @else {
-          <ul class="grid gap-3 sm:grid-cols-2" aria-label="Suas contas">
+          <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="Suas contas">
             @for (c of lista; track c.id) {
               <li class="apprumo-cartao flex flex-col gap-3 p-4 text-sm">
                 <div class="flex items-start justify-between gap-2">
@@ -73,7 +74,7 @@ import { ContaBancaria, ROTULO_TIPO_CONTA, ServicoContas, textoFormatos } from '
           </ul>
         }
       } @else if (!erro()) {
-        <p class="text-muted-foreground text-sm" role="status">Carregando…</p>
+        <app-carregando />
       }
     </div>
   `,

@@ -1,4 +1,4 @@
-<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-5 p-4 md:p-6">
   <header class="flex items-center justify-between gap-3">
     <div class="flex flex-col gap-0.5"><p class="apprumo-eyebrow">Lançamento</p><h1 class="text-2xl apprumo-titulo">{{ id ? 'Editar despesa' : 'Nova despesa' }}</h1></div>
     <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>
@@ -156,7 +156,7 @@
         />
 
         @if (erroEnvio(); as mensagem) {
-          <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+          <app-alerta-erro [mensagem]="mensagem" />
         }
 
         <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-between">
@@ -232,7 +232,7 @@
         }
       </hlm-field>
       @if (erroCategoria(); as mensagem) {
-        <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+        <app-alerta-erro [mensagem]="mensagem" />
       }
       <div class="flex flex-col gap-2 sm:flex-row-reverse">
         <button hlmBtn type="submit" [disabled]="formCategoria().submitting()">Criar e usar</button>

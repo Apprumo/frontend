@@ -10,11 +10,12 @@ import { firstValueFrom } from 'rxjs';
 import { ServicoAutenticacao } from './autenticacao.service';
 import { mensagemDaApi } from './mensagem-api';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 /** J30 — nome, e-mail e foto da conta. PATCH manda só o que mudou. */
 @Component({
   selector: 'app-pagina-conta',
-  imports: [FormRoot, FormField, NgIcon, HlmButtonImports, HlmFieldImports, HlmInputImports, IndicadorCarregamento],
+  imports: [AlertaErro, FormRoot, FormField, NgIcon, HlmButtonImports, HlmFieldImports, HlmInputImports, IndicadorCarregamento],
   providers: [provideIcons({ lucideUser })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-conta.html',

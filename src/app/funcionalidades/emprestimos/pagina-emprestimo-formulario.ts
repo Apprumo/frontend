@@ -15,7 +15,7 @@ import { PedidoEmprestimo, ServicoEmprestimos, TipoEmprestimo } from './empresti
   imports: [HlmButtonImports, HlmInputImports],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mx-auto flex w-full max-w-2xl flex-col gap-5 p-4 md:p-6">
+    <div class="mx-auto flex w-full max-w-2xl lg:max-w-3xl flex-col gap-5 p-4 md:p-6">
       <header class="flex items-center justify-between gap-3">
         <h1 class="text-2xl apprumo-titulo">Novo empréstimo</h1>
         <button hlmBtn variant="ghost" type="button" (click)="voltar()">Cancelar</button>

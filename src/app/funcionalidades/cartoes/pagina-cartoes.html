@@ -1,11 +1,11 @@
-<div class="mx-auto flex w-full max-w-5xl flex-col gap-5 p-4 md:p-6">
+<div class="mx-auto flex w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl flex-col gap-5 p-4 md:p-6">
   <header class="flex flex-wrap items-center justify-between gap-3">
     <h1 class="text-2xl apprumo-titulo">Cartões</h1>
     <a hlmBtn routerLink="/cartoes/novo"><ng-icon name="lucidePlus" /> Novo cartão</a>
   </header>
 
   @if (erro(); as mensagem) {
-    <p class="text-destructive text-sm" role="alert">{{ mensagem }}</p>
+    <app-alerta-erro [mensagem]="mensagem" />
   }
 
   @if (cartoes(); as lista) {
@@ -15,7 +15,7 @@
         <a hlmBtn routerLink="/cartoes/novo"><ng-icon name="lucidePlus" /> Novo cartão</a>
       </div>
     } @else {
-      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Seus cartões">
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="Seus cartões">
         @for (cartao of lista; track cartao.id) {
           <li>
             <a

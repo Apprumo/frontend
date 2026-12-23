@@ -27,6 +27,7 @@ import {
   Vira,
 } from './importacoes.service';
 import { IndicadorCarregamento } from '../../compartilhado/indicador-carregamento';
+import { AlertaErro } from '../../compartilhado/alerta-erro';
 
 type Edicao = {
   indice: number;
@@ -51,7 +52,7 @@ const NOVA = '__nova__';
 /** J29, etapas 2 e 3 — Revisar, corrigir e confirmar. Totais vêm da API. */
 @Component({
   selector: 'app-pagina-revisar',
-  imports: [NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, DivisaoCompartilhada, IndicadorCarregamento],
+  imports: [AlertaErro, NgIcon, HlmButtonImports, HlmInputImports, PipeDinheiro, CaixaDialogo, DivisaoCompartilhada, IndicadorCarregamento],
   providers: [provideIcons({ lucideCircleCheck })],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-revisar.html',
